@@ -1,0 +1,19 @@
+---
+description: PostgreSQL schema, migrations and repository rules
+globs: migrations/**,packages/adapters/db/**
+alwaysApply: false
+---
+
+# Database
+
+- Schema changes: add a new Alembic revision in `migrations/versions/` that runs a new
+  `migrations/sql/000N_*.sql`. Never edit `0001_initial.sql` (already applied). Update
+  `packages/adapters/db/tables.py` to match; `test_schema_matches_table_definitions` compares them.
+- Apply with `docker compose run --rm migrate` (migration role). The app role (`armchat_app`) has only
+  SELECT/INSERT/UPDATE/DELETE: no DDL at runtime.
+- Repositories return domain records, never `Row` objects. Add the method to the Protocol in
+  `domain/ports.py` too.
+- Scope filters belong in SQL (`_scope_params`, `_PASSAGE_SQL`): workspace, KB, active published version,
+  processing revision, not deleted.
+- Inspect data with `./scripts/agent/dbq.sh` (read-only) instead of ad-hoc psql sessions.
+- `repositories.py` is 1.6k lines: find the class in `docs/agents/CODEMAP.md` and read only its range.

@@ -1,0 +1,12 @@
+# Hidden from ripgrep-based search (Cursor Grep, Claude Code, Codex, `rg`). Files stay readable by path;
+# `rg -uu` searches them anyway. Together these are ~1.7M tokens of non-code text (code is ~175k).
+# Evaluation reports: use evaluation/results/INDEX.md (python3 scripts/agent/results_index.py).
+evaluation/results/*.json
+evaluation/results/*.md
+!evaluation/results/INDEX.md
+evaluation/datasets/generated/
+# Original 80 KB specification; current truth is docs/architecture.md. Read sections on demand.
+armenian_language_chat.md
+uv.lock
+pdf_examples/
+.idea/

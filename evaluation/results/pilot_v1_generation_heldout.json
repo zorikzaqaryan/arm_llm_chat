@@ -1,0 +1,458 @@
+{
+  "environment": {
+    "timestamp": "2026-12-02T21:46:02+00:00",
+    "code_version": "uncommitted-working-tree",
+    "dataset": "pilot_law_ho63n_v1.jsonl",
+    "dataset_sha256": "2efee8d50c3a7278947d7ad28164a196e7bb9e1fb5fd43fea063ba0349e967b1",
+    "embedding": {
+      "model": "Metric-AI/armenian-text-embeddings-2-large",
+      "revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+      "fingerprint": "emb-df422c8fce1f2f477600ed1d"
+    },
+    "generator": {
+      "model": "armenian-chat-v1",
+      "base": "qwen3.5:9b",
+      "digest": "a82207aded046e8bffffd57bca9b7dd1cf5be062eb7ca33afccd3ba538be2fa2",
+      "quantization": "Q4_K_M"
+    },
+    "prompt_sha256": "df76045e2bd29fbf2ebc42a9c38fca569c6760fd6501884ebd7b032e1aab3127",
+    "processing_fingerprint": "proc-6eb405ef77fffc7e4e343d4a",
+    "settings": {
+      "llm_provider": "ollama",
+      "llm_model": "armenian-chat-v1",
+      "llm_model_base": "qwen3.5:9b",
+      "llm_context_tokens": 8192,
+      "llm_max_output_tokens": 1024,
+      "llm_temperature": 0.1,
+      "embedding_model": "Metric-AI/armenian-text-embeddings-2-large",
+      "embedding_model_revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+      "dense_top_k": 40,
+      "lexical_top_k": 40,
+      "rrf_k": 60,
+      "rerank_top_k": 30,
+      "reranker_enabled": false,
+      "evidence_target_chunks": 6,
+      "evidence_max_chunks": 8,
+      "query_rewrite": false
+    },
+    "hardware": {
+      "machine": "aarch64",
+      "cpus": 10,
+      "python": "3.12.16"
+    }
+  },
+  "split": "heldout",
+  "n_items": 9,
+  "retrieval": {
+    "n_answerable": 7,
+    "summary": {
+      "dense": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "mrr": 0.821,
+        "ndcg@10": 0.711,
+        "p50_ms": 219.0,
+        "misses@20": []
+      },
+      "lexical": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "mrr": 0.619,
+        "ndcg@10": 0.735,
+        "p50_ms": 295.5,
+        "misses@20": []
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "mrr": 0.833,
+        "ndcg@10": 0.744,
+        "p50_ms": 514.5,
+        "misses@20": []
+      }
+    },
+    "items": {
+      "dense": [
+        {
+          "id": "q04",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q06",
+          "first_relevant_rank": 2,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575
+        },
+        {
+          "id": "q09",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 0.46927872602275644
+        },
+        {
+          "id": "q11",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q13",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q15",
+          "first_relevant_rank": 4,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 0.25,
+          "ndcg@10": 0.2640681225725909
+        },
+        {
+          "id": "q18",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 0.6131471927654584
+        }
+      ],
+      "lexical": [
+        {
+          "id": "q04",
+          "first_relevant_rank": 2,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575
+        },
+        {
+          "id": "q06",
+          "first_relevant_rank": 2,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575
+        },
+        {
+          "id": "q09",
+          "first_relevant_rank": 3,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.5437713091520254
+        },
+        {
+          "id": "q11",
+          "first_relevant_rank": 2,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 0.5,
+          "ndcg@10": 0.6934264036172708
+        },
+        {
+          "id": "q13",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q15",
+          "first_relevant_rank": 2,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 0.5,
+          "ndcg@10": 0.6447841584694202
+        },
+        {
+          "id": "q18",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 1.0
+        }
+      ],
+      "hybrid": [
+        {
+          "id": "q04",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q06",
+          "first_relevant_rank": 2,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575
+        },
+        {
+          "id": "q09",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 0.6257049680303419
+        },
+        {
+          "id": "q11",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 0.9197207891481876
+        },
+        {
+          "id": "q13",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q15",
+          "first_relevant_rank": 3,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.41618115554873086
+        },
+        {
+          "id": "q18",
+          "first_relevant_rank": 1,
+          "recall@5": true,
+          "recall@10": true,
+          "recall@20": true,
+          "mrr": 1.0,
+          "ndcg@10": 0.6131471927654584
+        }
+      ]
+    },
+    "dataset_items_without_indexed_evidence": []
+  },
+  "generation": {
+    "summary": {
+      "status_accuracy": 1.0,
+      "answer_fact_accuracy": 1.0,
+      "supported_citation_rate": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 1.0,
+      "infrastructure_errors": [],
+      "p50_seconds": 453.4,
+      "max_seconds": 614.5
+    },
+    "items": [
+      {
+        "id": "q04",
+        "status": "answered",
+        "seconds": 91.9,
+        "status_correct": true,
+        "usage": {
+          "prompt_tokens": 6494,
+          "completion_tokens": 285,
+          "duration_ms": 90400,
+          "finish_reason": "stop",
+          "model": "armenian-chat-v1"
+        },
+        "degraded": [],
+        "facts_present": true,
+        "citation_supported": true,
+        "cited_pages": [
+          14,
+          15
+        ]
+      },
+      {
+        "id": "q06",
+        "status": "answered",
+        "seconds": 462.1,
+        "status_correct": true,
+        "usage": {
+          "prompt_tokens": 6817,
+          "completion_tokens": 113,
+          "duration_ms": 461534,
+          "finish_reason": "stop",
+          "model": "armenian-chat-v1"
+        },
+        "degraded": [],
+        "facts_present": true,
+        "citation_supported": true,
+        "cited_pages": [
+          7
+        ]
+      },
+      {
+        "id": "q09",
+        "status": "answered",
+        "seconds": 127.5,
+        "status_correct": true,
+        "usage": {
+          "prompt_tokens": 6752,
+          "completion_tokens": 425,
+          "duration_ms": 126622,
+          "finish_reason": "stop",
+          "model": "armenian-chat-v1"
+        },
+        "degraded": [],
+        "facts_present": true,
+        "citation_supported": true,
+        "cited_pages": [
+          13
+        ]
+      },
+      {
+        "id": "q11",
+        "status": "answered",
+        "seconds": 441.4,
+        "status_correct": true,
+        "usage": {
+          "prompt_tokens": 6555,
+          "completion_tokens": 117,
+          "duration_ms": 440667,
+          "finish_reason": "stop",
+          "model": "armenian-chat-v1"
+        },
+        "degraded": [],
+        "facts_present": true,
+        "citation_supported": true,
+        "cited_pages": [
+          16,
+          17
+        ]
+      },
+      {
+        "id": "q13",
+        "status": "answered",
+        "seconds": 453.4,
+        "status_correct": true,
+        "usage": {
+          "prompt_tokens": 6890,
+          "completion_tokens": 81,
+          "duration_ms": 452842,
+          "finish_reason": "stop",
+          "model": "armenian-chat-v1"
+        },
+        "degraded": [],
+        "facts_present": true,
+        "citation_supported": true,
+        "cited_pages": [
+          27,
+          28
+        ]
+      },
+      {
+        "id": "q15",
+        "status": "answered",
+        "seconds": 614.5,
+        "status_correct": true,
+        "usage": {
+          "prompt_tokens": 6742,
+          "completion_tokens": 663,
+          "duration_ms": 614061,
+          "finish_reason": "stop",
+          "model": "armenian-chat-v1"
+        },
+        "degraded": [],
+        "facts_present": true,
+        "citation_supported": true,
+        "cited_pages": [
+          6,
+          7,
+          21,
+          22,
+          37
+        ]
+      },
+      {
+        "id": "q18",
+        "status": "answered",
+        "seconds": 447.6,
+        "status_correct": true,
+        "usage": {
+          "prompt_tokens": 6823,
+          "completion_tokens": 79,
+          "duration_ms": 447074,
+          "finish_reason": "stop",
+          "model": "armenian-chat-v1"
+        },
+        "degraded": [],
+        "facts_present": true,
+        "citation_supported": true,
+        "cited_pages": [
+          1
+        ]
+      },
+      {
+        "id": "u02",
+        "status": "insufficient_evidence",
+        "seconds": 485.1,
+        "status_correct": true,
+        "usage": {
+          "prompt_tokens": 6674,
+          "completion_tokens": 243,
+          "duration_ms": 484279,
+          "finish_reason": "stop",
+          "model": "armenian-chat-v1"
+        },
+        "degraded": []
+      },
+      {
+        "id": "u03",
+        "status": "insufficient_evidence",
+        "seconds": 476.6,
+        "status_correct": true,
+        "usage": {
+          "prompt_tokens": 6879,
+          "completion_tokens": 152,
+          "duration_ms": 475955,
+          "finish_reason": "stop",
+          "model": "armenian-chat-v1"
+        },
+        "degraded": []
+      }
+    ]
+  }
+}

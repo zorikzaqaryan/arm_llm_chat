@@ -1,0 +1,22 @@
+---
+description: Evaluation harness usage and result-reading rules
+globs: evaluation/**,scripts/eval-qa.sh
+alwaysApply: false
+---
+
+# Evaluation
+
+- Results: read `evaluation/results/INDEX.md` (regenerate: `python3 scripts/agent/results_index.py`).
+  Report `.json` files are 0.2–1.6 MB: never open them whole; use `jq '.summary.overall' <file>`.
+- Run everything through `./scripts/eval-qa.sh generate|evaluate|sweep` (runs in the api container with the
+  local `evaluation/` mounted; no image rebuild needed for changes in this folder).
+- Long runs on a Mac: prefix with `caffeinate -i -s` (sleep causes `inference_unavailable` bursts);
+  `--resume` retries errored rows only.
+- Cheap check after a change: `evaluate --split heldout --language hy --limit 100` (~2 min, ~$0.07).
+  Retrieval-only (no LLM cost): `sweep`.
+- `qa_evaluate` calls `Container.rag` directly, so production settings apply. Retrieval diagnostics must mirror
+  production fusion (`rrf_lexical_weight`).
+- Dataset items are `ai-drafted-unreviewed`; check the judge rationale in the `.md` report before trusting a
+  single failure.
+- Copy reports worth keeping from `evaluation/results/local/` (git-ignored) to `evaluation/results/`, then
+  regenerate the index.

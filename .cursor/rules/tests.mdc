@@ -1,0 +1,18 @@
+---
+description: Test layout, fakes and how to run each suite
+globs: tests/**
+alwaysApply: false
+---
+
+# Tests
+
+- Unit (`tests/unit`, ~1 s): `.venv/bin/pytest -q tests/unit`. No network, no Docker.
+- Integration and security (`tests/integration`, `tests/security`): real PostgreSQL, Qdrant, Redis and
+  Tesseract; skipped unless `ARMCHAT_INTEGRATION=1`. Run them in `compose.test.yaml` (see AGENTS.md); rebuild
+  the `tests` image after code changes.
+- Model services are replaced by deterministic fakes in `tests/fakes.py` (`FakeEmbedder`, `ScriptedChatModel`,
+  `RecordingQueue`, ...). Never call real models from unit or integration tests.
+- Integration helpers: `tests/integration/helpers.py` (`bootstrap`, `upload`, `drain_jobs`, `ask`, `answer_of`).
+- `tests/unit/test_agent_docs.py` checks that `docs/agents/CODEMAP.md` is fresh. After adding or moving public
+  functions or classes, run `python3 scripts/agent/codemap.py`.
+- Pre-existing: `ruff format --check` reports `tests/unit/test_rag.py`; don't reformat unrelated code.

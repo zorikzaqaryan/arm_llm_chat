@@ -1,0 +1,11 @@
+# OPTIONAL local debugging: expose the Qdrant HTTP API and web dashboard on the host loopback
+# (http://localhost:6333/dashboard). Qdrant has no API key here, so never bind beyond 127.0.0.1.
+# Ports cannot be published from the internal backend network; this extra network exists only for that.
+# Usage: docker compose -f compose.yaml [-f compose.mac-external.yaml] -f compose.debug.yaml up -d qdrant
+services:
+  qdrant:
+    ports: ["127.0.0.1:6333:6333"]
+    networks: [backend, debug]
+
+networks:
+  debug: {}

@@ -1,0 +1,25 @@
+---
+description: Hexagonal core rules for domain, application and contracts packages
+globs: packages/domain/**,packages/application/**,packages/contracts/**
+alwaysApply: false
+---
+
+# Core layers (domain, application, contracts)
+
+- No vendor imports here (sqlalchemy, httpx, qdrant_client, haystack, celery, redis, fastapi, torch, ...).
+  `tests/unit/test_import_boundaries.py` fails otherwise. Talk to infrastructure through `domain/ports.py`.
+- `domain` must not import `application`.
+- Records are frozen dataclasses (`domain/records.py`, `domain/models.py`). Add fields with defaults so
+  adapters and fakes keep working.
+- A new port method means: Protocol in `domain/ports.py`, implementation in `adapters/`, fake in
+  `tests/fakes.py` if unit tests use it.
+- Raise `domain.errors` subclasses (stable `code`, Armenian user-safe `message`). Use `NotFound` for objects
+  outside the caller's scope, never `Forbidden`.
+- mypy runs in strict mode on these packages: `.venv/bin/mypy`.
+
+```python
+# BAD: application code reaching into an adapter
+from adapters.db.repositories import JobRepo
+# GOOD: depend on the port and receive it through the UnitOfWork
+from domain.ports import UnitOfWorkFactory
+```

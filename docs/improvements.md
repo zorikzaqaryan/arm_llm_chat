@@ -1,0 +1,350 @@
+# Improvement review (2026-12-06)
+
+What was measured on the running stack (OpenRouter mode, `qwen/qwen3.5-9b`, 149 published documents,
+2,801 chunks), what it shows, and what to change, in priority order. Diagrams:
+[architecture-diagrams.md](architecture-diagrams.md). Harness: [evaluation.md](evaluation.md).
+
+## 0. Implemented on 2026-12-06 (after this review)
+
+| Change | Where | Measured effect |
+|---|---|---|
+| A. Weighted fusion (lexical 0.3) and trigram branch off | `RRF_LEXICAL_WEIGHT`, `LEXICAL_TRIGRAM_ENABLED`; `application/rag.rrf_fuse`, `RankFuser`, wiring | Full 488-item run, same model: accuracy 0.476 → **0.525**, fully correct 0.357 → 0.388, false abstentions 111 → 84, hybrid R@10 0.697 → 0.771, answer time p50 5.75 s → **3.32 s**, p95 10.0 s → 7.3 s |
+| B. Generator `qwen/qwen3.5-9b` → `qwen/qwen3.5-35b-a3b` (Qwen3.5 family, so the Qwen3.5 tokenizer budget stays exact) | `OPENROUTER_MODEL` in `.env`, `.env.example`, `compose.openrouter.yaml` | Full 488-item run, both with A: accuracy 0.527 → **0.621**, fully correct 0.390 → **0.579**, wrong answers 78 → **25**, faithful 0.435 → **0.852**, fluent Armenian 0.70 → 0.86, answer time p50 3.3 s → **2.6 s** (p95 7.3 → 5.5 s). Generator cost ~$0.36 → ~$0.79 per 1,000 questions |
+| B2. OpenRouter provider order `["venice", "alibaba"]` (2026-12-07) | `compose.openrouter.yaml` (`OPENROUTER_PROVIDER_ORDER`) | Default routing spread requests over 7 providers: same request, median 2.6 s (Venice) to 9.1 s (DeepInfra). Pinned, 75 Armenian held-out questions: fully correct unchanged (0.573), answer time p50 3.5 s → **2.6 s**, p95 18.5 s → **4.6 s** |
+| B3. Parallel answers: `LLM_MAX_CONCURRENCY` 1 → 8 in OpenRouter mode (2026-12-07) | `compose.openrouter.yaml` (`OPENROUTER_MAX_CONCURRENCY`) | Shared pipeline is thread-safe: 8 questions gave identical outcomes run sequentially and in parallel. 8 answers took 6.7 s instead of 20.9 s (3.1× throughput); single-answer time under full load +1–2 s (embedding queue). Still 1 answer at a time per user |
+| C. Ingest worker on demand | `compose.yaml` (`--autoscale=1,0`), `scripts/ingest-folder.sh` (`STOP_WORKER_AFTER=1`) | Idle worker: Celery parent only, 67 MB. Ingest process forked on demand and gone ~36 s after the queue empties (verified on an isolated queue) |
+| D. Retention and quick/deep reconciliation | `RECONCILE_DEEP_INTERVAL_SECONDS`, `JOB_RETENTION_DAYS`, `SESSION_RETENTION_DAYS`; `application/jobs.py`, repositories | Every 5 min: quick run (leases, lost messages, stale runs, purges). Once a day and at start: deep run (orphan scans, staging, pruning). Verified live and by a new integration test |
+
+Tests: 108 unit and 37 integration/security tests pass, including new tests for weighted fusion, the trigram
+switch, quick/deep scheduling and retention. End-to-end check over HTTP with the new model: Armenian answer
+citing FSM law Article 6, in about 3.7 s.
+
+Combined effect of A + B on the full set: accuracy **0.476 → 0.621**, fully correct **0.357 → 0.579**, wrong
+answers **84 → 25**, faithful answers **0.44 → 0.85**, answer time p50 **5.75 s → 2.63 s**.
+
+### Qwen3.5-family comparison (same 75 Armenian held-out questions, new search, same judge)
+
+The prompt budget is counted with the Qwen3.5 tokenizer and chat template (`LLM_TOKENIZER_REPO`), so only
+Qwen3.5-family models were considered.
+
+| Generator | Accuracy | Fully correct | Answered | Wrong | Faithful | Fluent Armenian | p50 | $/M in/out |
+|---|---|---|---|---|---|---|---|---|
+| `qwen/qwen3.5-9b` (previous) | 0.547 | 0.413 | 0.853 | 13 | 0.453 | 0.81 | 3.9 s | 0.085 / 0.125 |
+| **`qwen/qwen3.5-35b-a3b` (chosen)** | 0.633 | 0.573 | 0.733 | 3 | 0.782 | **0.98** | **3.5 s** | 0.14 / 1.0 |
+| `qwen/qwen3.5-27b` | 0.640 | 0.560 | 0.747 | 2 | 0.750 | 0.96 | 7.0 s | 0.26 / 2.6 |
+| `qwen/qwen3.5-397b-a17b` | 0.647 | 0.613 | 0.707 | 2 | 0.811 | 0.96 | 6.7 s | 0.50 / 3.6 |
+
+- 35b-a3b, 27b and 397b-a17b are within noise of each other (75 questions). 35b-a3b is about twice as fast
+  and the cheapest, so it was chosen.
+- `qwen3.5-122b-a10b` and `qwen3.5-plus` were excluded because they ignored the JSON schema in a probe.
+  `qwen3.5-27b` once wrapped its answer in an array; it still scored well because the app repairs or abstains.
+- The tokenizer check (`generator_tokens.provider_to_local_ratio_*` in reports) shows the provider's prompt
+  count equals the local Qwen3.5 count, or exceeds it by exactly 180 tokens. That is a fixed overhead some
+  providers add, not a tokenizer mismatch, and it fits inside `LLM_PROMPT_SAFETY_TOKENS=256`. Keep that
+  margin at 256 or more.
+- The stronger models abstain more (answered 0.73 against 0.85) instead of guessing: wrong answers fall
+  from 13 to 3. Most remaining abstentions are the statistics reports (2.3).
+- Some runs on the night of 2026-12-06 showed `inference_unavailable` errors. They were caused by the Mac
+  sleeping (15-minute sleep cycles), not by OpenRouter. Every failed item was re-run with `--resume` under
+  `caffeinate`, and all of them succeeded. Run long evaluations with `caffeinate -i -s ./scripts/eval-qa.sh ...`.
+
+## 1. Measured baseline
+
+Dataset `qa_fsm_laws_v1`: 488 AI-written test cases from all 149 published documents (2 passages per
+document, each asked in Armenian and in English, plus 6 out-of-scope questions). Full evaluation:
+26 min, $0.34 (generator $0.19, judge $0.15). Writing the dataset cost about $0.10. Reports:
+`evaluation/results/qa_fsm_laws_v1_qwen35-9b.{json,md}`, `evaluation/results/cmp_hy_heldout_*.json`,
+`evaluation/results/retrieval_sweep_qa_fsm_laws_v1.json`.
+
+| Metric (482 answerable items) | Value |
+|---|---|
+| Accuracy (correct 1, partial 0.5) | **0.476** |
+| Fully correct | 0.357 |
+| Answered (not abstained) | 0.770 |
+| Out-of-scope questions correctly refused | 6 / 6 |
+| Faithful to cited excerpts (judge) | 0.437 |
+| Cites the source document | 0.860 |
+| Numbers from the passage present in answer | 0.708 |
+| Answer in Armenian | 1.000 (judge: fluent 0.67, acceptable 0.32) |
+| Latency per answer | p50 5.8 s, p95 10.0 s |
+| Mean generator prompt | 4,001 tokens |
+
+Failures by stage: 137 retrieval (evidence not in the hybrid top 10) and 173 generation (evidence
+retrieved, answer wrong, partial or abstained).
+
+By document type (accuracy, dense recall@10 → hybrid recall@10):
+
+| Document type | Items | Accuracy | Dense R@10 | Hybrid R@10 |
+|---|---|---|---|---|
+| Laws (incl. EU directive, charter) | 72 | 0.62 | 0.96 | 0.90 |
+| Case studies, claims, customary practice | 172 | 0.62 | 0.93 | 0.88 |
+| Monthly / quarterly statistics | 216 | **0.30** | 0.57 | 0.48 |
+| Other (presentations, reports) | 22 | 0.64 | 0.86 | 0.77 |
+
+Retrieval, rank of the first chunk that contains the expected evidence:
+
+| Variant | R@1 | R@5 | R@10 | R@20 | MRR |
+|---|---|---|---|---|---|
+| Dense only | **0.446** | **0.672** | **0.772** | **0.859** | **0.551** |
+| Lexical only | 0.118 | 0.189 | 0.205 | 0.239 | 0.149 |
+| Hybrid (what production uses) | 0.224 | 0.575 | 0.697 | 0.788 | 0.382 |
+
+For Armenian questions lexical recall@10 is 0.116. The corpus is almost entirely English, so Armenian
+words cannot match it.
+
+### Retrieval sweep (481 items, no LLM calls, `./scripts/eval-qa.sh sweep`)
+
+| Fusion variant | R@1 | R@5 | R@10 | R@20 | MRR | Lexical p50 |
+|---|---|---|---|---|---|---|
+| Hybrid, current (RRF 1:1, with trigram) | 0.264 | 0.534 | 0.692 | 0.802 | 0.394 | 2,449 ms |
+| Dense only | **0.447** | **0.672** | 0.771 | 0.859 | **0.552** | – |
+| Hybrid, lexical weight 0.3 | 0.328 | 0.626 | 0.784 | 0.871 | 0.467 | 2,449 ms |
+| Hybrid, no trigram, lexical weight 0.3 | 0.326 | 0.626 | **0.786** | **0.871** | 0.466 | **85 ms** |
+| Armenian items only: + English query (dense) | 0.419 | 0.718 | 0.817 | 0.871 | 0.550 | – |
+| Armenian items only: dense only (reference) | 0.419 | 0.668 | 0.776 | 0.871 | 0.533 | – |
+
+- At lexical weight 0.3, removing the trigram branch costs nothing in quality. At weight 1.0 it costs
+  about 5 points of R@1. Lexical search drops from 2.4 s to 85 ms, about 40% of today's answer time.
+- The sweep fuses the top 40 of each branch, as production does. The baseline table above used the top 20,
+  hence the small differences in the "current" row.
+- Weighting lexical at 0.3 recovers the recall that equal-weight fusion loses: R@10 rises from 0.692 to 0.786,
+  slightly above dense alone. Dense alone still has the best top-1. Lexical is kept because exact
+  references (article numbers, quoted phrases) are under-represented in this generated set.
+- Adding an English version of an Armenian question improves R@5 by 5 points and R@10 by 4 points. That
+  supports query translation (2.2), but it is a smaller lever than fusion and generator choice.
+- One trigram query exceeded the 30 s PostgreSQL statement timeout during an earlier, more parallel sweep.
+  Under concurrent chat load this would surface as a failed answer (`search_unavailable`).
+
+### Generator comparison across model families (before the search fix)
+
+Kept for reference. These ran with the old search. Non-Qwen models make the Qwen3.5 prompt budget approximate,
+so section 0 compares Qwen3.5-family models instead.
+
+| Generator (OpenRouter) | Accuracy | Fully correct | Answered | Wrong answers | Faithful | Fluent Armenian | Generator cost / 76 q |
+|---|---|---|---|---|---|---|---|
+| `qwen/qwen3.5-9b` (current) | 0.433 | 0.320 | 0.773 | 17 | 0.414 | 0.862 | $0.032 |
+| `qwen/qwen3.6-flash` | 0.540 | 0.507 | 0.653 | 6 | 0.776 | 0.878 | $0.087 |
+| `google/gemini-3.1-flash-lite` | 0.553 | 0.520 | 0.693 | 8 | **0.865** | **1.000** | $0.100 |
+| `deepseek/deepseek-v4-flash` | **0.573** | **0.560** | 0.733 | 11 | 0.782 | **1.000** | **$0.030** |
+
+All three alternatives beat the current model by 11–14 accuracy points and roughly double faithfulness.
+They abstain more instead of guessing: 6–11 wrong answers against 17. `deepseek-v4-flash` is the best value,
+with the highest accuracy at the same cost as today. `gemini-3.1-flash-lite` is the most faithful to its
+citations. All three accept the app's request (JSON schema, `temperature`, `reasoning.enabled=false`,
+`require_parameters`). `openai/gpt-6-luna` rejects `temperature` under `require_parameters`, and
+`qwen/qwen3.5-flash` ignored the JSON schema in a probe, so both were excluded. 75 questions is a small sample;
+differences under ~5 points are noise. Confirm on the full set before switching
+(`--generator-model ...` without `--split/--language`, about 25 min).
+
+## 2. Answer quality: recommendations
+
+### 2.1 Fix rank fusion: hybrid halved the top hit (done, section 0)
+
+Equal-weight RRF lets a weak lexical list push correct dense hits down: R@1 drops from 0.446 to 0.224.
+Options, cheapest first:
+
+1. Weight the lexical branch at 0.3 in `RankFuser` (new setting `RRF_LEXICAL_WEIGHT`) and turn the trigram
+   branch off (see 3.1). Measured: R@10 0.692 → 0.786, MRR 0.394 → 0.466, lexical latency 2.4 s → 85 ms.
+2. Use lexical mainly for what it is good at: exact references (article numbers, law numbers, quoted
+   phrases). The `ref` branch already weighs double inside the lexical index.
+3. Keep evaluating with `./scripts/eval-qa.sh sweep` before changing defaults. Also check the pilot law
+   dataset (Armenian questions on an Armenian law), where lexical should help most
+   (`evaluation/runner.py --dataset evaluation/datasets/pilot_law_ho63n_v1.jsonl`). Its earlier report
+   already showed dense MRR 0.847 against hybrid 0.829.
+
+### 2.2 Cross-language retrieval (Armenian questions, English documents), optional
+
+Why it was proposed: most FSM documents are English, and Armenian words cannot match English text in the
+keyword index (lexical R@10 0.12 for Armenian questions). Is it still needed after A + B? Probably not yet.
+With lexical down-weighted, Armenian and English questions retrieve equally well (hybrid R@10 0.772 for both;
+accuracy 0.633 Armenian against 0.610 English). The sweep estimates only +4 points R@10 from adding an
+English query, at the cost of an extra LLM call per question. Revisit it if users mostly ask very short or
+keyword-like Armenian questions, or if a corpus mixes many languages.
+
+The documents are English, but users ask in Armenian. Translate the question to English once per request
+and send both queries down the existing multi-query path. `HaystackRagEngine` already supports a second
+query, used today for follow-up rewriting. With OpenRouter this costs about 0.5–1 s and a fraction of a cent.
+Alternatively, detect the language of each chunk at index time and translate only when the selected KBs
+contain mainly English text. The sweep's `dense+en` rows estimate the gain, using the dataset's English
+twin of each Armenian question as the translation.
+
+### 2.3 Statistics reports need structure, not better prompting (largest remaining gap)
+
+Why it matters: after A + B, laws score 0.81, case studies 0.75 and statistics reports 0.45. The statistics
+reports cause 104 of the 137 remaining false abstentions and 84 of the 101 retrieval failures, so no model
+or prompt change can close the gap: the needed information is ambiguous or missing in the stored chunks.
+It is needed only if users ask statistical questions ("how many claims against insurers in Q1 2025").
+If they mainly ask about laws, rules and cases, this can wait. It requires re-processing those documents
+(processing revision bump), so measure with the harness before and after.
+
+Monthly and quarterly statistics are 45% of the test cases and scored 0.30 before A + B. Two causes are
+visible in the data:
+
+- Table serialization loses column headers. A row is stored as
+  `Against banks, in connection with; Natural person: 34; Natural person: 4`, where both columns are
+  labelled "Natural person". The original columns, property and non-property claims, are gone, so neither
+  retrieval nor the model can tell what 34 and 4 mean. Fix multi-row header flattening in
+  `adapters/extract_pdf._docling_table` and in chunking: repeat the full column path per cell, and keep the
+  table caption with every row group.
+- About 60 near-identical monthly templates differ only by month and year, and only the title says which.
+  Parse the period from the title or first lines at ingest (`2024-08`, `2025-Q1`), store it as chunk
+  metadata and a Qdrant payload field, and filter by it when the question names a period.
+- For questions like "how many claims against banks in Q1 2025", a small structured table
+  (`period, category, client type, metric, value`) filled at ingest and queried directly is far more
+  reliable than RAG. The model also sums monthly numbers instead of using the quarterly total, as the
+  judge's notes show.
+
+### 2.4 Generator model
+
+Done (section 0). `qwen/qwen3.5-9b` gave many partially correct answers and had low faithfulness (0.44). It
+added claims that are not in the cited excerpts, such as invented "conflicts" between documents.
+`qwen/qwen3.5-35b-a3b` keeps the Qwen3.5 tokenizer and chat template the app budgets with. On the full set
+it raises faithfulness to 0.85 and cuts wrong answers by two thirds. If the Armenian model trained on the
+Qwen3.5 architecture is later served behind an OpenAI-compatible endpoint (vLLM or Transformers), compare it
+on the same dataset with `--generator-model`. The token-ratio check confirms the budget stays exact.
+
+### 2.5 Near-duplicate documents
+
+`Law on FSM.pdf` / `Law on FSM (1).pdf` / `FSM Law_07.08.24_eng.pdf`, and `1-st qrt 2025.pdf` /
+`1-st qrt 2025 (2).pdf` are separate documents with different checksums. The model sometimes reports
+"contradictions" between copies, and citations split across them. Detect near-duplicates at ingest
+(MinHash over chunk shingles, at least 0.9 similarity) and ask the manager to keep one, or mark the older
+one superseded.
+
+### 2.6 Smaller items
+
+- 6 OCR'd documents (174 pages, including `Annual Report 2024_Final.pdf`) have been waiting in
+  `needs_review` since 2026-12-03 and are invisible to chat. Show the review queue more prominently,
+  or allow "publish with warnings".
+- Query rewriting for follow-up questions (`RAG_QUERY_REWRITE_ENABLED`) was disabled because of CPU cost.
+  With OpenRouter it adds about 1 s, so enable and evaluate it.
+- The reranker (`bge-reranker-v2-m3`) is implemented but off. On CPU it is slow; on OpenRouter-style
+  hosting, or with a GPU, evaluate it on the same dataset.
+- The test set is about 70% numeric questions. Add hand-written questions for procedures and definitions,
+  and review the generated items that failed. Some reference answers may be wrong.
+
+## 3. Performance: recommendations
+
+Where the time goes for one answer (OpenRouter, unloaded): question embedding 0.2 s, Qdrant 0.003 s,
+**lexical search 2.9 s (p50 on generated questions; p90 3.6 s)**, LLM 3–5 s. Lexical search is about half
+of the answer time and lowers ranking quality on this corpus.
+
+### 3.1 Trigram branch of lexical search: seconds per query, linear in corpus size (done: off by default)
+
+`PostgresLexicalIndex` ORs up to 6 `word <% lexical_text` conditions. Common words ("claims", "against",
+"natural") match more than half of all chunks, so PostgreSQL chooses a sequential scan and computes
+`word_similarity` on every row:
+
+```
+Seq Scan on chunks c (actual time=38..1832 ms rows=1559)  -- 6 OR'ed <% conditions, 2,801 chunks
+```
+
+The FTS and reference branches take 2–60 ms. At 10× the corpus the trigram branch would take tens of
+seconds, and under concurrent load Postgres sat at 100% CPU. Fix, in order of preference:
+
+1. Run the trigram branch only as a fallback when FTS returns fewer than N hits (typos, inflections), or
+   drop it. Measure with `./scripts/eval-qa.sh sweep` (`hybrid_no_trigram` row).
+2. If fuzzy matching is needed, use the documented pg_trgm pattern: a `chunk_words(word)` table with a
+   trigram index. Map each query word to similar vocabulary words (`similarity(word, :w) > 0.5`), then
+   query FTS with those words. Cost is milliseconds and independent of chunk length.
+3. Add an `english` tsvector for English chunks. Today everything uses `simple` with no stemming, so
+   "claims" never matches "claim".
+
+### 3.2 Parallelize retrieval branches
+
+The Haystack pipeline runs `lexical` after `query_embedder → dense`, although they are independent.
+Running them concurrently (Haystack `AsyncPipeline`, or a thread pool around the two branches) saves
+min(embedding, lexical) per request: about 0.2 s once 3.1 is fixed.
+
+### 3.3 Prompt size
+
+The mean prompt is 4k tokens (8k for long law answers). Armenian is token-expensive for Qwen. With
+OpenRouter this is cost and latency, not a hard limit. Lowering `EVIDENCE_TARGET_CHUNKS` from 6 to 5 after
+the fusion fix improves top ranks, and enabling the reranker would trim the prompt without losing recall.
+
+### 3.4 Ingestion speed
+
+Median ingest job is 24 s, but the two chart-heavy annual reports took about 1.75 h each (~50 s/page).
+`Law on Securities Market.pdf` (123 pages, no OCR) took 40 min.
+
+- Docling runs TableFormer on every native page with default options. Set
+  `table_structure_options.mode = TableFormerMode.FAST`, and set `accelerator_options.num_threads` to the
+  worker's CPU limit (4).
+- Skip table structure on pages whose pdfium probe finds no ruling lines or grid-like text.
+- `docling_batch_pages = 16` re-opens and re-parses the PDF per batch. A larger batch is fine within the 6 GB
+  limit for text PDFs.
+
+### 3.5 Background work that grows forever
+
+- Done (section 0): quick reconciliation every 5 minutes, deep once a day with retention.
+- Reconciliation ran every 5 minutes and left one `jobs` row and one `outbox_events` row each time
+  (407 reconcile jobs in 4 days). Nothing ever deletes old jobs, outbox events, expired sessions or audit
+  rows. Add a retention step to reconciliation, for example: delete finished reconcile jobs and published
+  outbox events older than 7 days, and expired sessions older than 30 days.
+- Each reconcile scrolls every Qdrant point (`iter_version_ids`) and walks the whole blob tree. Trivial at
+  2.8k chunks, expensive at 1M. Split it: lease recovery, requeue and stale runs every 5 min; orphan
+  vector and blob sweeps hourly or nightly.
+
+### 3.6 Small items
+
+- Done (2026-12-07): `OpenAICompatibleChatModel.capabilities()` caches for 5 minutes like Ollama
+  (`packages/adapters/llm.py`), so `/health/ready` no longer lists every OpenRouter model each poll.
+- Every question makes a separate `/v1/tokenize` call (to reject over-long questions before a run is
+  created) and later `/v1/embeddings`. The embedding endpoint already returns `token_counts` and rejects
+  over-long input with 422, so the length check could move to the embedding call and save a round trip (~10 ms).
+- Done (2026-12-07): OpenRouter `provider.data_collection: deny` in `compose.openrouter.yaml`; see
+  `docs/security.md` (OpenRouter section) for egress and trust boundaries.
+
+## 4. Engineering and operations
+
+- The repository has no commits yet. Commit before making the changes above, so evaluation reports can
+  record `code_version`.
+- Run `./scripts/eval-qa.sh evaluate --split heldout --limit 100` after every change to prompts, chunking,
+  retrieval settings or the model. Keep the `.json` reports to compare runs. About 100 items cost about $0.07.
+- `evaluation/results/local/` is git-ignored. Copy reports you want to keep into `evaluation/results/`.
+
+## 5. Do the workers need to run all the time?
+
+Short answer: the **ingest worker** does not. The **dispatcher** and **maintenance worker** should keep
+running, but they are tiny and could be merged into one process.
+
+| Service | What needs it | Idle cost (measured) | Busy cost | Needed continuously? |
+|---|---|---|---|---|
+| `worker` (ingest: Docling, Tesseract, torch) | Only new uploads, re-OCR and re-index | 72 MB, ~0% CPU (Celery parent + 1 child blocked on Redis) | up to 6 GB / 4 CPU once Docling models load; the child keeps that memory until restart | **No.** 0 ingest jobs in the last 48 h |
+| `dispatcher` | Moves outbox rows to Redis every 2 s; schedules reconciliation | 61 MB | same | Yes, while uploads are possible, or uploads stay "queued" |
+| `worker-maintenance` | Cleanup after deletes/new versions, purge, reconciliation (lease recovery, stale chat runs) | 164 MB | small | Yes, but it could live inside the dispatcher process |
+| `embedding` | **Every chat question** (query embedding) and ingestion | 840 MB | 2 CPU | Yes |
+
+Why it is safe to stop the ingest worker: jobs are durable. The job row and outbox live in PostgreSQL,
+and the Celery message waits in Redis, which is AOF-persisted. A stopped worker only means uploads stay
+`queued` until it starts. Nothing is lost, and leases plus reconciliation already handle a worker that
+disappears mid-job. While it is stopped, reconciliation re-publishes queued jobs every 15 minutes. That
+adds duplicate messages, which the worker discards on claim, but the Redis list grows slowly.
+
+Options, simplest first:
+
+1. **Manual or scripted, Compose today.** Put `worker` under a Compose profile (`profiles: [ingest]`).
+   `scripts/ingest-folder.sh` then runs `docker compose --profile ingest up -d worker`, then
+   `bulk-ingest --wait`, then `docker compose stop worker`. Uploads through the UI need someone to start
+   the worker, or option 2.
+2. **One-shot drain command.** `python -m worker.drain` claims and runs every pending or queued ingest job
+   with the existing `JobRunner` (no Celery involved) and exits when none are left. Trigger it from the
+   ingest script, a systemd timer every few minutes, or cron. The cost is one container start (~10–20 s
+   for Docling imports) per batch, not per document.
+3. **Keep it running but give memory back.** Add `--max-tasks-per-child=20` or
+   `--max-memory-per-child=3000000` (KiB) to the Celery command. The child that loaded Docling is replaced
+   after N documents or above the limit, so idle memory falls back to ~70 MB instead of holding gigabytes.
+   This is the smallest change and keeps UI uploads instant.
+4. **Kubernetes later.** KEDA `ScaledObject` on the Redis list length `ingest`, with `minReplicaCount: 0`,
+   gives true scale-to-zero. The same applies to the maintenance worker with a cron trigger.
+
+Starting containers from inside the dispatcher would need the Docker socket mounted, which is
+root-equivalent on the host. Avoid it.
+
+**Implemented:** a variant of option 3 that avoids reloading models per document. The worker runs
+`--autoscale=1,0`: the ingest process is forked when the first job arrives, handles the whole batch, and
+exits about 30 s after the queue is empty. Option 1 is also in place: `STOP_WORKER_AFTER=1
+./scripts/ingest-folder.sh`. Measured on a real 2-page PDF: worker memory rose to 1.48 GiB during ingestion
+and fell to 271 MiB (container, including reclaimable cache; Celery parent RSS 68 MB) about 20 s after the
+job. Before the change, that memory stayed allocated until restart, up to the 6 GB limit for large OCR
+documents. Merge `worker-maintenance` into the dispatcher only if the container count matters.

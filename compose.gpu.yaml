@@ -1,0 +1,14 @@
+# Linux + NVIDIA override: reserve GPUs for Ollama.
+# Host prerequisites: NVIDIA driver + NVIDIA Container Toolkit (nvidia-ctk runtime configure --runtime=docker).
+# Usage: docker compose -f compose.yaml -f compose.gpu.yaml up -d
+# Verify:  docker compose -f compose.yaml -f compose.gpu.yaml exec ollama nvidia-smi
+#          docker compose -f compose.yaml -f compose.gpu.yaml exec ollama ollama ps   (PROCESSOR column must say GPU)
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

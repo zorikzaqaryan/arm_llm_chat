@@ -1,0 +1,27 @@
+# OPTIONAL Mac development mode: use native Ollama on the host (Metal GPU) instead of the bundled
+# container. This is an explicit departure from full containerization; CPU-only all-Docker mode
+# (compose.yaml alone) remains the reference deployment.
+#
+# Host setup (once):  install Ollama for macOS, then keep it bound to localhost only:
+#   OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 ollama serve
+# Docker Desktop forwards host.docker.internal to the host loopback, so no LAN exposure is needed.
+# Usage: docker compose -f compose.yaml -f compose.mac-external.yaml up -d ...
+services:
+  ollama:
+    profiles: [bundled-ollama]   # disabled in this mode
+
+  model-init:
+    environment:
+      LLM_BASE_URL: ${MAC_OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: !reset {}
+
+  api:
+    environment:
+      LLM_BASE_URL: ${MAC_OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    # The internal backend network has no route to the host; this network allows only reaching it.
+    networks: [backend, hostaccess]
+
+networks:
+  hostaccess: {}

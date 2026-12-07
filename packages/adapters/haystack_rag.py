@@ -1,0 +1,525 @@
+"""Haystack-backed RagEngine. Components wrap project ports; no Haystack type leaves this module.
+
+Retrieval pipeline:  query_embedder -> dense -> fuse <- lexical ; fuse -> authorized_loader -> rerank -> select
+Generation pipeline: pack -> generate -> validate (one bounded repair)
+
+Every retrieval component receives the same server-computed AuthorizedScope. There is no
+unfiltered fallback anywhere: an empty scope yields no candidates.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+from collections.abc import Sequence
+from dataclasses import dataclass
+from typing import Any
+from uuid import UUID
+
+os.environ.setdefault("HAYSTACK_TELEMETRY_ENABLED", "False")
+
+from haystack import Pipeline, component
+
+from application.rag import (
+    INVALID_OUTPUT_TEXT,
+    NO_EVIDENCE_TEXT,
+    REWRITE_SCHEMA,
+    InvalidModelOutput,
+    PromptSet,
+    answer_schema,
+    build_evidence,
+    drop_near_duplicates,
+    expand_short_hits,
+    insufficient_evidence_answer,
+    looks_like_follow_up,
+    pack_evidence,
+    parse_and_validate,
+    rrf_fuse,
+    select_evidence,
+)
+from application.timing import record_llm, stage
+from domain.errors import DomainError, ScopeMissing, ServiceUnavailable
+from domain.models import (
+    Answer,
+    AuthorizedScope,
+    EmbeddingProfile,
+    Evidence,
+    FusedHit,
+    GenerationOptions,
+    LLMMessage,
+    Principal,
+    RankedPassage,
+    SearchHit,
+)
+from domain.ports import (
+    ChatModel,
+    EmbeddingClient,
+    LexicalIndex,
+    ProgressCallback,
+    RagRequest,
+    Reranker,
+    TokenCounter,
+    UnitOfWorkFactory,
+    VectorIndex,
+)
+
+log = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True, slots=True)
+class RagSettings:
+    dense_top_k: int
+    lexical_top_k: int
+    retry_limits: tuple[int, ...]
+    rrf_k: int
+    rerank_top_k: int
+    evidence_target: int
+    evidence_max: int
+    evidence_per_document: int
+    expand_below_tokens: int
+    context_tokens: int
+    max_output_tokens: int
+    available_input_tokens: int
+    temperature: float
+    timeout_seconds: float
+    query_rewrite: bool
+    embedding_max_tokens: int = 512
+    rrf_lexical_weight: float = 1.0
+
+
+def _run_pipeline(pipeline: Pipeline, data: dict[str, Any], include: set[str]) -> dict[str, Any]:
+    """Run a pipeline, re-raising project errors that Haystack wraps in PipelineRuntimeError.
+
+    Infrastructure failures (e.g. inference timeout) must surface with their own code, not as a
+    generic internal error.
+    """
+    try:
+        return pipeline.run(data, include_outputs_from=include)
+    except DomainError:
+        raise
+    except Exception as exc:
+        cause: BaseException | None = exc
+        while cause is not None:
+            if isinstance(cause, DomainError):
+                raise cause from exc
+            cause = cause.__cause__ or cause.__context__
+        raise
+
+
+def _require_scope(scope: Any) -> AuthorizedScope:
+    if not isinstance(scope, AuthorizedScope):
+        raise ScopeMissing()
+    return scope
+
+
+# =========================================================================== components
+
+
+@component
+class QueryEmbedder:
+    def __init__(self, embedder: EmbeddingClient) -> None:
+        self.embedder = embedder
+
+    @component.output_types(vectors=list[list[float]])
+    def run(self, queries: list[str]) -> dict[str, Any]:
+        with stage("embed_query"):
+            batch = self.embedder.embed_queries(queries)
+        return {"vectors": [list(v) for v in batch.vectors]}
+
+
+@component
+class DenseRetriever:
+    def __init__(self, vectors: VectorIndex) -> None:
+        self.vectors = vectors
+
+    @component.output_types(hits=list[SearchHit])
+    def run(
+        self, scope: AuthorizedScope, profile: EmbeddingProfile, vectors: list[list[float]], limit: int
+    ) -> dict[str, Any]:
+        scope = _require_scope(scope)
+        hits: list[SearchHit] = []
+        seen: set[UUID] = set()
+        with stage("vector_search"):
+            per_query = [self.vectors.search(profile, scope, v, limit) for v in vectors]
+        # Interleave per-query results so the original question keeps its top ranks.
+        for i in range(limit):
+            for result in per_query:
+                if i < len(result) and result[i].chunk_id not in seen:
+                    seen.add(result[i].chunk_id)
+                    hits.append(SearchHit(result[i].chunk_id, len(hits) + 1, result[i].score, "dense"))
+        return {"hits": hits[:limit]}
+
+
+@component
+class LexicalRetriever:
+    def __init__(self, lexical: LexicalIndex) -> None:
+        self.lexical = lexical
+
+    @component.output_types(hits=list[SearchHit])
+    def run(self, scope: AuthorizedScope, queries: list[str], limit: int) -> dict[str, Any]:
+        scope = _require_scope(scope)
+        with stage("lexical_search"):
+            branches = {f"q{i}": self.lexical.search(scope, q, limit) for i, q in enumerate(queries)}
+        fused = rrf_fuse(branches, k=60)[:limit]
+        return {"hits": [SearchHit(f.chunk_id, i, f.rrf_score, "lexical") for i, f in enumerate(fused, 1)]}
+
+
+@component
+class RankFuser:
+    def __init__(self, k: int, lexical_weight: float = 1.0) -> None:
+        self.k = k
+        self.weights = {"dense": 1.0, "lexical": lexical_weight}
+
+    @component.output_types(fused=list[FusedHit])
+    def run(self, dense: list[SearchHit], lexical: list[SearchHit]) -> dict[str, Any]:
+        return {"fused": rrf_fuse({"dense": dense, "lexical": lexical}, k=self.k, weights=self.weights)}
+
+
+@component
+class AuthorizedPassageLoader:
+    """Re-checks every candidate against PostgreSQL ACLs, active versions and tombstones
+    before any text is loaded. Stale/staged/superseded/deleted vectors are dropped here."""
+
+    def __init__(self, uow: UnitOfWorkFactory) -> None:
+        self.uow = uow
+
+    @component.output_types(passages=list[RankedPassage], raw_candidates=int, authorized=int)
+    def run(self, scope: AuthorizedScope, fused: list[FusedHit], keep: int) -> dict[str, Any]:
+        scope = _require_scope(scope)
+        ids = [f.chunk_id for f in fused]
+        with stage("acl_check"), self.uow() as uow:
+            loaded = {p.chunk_id: p for p in uow.chunks.load_authorized_passages(scope, ids)}
+        ranked: list[RankedPassage] = []
+        for rank, hit in enumerate(fused, start=1):
+            passage = loaded.get(hit.chunk_id)
+            if passage is not None:
+                ranked.append(RankedPassage(passage=passage, score=hit.rrf_score, fused_rank=rank))
+        ranked = drop_near_duplicates(ranked)
+        return {"passages": ranked[:keep], "raw_candidates": len(ids), "authorized": len(ranked)}
+
+
+@component
+class RerankStep:
+    def __init__(self, reranker: Reranker) -> None:
+        self.reranker = reranker
+
+    @component.output_types(passages=list[RankedPassage], degraded=list[str])
+    def run(self, query: str, passages: list[RankedPassage]) -> dict[str, Any]:
+        if self.reranker.name == "none" or not passages:
+            return {"passages": passages, "degraded": []}
+        try:
+            with stage("rerank"):
+                return {"passages": self.reranker.rank(query, passages), "degraded": []}
+        except ServiceUnavailable:
+            log.warning("reranker unavailable; using fused order (degraded)")
+            return {"passages": passages, "degraded": ["reranker_unavailable"]}
+
+
+@component
+class EvidenceSelector:
+    def __init__(self, target: int, maximum: int, per_document: int) -> None:
+        self.target, self.maximum, self.per_document = target, maximum, per_document
+
+    @component.output_types(selected=list[RankedPassage])
+    def run(self, passages: list[RankedPassage]) -> dict[str, Any]:
+        return {
+            "selected": select_evidence(
+                passages, target=self.target, maximum=self.maximum, per_document=self.per_document
+            )
+        }
+
+
+@component
+class ContextExpander:
+    def __init__(self, uow: UnitOfWorkFactory, min_tokens: int) -> None:
+        self.uow = uow
+        self.min_tokens = min_tokens
+
+    @component.output_types(evidence=list[Evidence])
+    def run(self, scope: AuthorizedScope, selected: list[RankedPassage]) -> dict[str, Any]:
+        scope = _require_scope(scope)
+
+        def neighbors(version_id: UUID, ordinals: Sequence[int]) -> Any:
+            with self.uow() as uow:
+                return uow.chunks.load_neighbors(scope, version_id, ordinals)
+
+        with stage("context_expand"):
+            groups = expand_short_hits(selected, neighbors, min_tokens=self.min_tokens)
+        return {"evidence": build_evidence(groups)}
+
+
+@component
+class EvidencePacker:
+    def __init__(self, counter: TokenCounter, prompts: PromptSet, available_input_tokens: int) -> None:
+        self.counter = counter
+        self.prompts = prompts
+        self.available = available_input_tokens
+
+    @component.output_types(evidence=list[Evidence], messages=list[LLMMessage], prompt_tokens=int, notes=list[str])
+    def run(self, question: str, evidence: list[Evidence], history: list[LLMMessage]) -> dict[str, Any]:
+        with stage("prompt_pack"):
+            kept, messages, tokens, notes = pack_evidence(
+                self.counter, self.prompts, question, evidence, history, available_input_tokens=self.available
+            )
+        return {"evidence": kept, "messages": messages, "prompt_tokens": tokens, "notes": notes}
+
+
+@component
+class StructuredGenerator:
+    def __init__(self, model: ChatModel, options: GenerationOptions) -> None:
+        self.model = model
+        self.options = options
+
+    @component.output_types(raw=str, usage=dict[str, Any])
+    def run(self, messages: list[LLMMessage], evidence: list[Evidence]) -> dict[str, Any]:
+        opts = GenerationOptions(
+            max_output_tokens=self.options.max_output_tokens,
+            temperature=self.options.temperature,
+            timeout_seconds=self.options.timeout_seconds,
+            context_tokens=self.options.context_tokens,
+            json_schema=answer_schema([e.marker for e in evidence]),
+        )
+        with stage("llm_generate"):
+            result = self.model.generate(messages, opts)
+        record_llm("generate", result)
+        return {
+            "raw": result.text,
+            "usage": {
+                "prompt_tokens": result.prompt_tokens,
+                "completion_tokens": result.completion_tokens,
+                "duration_ms": result.duration_ms,
+                "finish_reason": result.finish_reason,
+                "model": result.model,
+            },
+        }
+
+
+@component
+class AnswerValidator:
+    """Pydantic validation + source allowlist; at most one repair attempt, then safe abstention."""
+
+    def __init__(self, model: ChatModel, prompts: PromptSet, options: GenerationOptions) -> None:
+        self.model = model
+        self.prompts = prompts
+        self.options = options
+
+    @component.output_types(answer=Answer, repair_attempted=bool, repair_usage=dict)
+    def run(
+        self, raw: str, evidence: list[Evidence], messages: list[LLMMessage], usage: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
+        try:
+            return {"answer": parse_and_validate(raw, evidence), "repair_attempted": False, "repair_usage": {}}
+        except InvalidModelOutput as first:
+            markers = ", ".join(e.marker for e in evidence) or "—"
+            if (usage or {}).get("finish_reason") == "length":
+                # Truncated output: echoing it back would truncate again; ask for a shorter answer.
+                reason = (
+                    "պատասխանը չափազանց երկար էր և կտրվեց։ Գրիր զգալիորեն ավելի կարճ՝ առավելագույնը 3 պարբերություն"
+                )
+                repair_messages = [
+                    *messages,
+                    LLMMessage("user", self.prompts.repair.format(error=reason, markers=markers)),
+                ]
+            else:
+                repair_messages = [
+                    *messages,
+                    LLMMessage("assistant", raw[:4000]),
+                    LLMMessage("user", self.prompts.repair.format(error=first.reason, markers=markers)),
+                ]
+            opts = GenerationOptions(
+                max_output_tokens=self.options.max_output_tokens,
+                temperature=0.0,
+                timeout_seconds=self.options.timeout_seconds,
+                context_tokens=self.options.context_tokens,
+                json_schema=answer_schema([e.marker for e in evidence]),
+            )
+            with stage("llm_repair"):
+                result = self.model.generate(repair_messages, opts)
+            record_llm("repair", result)
+            usage = {
+                "prompt_tokens": result.prompt_tokens,
+                "completion_tokens": result.completion_tokens,
+                "duration_ms": result.duration_ms,
+            }
+            try:
+                return {
+                    "answer": parse_and_validate(result.text, evidence),
+                    "repair_attempted": True,
+                    "repair_usage": usage,
+                }
+            except InvalidModelOutput as second:
+                log.warning("model output invalid after repair: %s", second.reason)
+                answer = insufficient_evidence_answer(INVALID_OUTPUT_TEXT)
+                return {
+                    "answer": Answer(
+                        answer.status, answer.paragraphs, answer.limitations, (), degraded=("invalid_model_output",)
+                    ),
+                    "repair_attempted": True,
+                    "repair_usage": usage,
+                }
+
+
+# =========================================================================== engine
+
+
+class HaystackRagEngine:
+    def __init__(
+        self,
+        *,
+        uow: UnitOfWorkFactory,
+        embedder: EmbeddingClient,
+        vectors: VectorIndex,
+        lexical: LexicalIndex,
+        reranker: Reranker,
+        model: ChatModel,
+        counter: TokenCounter,
+        prompts: PromptSet,
+        settings: RagSettings,
+    ) -> None:
+        self.embedder = embedder
+        self.model = model
+        self.prompts = prompts
+        self.settings = settings
+        self.counter = counter
+        options = GenerationOptions(
+            max_output_tokens=settings.max_output_tokens,
+            temperature=settings.temperature,
+            timeout_seconds=settings.timeout_seconds,
+            context_tokens=settings.context_tokens,
+        )
+        self.options = options
+
+        r = Pipeline()
+        r.add_component("query_embedder", QueryEmbedder(embedder))
+        r.add_component("dense", DenseRetriever(vectors))
+        r.add_component("lexical", LexicalRetriever(lexical))
+        r.add_component("fuse", RankFuser(settings.rrf_k, settings.rrf_lexical_weight))
+        r.add_component("authorized_loader", AuthorizedPassageLoader(uow))
+        r.add_component("rerank", RerankStep(reranker))
+        r.add_component(
+            "select", EvidenceSelector(settings.evidence_target, settings.evidence_max, settings.evidence_per_document)
+        )
+        r.add_component("expand", ContextExpander(uow, settings.expand_below_tokens))
+        r.connect("query_embedder.vectors", "dense.vectors")
+        r.connect("dense.hits", "fuse.dense")
+        r.connect("lexical.hits", "fuse.lexical")
+        r.connect("fuse.fused", "authorized_loader.fused")
+        r.connect("authorized_loader.passages", "rerank.passages")
+        r.connect("rerank.passages", "select.passages")
+        r.connect("select.selected", "expand.selected")
+        self.retrieval = r
+
+        g = Pipeline()
+        g.add_component("pack", EvidencePacker(counter, prompts, settings.available_input_tokens))
+        g.add_component("generate", StructuredGenerator(model, options))
+        g.add_component("validate", AnswerValidator(model, prompts, options))
+        g.connect("pack.messages", "generate.messages")
+        g.connect("pack.evidence", "generate.evidence")
+        g.connect("generate.raw", "validate.raw")
+        g.connect("generate.usage", "validate.usage")
+        g.connect("pack.evidence", "validate.evidence")
+        g.connect("pack.messages", "validate.messages")
+        self.generation = g
+
+    # ------------------------------------------------------------------ rewrite
+    def _rewrite(self, question: str, history: Sequence[LLMMessage]) -> str | None:
+        if not self.settings.query_rewrite or not history or not looks_like_follow_up(question):
+            return None
+        transcript = "\n".join(f"{m.role}: {m.content[:800]}" for m in history[-4:])
+        messages = [
+            LLMMessage("system", self.prompts.rewrite_system),
+            LLMMessage("user", f"Զրույց.\n{transcript}\n\nՎերջին հարցը. {question}"),
+        ]
+        result = self.model.generate(
+            messages,
+            GenerationOptions(
+                max_output_tokens=128,
+                temperature=0.0,
+                timeout_seconds=self.settings.timeout_seconds,
+                context_tokens=self.settings.context_tokens,
+                json_schema=REWRITE_SCHEMA,
+            ),
+        )
+        record_llm("rewrite", result)
+        try:
+            query = str(json.loads(result.text).get("query", "")).strip()
+        except (ValueError, AttributeError):
+            return None
+        if not query or query == question:
+            return None
+        if self.embedder.count_tokens("query", [query])[0] > self.settings.embedding_max_tokens:
+            return None  # fall back to the valid original query
+        return query
+
+    # ------------------------------------------------------------------ answer
+    def answer(self, request: RagRequest, principal: Principal, progress: ProgressCallback) -> Answer:
+        scope = _require_scope(request.scope)
+        diagnostics: dict[str, Any] = {}
+        if scope.is_empty:
+            return insufficient_evidence_answer(NO_EVIDENCE_TEXT)
+
+        with stage("query_rewrite"):
+            rewritten = self._rewrite(request.question, request.history)
+        queries = [request.question] + ([rewritten] if rewritten else [])
+        diagnostics["rewritten_query_used"] = bool(rewritten)
+
+        progress("retrieving", {})
+        limits = (self.settings.dense_top_k, *self.settings.retry_limits)
+        out: dict[str, Any] = {}
+        for attempt, limit in enumerate(limits):
+            out = _run_pipeline(
+                self.retrieval,
+                {
+                    "query_embedder": {"queries": queries},
+                    "dense": {
+                        "scope": scope,
+                        "profile": request.profile,
+                        "limit": max(limit, self.settings.dense_top_k),
+                    },
+                    "lexical": {"scope": scope, "queries": queries, "limit": max(limit, self.settings.lexical_top_k)},
+                    "authorized_loader": {"scope": scope, "keep": self.settings.rerank_top_k},
+                    "rerank": {"query": request.question},
+                    "expand": {"scope": scope},
+                },
+                {"authorized_loader", "rerank", "dense", "lexical"},
+            )
+            authorized = out["authorized_loader"]["authorized"]
+            raw = out["authorized_loader"]["raw_candidates"]
+            saturated = len(out["dense"]["hits"]) >= limit or len(out["lexical"]["hits"]) >= limit
+            diagnostics[f"retrieval_attempt_{attempt}"] = {"limit": limit, "raw": raw, "authorized": authorized}
+            if authorized >= self.settings.evidence_target or not saturated:
+                break  # enough authorized evidence, or the index has nothing more to give
+        evidence: list[Evidence] = out["expand"]["evidence"]
+        degraded = tuple(out["rerank"]["degraded"])
+        diagnostics["dense_hits"] = len(out["dense"]["hits"])
+        diagnostics["lexical_hits"] = len(out["lexical"]["hits"])
+        if not evidence:
+            ans = insufficient_evidence_answer(NO_EVIDENCE_TEXT)
+            return Answer(ans.status, ans.paragraphs, ans.limitations, (), degraded, diagnostics)
+
+        progress("generating", {"sources": len(evidence)})
+        gen = _run_pipeline(
+            self.generation,
+            {"pack": {"question": request.question, "evidence": evidence, "history": list(request.history)}},
+            {"pack", "generate"},
+        )
+        progress("validating", {})
+        answer: Answer = gen["validate"]["answer"]
+        diagnostics.update(
+            {
+                "prompt_tokens_local": gen["pack"]["prompt_tokens"],
+                "packing_notes": gen["pack"]["notes"],
+                "evidence_supplied": [e.marker for e in gen["pack"]["evidence"]],
+                "usage": gen["generate"]["usage"],
+                "repair_attempted": gen["validate"]["repair_attempted"],
+            }
+        )
+        return Answer(
+            answer.status,
+            answer.paragraphs,
+            answer.limitations,
+            answer.evidence,
+            tuple(dict.fromkeys(degraded + answer.degraded)),
+            diagnostics,
+        )

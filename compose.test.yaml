@@ -1,0 +1,72 @@
+# Disposable integration environment: isolated project name, tmpfs volumes, no published ports.
+# Usage:
+#   docker compose -f compose.test.yaml build tests
+#   docker compose -f compose.test.yaml run --rm tests                       # unit + integration + security
+#   docker compose -f compose.test.yaml run --rm tests pytest -m model ...   # opt-in real-model tests
+#   docker compose -f compose.test.yaml down -v
+name: armchat-test
+
+services:
+  postgres:
+    image: postgres:17.12-trixie
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: test-superuser
+      POSTGRES_DB: armchat
+      POSTGRES_APP_PASSWORD_FILE: /run/test-secrets/app
+      POSTGRES_MIGRATION_PASSWORD_FILE: /run/test-secrets/migrator
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
+    volumes:
+      - ./docker/postgres/10-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+      - ./tests/integration/secrets:/run/test-secrets:ro
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d armchat"]
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:8.2.11-bookworm
+    tmpfs: [/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    tmpfs: [/qdrant/storage]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 2s
+      retries: 30
+
+  tests:
+    build: {context: ., dockerfile: docker/worker.Dockerfile, target: test}
+    image: armchat-tests:0.1.0
+    environment:
+      APP_ENV: test
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: armchat
+      POSTGRES_APP_USER: armchat_app
+      POSTGRES_APP_PASSWORD_FILE: /run/test-secrets/app
+      POSTGRES_MIGRATION_USER: armchat_migrator
+      POSTGRES_MIGRATION_PASSWORD_FILE: /run/test-secrets/migrator
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+      BLOB_ROOT: /data/blobs
+      STAGING_ROOT: /data/staging
+      HAYSTACK_TELEMETRY_ENABLED: "False"
+      ARMCHAT_INTEGRATION: "1"
+      # Opt-in real model services for `-m model` tests (left unset => those tests are skipped):
+      EMBEDDING_BASE_URL: ${TEST_EMBEDDING_BASE_URL:-}
+      LLM_BASE_URL: ${TEST_LLM_BASE_URL:-}
+    volumes:
+      - ./tests/integration/secrets:/run/test-secrets:ro
+    tmpfs: [/data/blobs:uid=10001, /data/staging:uid=10001]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      qdrant: {condition: service_healthy}

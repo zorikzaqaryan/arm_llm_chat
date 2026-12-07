@@ -1,0 +1,18 @@
+---
+description: Adapter, settings and dependency-wiring conventions
+globs: packages/adapters/**,apps/**
+alwaysApply: false
+---
+
+# Adapters, settings, wiring
+
+- All configuration lives in `adapters/settings.py` (`Settings`, Pydantic, env var = upper-case field name,
+  `NAME_FILE` for secrets). Never read `os.environ` for app config elsewhere.
+- A new setting needs: field with `Field(ge/le)` bounds and a comment, entry in `safe_summary()` if it changes
+  behaviour, wiring in `adapters/wiring.py`, line in `.env.example`, test in
+  `tests/unit/test_policy_and_settings.py`. Skill: `armchat-add-setting`.
+- `wiring.Container` builds everything lazily with `cached_property`; construct adapters there, not in apps.
+- Vendor errors are translated to `domain.errors` at the adapter boundary (`ServiceUnavailable` with a code).
+- SQL: SQLAlchemy Core in `adapters/db/repositories.py`; callers commit explicitly (`uow.commit()`); the
+  engine hides bound parameters in logs. Keep it that way.
+- Code in containers comes from the image: after edits here, rebuild (skill `armchat-deploy`).

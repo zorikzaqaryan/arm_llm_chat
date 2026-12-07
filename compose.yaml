@@ -1,0 +1,337 @@
+# Fully containerized CPU deployment (base). Only the UI is published, on 127.0.0.1.
+name: armchat
+
+x-app-env: &app-env
+  env_file:
+    - path: .env
+      required: false
+  environment: &app-environment
+    POSTGRES_HOST: postgres
+    POSTGRES_DB: armchat
+    POSTGRES_APP_USER: armchat_app
+    POSTGRES_APP_PASSWORD_FILE: /run/secrets/postgres_app_password
+    REDIS_URL: redis://redis:6379/0
+    QDRANT_URL: http://qdrant:6333
+    BLOB_ROOT: /data/blobs
+    STAGING_ROOT: /data/staging
+    TMPDIR: /data/staging
+    HF_HOME: /models/hf
+    HF_HUB_OFFLINE: "1"
+    HAYSTACK_TELEMETRY_ENABLED: "False"
+
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  restart: unless-stopped
+  stop_grace_period: 40s
+
+services:
+  postgres:
+    image: postgres:17.12-trixie
+    <<: *hardening
+    cap_drop: []
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: armchat
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_superuser_password
+      POSTGRES_APP_PASSWORD_FILE: /run/secrets/postgres_app_password
+      POSTGRES_MIGRATION_PASSWORD_FILE: /run/secrets/postgres_migration_password
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
+    secrets: [postgres_superuser_password, postgres_app_password, postgres_migration_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/10-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d armchat"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    deploy:
+      resources:
+        limits: {memory: 1g}
+
+  redis:
+    image: redis:8.2.11-bookworm
+    <<: *hardening
+    cap_drop: []
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--save", "60", "1",
+              "--maxmemory-policy", "noeviction"]
+    volumes: [redisdata:/data]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    deploy:
+      resources:
+        limits: {memory: 256m}
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    <<: *hardening
+    cap_drop: []
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__SERVICE__ENABLE_CORS: "false"
+    volumes: [qdrantdata:/qdrant/storage, qdrantsnapshots:/qdrant/snapshots]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    deploy:
+      resources:
+        limits: {memory: 1g}
+
+  ollama:
+    image: ollama/ollama:0.40.19
+    <<: *hardening
+    cap_drop: []
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_KEEP_ALIVE: 30m
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_CONTEXT_LENGTH: ${LLM_CONTEXT_TOKENS:-8192}
+    volumes: [ollamadata:/root/.ollama]
+    # `egress` is needed only for `ollama pull` during model-init; see docs/security.md to remove it.
+    networks: [backend, egress]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  migrate:
+    build: {context: ., dockerfile: docker/backend.Dockerfile, target: runtime}
+    image: armchat-backend:0.1.0
+    <<: *app-env
+    environment:
+      <<: *app-environment
+      POSTGRES_MIGRATION_USER: armchat_migrator
+      POSTGRES_MIGRATION_PASSWORD_FILE: /run/secrets/postgres_migration_password
+    secrets: [postgres_migration_password]
+    command: ["alembic", "upgrade", "head"]
+    networks: [backend]
+    restart: "no"
+    profiles: [setup]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  model-init:
+    build: {context: ., dockerfile: docker/worker.Dockerfile, target: runtime}
+    image: armchat-worker:0.1.0
+    <<: *app-env
+    environment:
+      <<: *app-environment
+      HF_HUB_OFFLINE: "0"
+    command: ["python", "-m", "worker.model_init"]
+    volumes:
+      - models:/models
+      - ./config/generated:/app/config/generated
+    networks: [backend, egress]
+    restart: "no"
+    profiles: [setup]
+    depends_on:
+      ollama: {condition: service_healthy}
+
+  # Operator tasks needing the migration credential (backup, restore-verify): `docker compose run --rm ops ...`
+  ops:
+    image: armchat-backend:0.1.0
+    <<: *app-env
+    environment:
+      <<: *app-environment
+      POSTGRES_MIGRATION_USER: armchat_migrator
+      POSTGRES_MIGRATION_PASSWORD_FILE: /run/secrets/postgres_migration_password
+    secrets: [postgres_app_password, postgres_migration_password]
+    volumes:
+      - blobs:/data/blobs:ro
+      - backups:/backups
+      - ./config/generated:/app/config/generated:ro
+    networks: [backend]
+    restart: "no"
+    profiles: [ops]
+    entrypoint: ["python", "-m", "api.cli"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  api:
+    image: armchat-backend:0.1.0
+    build: {context: ., dockerfile: docker/backend.Dockerfile, target: runtime}
+    <<: [*app-env, *hardening]
+    secrets: [postgres_app_password]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - blobs:/data/blobs
+      - staging:/data/staging
+      - models:/models:ro
+      - ./config/generated:/app/config/generated:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    deploy:
+      resources:
+        limits: {memory: 1536m}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+
+  dispatcher:
+    image: armchat-backend:0.1.0
+    <<: [*app-env, *hardening]
+    command: ["python", "-m", "worker.dispatcher"]
+    secrets: [postgres_app_password]
+    read_only: true
+    tmpfs: [/tmp]
+    networks: [backend]
+    deploy:
+      resources:
+        limits: {memory: 256m}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+  worker:
+    image: armchat-worker:0.1.0
+    build: {context: ., dockerfile: docker/worker.Dockerfile, target: runtime}
+    <<: [*app-env, *hardening]
+    # --autoscale=1,0: the ingest process (Docling/Tesseract models, several GB) is forked when a job
+    # arrives, stays for the whole batch, and exits ~30 s after the queue is empty. Idle cost: the
+    # Celery parent only (~70 MB). Jobs are durable, so the service may also be stopped entirely.
+    command: ["celery", "-A", "worker.celery_app", "worker", "-Q", "ingest", "--autoscale=1,0", "--without-gossip",
+              "--without-mingle", "-Ofair", "--loglevel", "INFO"]
+    environment:
+      <<: *app-environment
+      WORKER_ROLE: ingest
+    secrets: [postgres_app_password]
+    read_only: true
+    tmpfs: [/tmp, "/home/app:uid=10001,gid=10001,mode=0700"]
+    volumes:
+      - blobs:/data/blobs
+      - staging:/data/staging
+      - models:/models:ro
+    networks: [backend]
+    deploy:
+      resources:
+        limits: {memory: 6g, cpus: "4"}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+
+  worker-maintenance:
+    image: armchat-backend:0.1.0
+    <<: [*app-env, *hardening]
+    environment:
+      <<: *app-environment
+      WORKER_ROLE: maintenance
+    command: ["celery", "-A", "worker.celery_app", "worker", "-Q", "maintenance", "-c", "1", "--without-gossip",
+              "--without-mingle", "--loglevel", "INFO"]
+    secrets: [postgres_app_password]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - blobs:/data/blobs
+      - staging:/data/staging
+    networks: [backend]
+    deploy:
+      resources:
+        limits: {memory: 512m}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+  embedding:
+    image: armchat-embedding:0.1.0
+    build: {context: ., dockerfile: docker/embedding.Dockerfile, target: runtime}
+    <<: *hardening
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HF_HOME: /models/hf
+      HF_HUB_OFFLINE: "1"
+      EMBEDDING_TORCH_THREADS: "4"
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: [models:/models:ro]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/health/live', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    deploy:
+      resources:
+        limits: {memory: 3g, cpus: "4"}
+
+  ui:
+    image: armchat-ui:0.1.0
+    build: {context: ., dockerfile: docker/ui.Dockerfile, target: runtime}
+    <<: *hardening
+    environment:
+      API_BASE_URL: http://api:8000
+    read_only: true
+    tmpfs: [/tmp, "/home/app:uid=10001,gid=10001,mode=0700"]
+    ports:
+      - "127.0.0.1:${UI_PORT:-8501}:8501"
+    networks: [backend, frontend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits: {memory: 768m}
+    depends_on:
+      api: {condition: service_healthy}
+
+  reranker:
+    image: armchat-reranker:0.1.0
+    build: {context: ., dockerfile: docker/reranker.Dockerfile, target: runtime}
+    <<: *hardening
+    environment:
+      HF_HOME: /models/hf
+      HF_HUB_OFFLINE: "1"
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: [models:/models:ro]
+    networks: [backend]
+    profiles: [reranker]
+
+networks:
+  backend:
+    internal: true  # no outbound internet for runtime services
+  frontend: {}
+  egress: {}
+
+volumes:
+  pgdata: {}
+  redisdata: {}
+  qdrantdata: {}
+  qdrantsnapshots: {}
+  ollamadata: {}
+  blobs: {}
+  staging: {}
+  models: {}
+  backups: {}
+
+secrets:
+  postgres_superuser_password:
+    file: ./secrets/postgres_superuser_password.txt
+  postgres_app_password:
+    file: ./secrets/postgres_app_password.txt
+  postgres_migration_password:
+    file: ./secrets/postgres_migration_password.txt

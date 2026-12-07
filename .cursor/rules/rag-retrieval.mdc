@@ -1,0 +1,21 @@
+---
+description: Retrieval and generation pipeline invariants and measured defaults
+globs: packages/application/rag.py,packages/adapters/haystack_rag.py,packages/adapters/db/lexical.py,packages/adapters/qdrant_index.py,packages/adapters/reranker.py,packages/adapters/llm.py
+alwaysApply: false
+---
+
+# RAG pipeline
+
+Security (never weaken):
+- Every retriever receives the same `AuthorizedScope`; empty scope returns nothing; no unfiltered retry.
+- `AuthorizedPassageLoader` re-checks candidates in PostgreSQL before any text is loaded.
+- Model output: JSON schema whose `source_ids` enum is the supplied markers; validate, one repair, then abstain.
+
+Measured defaults (docs/improvements.md, section 0). Do not change without measuring:
+- `RRF_LEXICAL_WEIGHT=0.3`, `LEXICAL_TRIGRAM_ENABLED=false`. The trigram branch is a sequential scan
+  (~2.5 s per query on 2.8k chunks).
+- Prompt budget is counted with the Qwen3.5 tokenizer; keep the generator in the Qwen3.5 family and
+  `LLM_PROMPT_SAFETY_TOKENS >= 256` (some providers add a fixed 180 tokens).
+
+Pure logic goes in `application/rag.py` (unit-testable); `haystack_rag.py` only wires components.
+Before/after any change here: skill `armchat-retrieval-change` (sweep + held-out eval).

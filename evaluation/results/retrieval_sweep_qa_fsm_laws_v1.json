@@ -1,0 +1,7390 @@
+{
+  "dataset": "evaluation/datasets/generated/qa_fsm_laws_v1.jsonl",
+  "errors": [
+    {
+      "id": "claim-lodged-against-an-insurance-compan-70b0fb-c6-en",
+      "language": "en",
+      "error": "OperationalError"
+    }
+  ],
+  "all": {
+    "dense": {
+      "n": 481,
+      "R@1": 0.447,
+      "R@5": 0.672,
+      "R@10": 0.771,
+      "R@20": 0.859,
+      "MRR": 0.552
+    },
+    "dense+en": {
+      "n": 241,
+      "R@1": 0.419,
+      "R@5": 0.718,
+      "R@10": 0.817,
+      "R@20": 0.871,
+      "MRR": 0.55
+    },
+    "dense+en_lexical_en_w0.3": {
+      "n": 241,
+      "R@1": 0.336,
+      "R@5": 0.68,
+      "R@10": 0.813,
+      "R@20": 0.892,
+      "MRR": 0.484
+    },
+    "hybrid_current": {
+      "n": 481,
+      "R@1": 0.264,
+      "R@5": 0.534,
+      "R@10": 0.692,
+      "R@20": 0.802,
+      "MRR": 0.394
+    },
+    "hybrid_lexical_w0.3": {
+      "n": 481,
+      "R@1": 0.328,
+      "R@5": 0.626,
+      "R@10": 0.784,
+      "R@20": 0.871,
+      "MRR": 0.467
+    },
+    "hybrid_no_trigram": {
+      "n": 481,
+      "R@1": 0.208,
+      "R@5": 0.528,
+      "R@10": 0.682,
+      "R@20": 0.794,
+      "MRR": 0.36
+    },
+    "hybrid_no_trigram_w0.3": {
+      "n": 481,
+      "R@1": 0.326,
+      "R@5": 0.626,
+      "R@10": 0.786,
+      "R@20": 0.871,
+      "MRR": 0.466
+    }
+  },
+  "hy": {
+    "dense": {
+      "n": 241,
+      "R@1": 0.419,
+      "R@5": 0.668,
+      "R@10": 0.776,
+      "R@20": 0.871,
+      "MRR": 0.533
+    },
+    "dense+en": {
+      "n": 241,
+      "R@1": 0.419,
+      "R@5": 0.718,
+      "R@10": 0.817,
+      "R@20": 0.871,
+      "MRR": 0.55
+    },
+    "dense+en_lexical_en_w0.3": {
+      "n": 241,
+      "R@1": 0.336,
+      "R@5": 0.68,
+      "R@10": 0.813,
+      "R@20": 0.892,
+      "MRR": 0.484
+    },
+    "hybrid_current": {
+      "n": 241,
+      "R@1": 0.187,
+      "R@5": 0.519,
+      "R@10": 0.68,
+      "R@20": 0.805,
+      "MRR": 0.341
+    },
+    "hybrid_lexical_w0.3": {
+      "n": 241,
+      "R@1": 0.29,
+      "R@5": 0.618,
+      "R@10": 0.801,
+      "R@20": 0.896,
+      "MRR": 0.44
+    },
+    "hybrid_no_trigram": {
+      "n": 241,
+      "R@1": 0.17,
+      "R@5": 0.519,
+      "R@10": 0.676,
+      "R@20": 0.801,
+      "MRR": 0.334
+    },
+    "hybrid_no_trigram_w0.3": {
+      "n": 241,
+      "R@1": 0.286,
+      "R@5": 0.618,
+      "R@10": 0.801,
+      "R@20": 0.896,
+      "MRR": 0.438
+    }
+  },
+  "en": {
+    "dense": {
+      "n": 240,
+      "R@1": 0.475,
+      "R@5": 0.675,
+      "R@10": 0.767,
+      "R@20": 0.846,
+      "MRR": 0.57
+    },
+    "hybrid_current": {
+      "n": 240,
+      "R@1": 0.342,
+      "R@5": 0.55,
+      "R@10": 0.704,
+      "R@20": 0.8,
+      "MRR": 0.447
+    },
+    "hybrid_lexical_w0.3": {
+      "n": 240,
+      "R@1": 0.367,
+      "R@5": 0.633,
+      "R@10": 0.767,
+      "R@20": 0.846,
+      "MRR": 0.494
+    },
+    "hybrid_no_trigram": {
+      "n": 240,
+      "R@1": 0.246,
+      "R@5": 0.537,
+      "R@10": 0.688,
+      "R@20": 0.787,
+      "MRR": 0.385
+    },
+    "hybrid_no_trigram_w0.3": {
+      "n": 240,
+      "R@1": 0.367,
+      "R@5": 0.633,
+      "R@10": 0.771,
+      "R@20": 0.846,
+      "MRR": 0.493
+    }
+  },
+  "lexical_latency_ms": {
+    "full_p50": 2449,
+    "no_trigram_p50": 85
+  },
+  "items": [
+    {
+      "id": "1-1-ab11ca-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 622,
+      "lexical_no_trigram_ms": 51
+    },
+    {
+      "id": "1-1-ab11ca-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 15,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 9
+      },
+      "lexical_full_ms": 2984,
+      "lexical_no_trigram_ms": 91
+    },
+    {
+      "id": "1-1-ab11ca-c5-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 471,
+      "lexical_no_trigram_ms": 31
+    },
+    {
+      "id": "1-1-ab11ca-c5-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 15,
+        "hybrid_no_trigram": 14,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8
+      },
+      "lexical_full_ms": 2744,
+      "lexical_no_trigram_ms": 54
+    },
+    {
+      "id": "1-st-qrt-2024-733f18-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 11,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 16,
+        "hybrid_no_trigram_w0.3": 16,
+        "dense+en": 9,
+        "dense+en_lexical_en_w0.3": 15
+      },
+      "lexical_full_ms": 2209,
+      "lexical_no_trigram_ms": 53
+    },
+    {
+      "id": "1-st-qrt-2024-733f18-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 13,
+        "hybrid_no_trigram_w0.3": 11
+      },
+      "lexical_full_ms": 2910,
+      "lexical_no_trigram_ms": 104
+    },
+    {
+      "id": "1-st-qrt-2025-2-73820b-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2214,
+      "lexical_no_trigram_ms": 108
+    },
+    {
+      "id": "1-st-qrt-2025-2-73820b-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": null,
+        "hybrid_no_trigram": 20,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 9
+      },
+      "lexical_full_ms": 3121,
+      "lexical_no_trigram_ms": 193
+    },
+    {
+      "id": "1-st-qrt-2025-2-73820b-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 20,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 20,
+        "hybrid_no_trigram_w0.3": 20,
+        "dense+en": 18,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2192,
+      "lexical_no_trigram_ms": 60
+    },
+    {
+      "id": "1-st-qrt-2025-2-73820b-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 9,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2950,
+      "lexical_no_trigram_ms": 111
+    },
+    {
+      "id": "1-st-qrt-2025-9c7154-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 16,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": 8,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2238,
+      "lexical_no_trigram_ms": 73
+    },
+    {
+      "id": "1-st-qrt-2025-9c7154-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 4
+      },
+      "lexical_full_ms": 2991,
+      "lexical_no_trigram_ms": 113
+    },
+    {
+      "id": "1st-quarter-fd51d7-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 7,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2195,
+      "lexical_no_trigram_ms": 80
+    },
+    {
+      "id": "1st-quarter-fd51d7-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 3132,
+      "lexical_no_trigram_ms": 153
+    },
+    {
+      "id": "1st-quarter-fd51d7-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 17,
+        "hybrid_no_trigram": 18,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 9,
+        "dense+en": 8,
+        "dense+en_lexical_en_w0.3": 9
+      },
+      "lexical_full_ms": 2203,
+      "lexical_no_trigram_ms": 57
+    },
+    {
+      "id": "1st-quarter-fd51d7-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 19,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 20,
+        "hybrid_no_trigram_w0.3": 20
+      },
+      "lexical_full_ms": 2912,
+      "lexical_no_trigram_ms": 108
+    },
+    {
+      "id": "2-cv-2025-2-99b9bc-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 5,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2198,
+      "lexical_no_trigram_ms": 78
+    },
+    {
+      "id": "2-cv-2025-2-99b9bc-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3254,
+      "lexical_no_trigram_ms": 151
+    },
+    {
+      "id": "2-nd-qrt-2022-e2f893-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 15,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 7,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2313,
+      "lexical_no_trigram_ms": 167
+    },
+    {
+      "id": "2-nd-qrt-2022-e2f893-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3258,
+      "lexical_no_trigram_ms": 196
+    },
+    {
+      "id": "2-nd-qrt-2022-e2f893-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 17,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 18,
+        "hybrid_no_trigram_w0.3": 19,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2207,
+      "lexical_no_trigram_ms": 77
+    },
+    {
+      "id": "2-nd-qrt-2022-e2f893-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 3200,
+      "lexical_no_trigram_ms": 142
+    },
+    {
+      "id": "2-nd-qrt-2024-78f188-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2254,
+      "lexical_no_trigram_ms": 149
+    },
+    {
+      "id": "2-nd-qrt-2024-78f188-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 15,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 3265,
+      "lexical_no_trigram_ms": 231
+    },
+    {
+      "id": "2-nd-qrt-2025-1a3378-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 8,
+        "hybrid_current": 16,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 9,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2192,
+      "lexical_no_trigram_ms": 42
+    },
+    {
+      "id": "2-nd-qrt-2025-1a3378-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 2788,
+      "lexical_no_trigram_ms": 80
+    },
+    {
+      "id": "2009-claim-involves-changing-currency-of-7efc84-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2198,
+      "lexical_no_trigram_ms": 73
+    },
+    {
+      "id": "2009-claim-involves-changing-currency-of-7efc84-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2759,
+      "lexical_no_trigram_ms": 149
+    },
+    {
+      "id": "2009-claim-involves-changing-currency-of-7efc84-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 341,
+      "lexical_no_trigram_ms": 64
+    },
+    {
+      "id": "2009-claim-involves-changing-currency-of-7efc84-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 3826,
+      "lexical_no_trigram_ms": 127
+    },
+    {
+      "id": "2nd-qrt-2023-f1ff9f-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 14,
+        "hybrid_no_trigram": 14,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 9,
+        "dense+en": 9,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 297,
+      "lexical_no_trigram_ms": 62
+    },
+    {
+      "id": "2nd-qrt-2023-f1ff9f-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 12,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6
+      },
+      "lexical_full_ms": 2813,
+      "lexical_no_trigram_ms": 118
+    },
+    {
+      "id": "3-nd-qrt-2025-fab270-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 13,
+        "hybrid_no_trigram": 13,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6,
+        "dense+en": 6,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2240,
+      "lexical_no_trigram_ms": 99
+    },
+    {
+      "id": "3-nd-qrt-2025-fab270-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3360,
+      "lexical_no_trigram_ms": 143
+    },
+    {
+      "id": "3-rd-qrt-2024-38127b-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 15,
+        "hybrid_no_trigram": 15,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 9,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 9
+      },
+      "lexical_full_ms": 2230,
+      "lexical_no_trigram_ms": 67
+    },
+    {
+      "id": "3-rd-qrt-2024-38127b-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 10
+      },
+      "lexical_full_ms": 2860,
+      "lexical_no_trigram_ms": 90
+    },
+    {
+      "id": "3-rd-qrt-2022-b6f7f2-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 7
+      },
+      "lexical_full_ms": 431,
+      "lexical_no_trigram_ms": 42
+    },
+    {
+      "id": "3-rd-qrt-2022-b6f7f2-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 6
+      },
+      "lexical_full_ms": 3096,
+      "lexical_no_trigram_ms": 70
+    },
+    {
+      "id": "3-rd-qrt-2022-b6f7f2-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 14,
+        "hybrid_no_trigram_w0.3": 13,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": 14
+      },
+      "lexical_full_ms": 2208,
+      "lexical_no_trigram_ms": 59
+    },
+    {
+      "id": "3-rd-qrt-2022-b6f7f2-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 13,
+        "hybrid_no_trigram_w0.3": 19
+      },
+      "lexical_full_ms": 2869,
+      "lexical_no_trigram_ms": 106
+    },
+    {
+      "id": "3rd-qrt-2023-5bfbea-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 8,
+        "hybrid_current": 16,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 12,
+        "dense+en_lexical_en_w0.3": 13
+      },
+      "lexical_full_ms": 2196,
+      "lexical_no_trigram_ms": 86
+    },
+    {
+      "id": "3rd-qrt-2023-5bfbea-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 8,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8
+      },
+      "lexical_full_ms": 3103,
+      "lexical_no_trigram_ms": 168
+    },
+    {
+      "id": "4-nd-qrt-2025-e95c76-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 6
+      },
+      "lexical_full_ms": 2214,
+      "lexical_no_trigram_ms": 90
+    },
+    {
+      "id": "4-nd-qrt-2025-e95c76-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 17,
+        "hybrid_no_trigram": 19,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10
+      },
+      "lexical_full_ms": 3321,
+      "lexical_no_trigram_ms": 151
+    },
+    {
+      "id": "4-rd-qrt-2024-4e24d4-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 16,
+        "hybrid_no_trigram": 17,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 9,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2237,
+      "lexical_no_trigram_ms": 129
+    },
+    {
+      "id": "4-rd-qrt-2024-4e24d4-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 14,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 3399,
+      "lexical_no_trigram_ms": 195
+    },
+    {
+      "id": "4th-qrt-2022-87d45a-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2230,
+      "lexical_no_trigram_ms": 89
+    },
+    {
+      "id": "4th-qrt-2022-87d45a-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3091,
+      "lexical_no_trigram_ms": 132
+    },
+    {
+      "id": "5-2-94f92a-c5-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 476,
+      "lexical_no_trigram_ms": 38
+    },
+    {
+      "id": "5-2-94f92a-c5-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3088,
+      "lexical_no_trigram_ms": 73
+    },
+    {
+      "id": "5-2-94f92a-c11-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2192,
+      "lexical_no_trigram_ms": 66
+    },
+    {
+      "id": "5-2-94f92a-c11-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 13,
+        "hybrid_no_trigram": 13,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6
+      },
+      "lexical_full_ms": 2660,
+      "lexical_no_trigram_ms": 123
+    },
+    {
+      "id": "6-2-afe19c-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 9,
+        "dense+en_lexical_en_w0.3": 9
+      },
+      "lexical_full_ms": 792,
+      "lexical_no_trigram_ms": 35
+    },
+    {
+      "id": "6-2-afe19c-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 3055,
+      "lexical_no_trigram_ms": 69
+    },
+    {
+      "id": "6-2-afe19c-c5-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 769,
+      "lexical_no_trigram_ms": 39
+    },
+    {
+      "id": "6-2-afe19c-c5-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2877,
+      "lexical_no_trigram_ms": 74
+    },
+    {
+      "id": "98257ec-commission-recommendation-of-30-da5634-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2216,
+      "lexical_no_trigram_ms": 65
+    },
+    {
+      "id": "98257ec-commission-recommendation-of-30-da5634-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4
+      },
+      "lexical_full_ms": 3170,
+      "lexical_no_trigram_ms": 123
+    },
+    {
+      "id": "98257ec-commission-recommendation-of-30-da5634-c13-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2202,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "98257ec-commission-recommendation-of-30-da5634-c13-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5
+      },
+      "lexical_full_ms": 3023,
+      "lexical_no_trigram_ms": 140
+    },
+    {
+      "id": "annual-report-2022-8a3b90-c79-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2204,
+      "lexical_no_trigram_ms": 73
+    },
+    {
+      "id": "annual-report-2022-8a3b90-c79-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4
+      },
+      "lexical_full_ms": 3045,
+      "lexical_no_trigram_ms": 125
+    },
+    {
+      "id": "annual-report-2022-8a3b90-c203-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2182,
+      "lexical_no_trigram_ms": 114
+    },
+    {
+      "id": "annual-report-2022-8a3b90-c203-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3184,
+      "lexical_no_trigram_ms": 202
+    },
+    {
+      "id": "april-2021-d9b185-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2208,
+      "lexical_no_trigram_ms": 80
+    },
+    {
+      "id": "april-2021-d9b185-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3243,
+      "lexical_no_trigram_ms": 153
+    },
+    {
+      "id": "april-2021-d9b185-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2206,
+      "lexical_no_trigram_ms": 51
+    },
+    {
+      "id": "april-2021-d9b185-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 3102,
+      "lexical_no_trigram_ms": 87
+    },
+    {
+      "id": "april-2022-565ae2-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2180,
+      "lexical_no_trigram_ms": 54
+    },
+    {
+      "id": "april-2022-565ae2-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3239,
+      "lexical_no_trigram_ms": 93
+    },
+    {
+      "id": "april-2022-565ae2-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2214,
+      "lexical_no_trigram_ms": 56
+    },
+    {
+      "id": "april-2022-565ae2-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 10,
+        "hybrid_current": 20,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 11,
+        "hybrid_no_trigram_w0.3": 11
+      },
+      "lexical_full_ms": 2934,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "april-2023-941a13-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2196,
+      "lexical_no_trigram_ms": 85
+    },
+    {
+      "id": "april-2023-941a13-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2906,
+      "lexical_no_trigram_ms": 160
+    },
+    {
+      "id": "april-2024-40d6b2-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2189,
+      "lexical_no_trigram_ms": 57
+    },
+    {
+      "id": "april-2024-40d6b2-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2943,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "april-2025-95975c-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2216,
+      "lexical_no_trigram_ms": 66
+    },
+    {
+      "id": "april-2025-95975c-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2882,
+      "lexical_no_trigram_ms": 130
+    },
+    {
+      "id": "april-2026-83a953-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 15,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 15,
+        "hybrid_no_trigram_w0.3": 15,
+        "dense+en": 18,
+        "dense+en_lexical_en_w0.3": 18
+      },
+      "lexical_full_ms": 2192,
+      "lexical_no_trigram_ms": 85
+    },
+    {
+      "id": "april-2026-83a953-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 19,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 19,
+        "hybrid_no_trigram_w0.3": 19
+      },
+      "lexical_full_ms": 3189,
+      "lexical_no_trigram_ms": 160
+    },
+    {
+      "id": "august-2022-3bc1b5-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 8,
+        "hybrid_current": 18,
+        "hybrid_no_trigram": 18,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10,
+        "dense+en": 5,
+        "dense+en_lexical_en_w0.3": 10
+      },
+      "lexical_full_ms": 411,
+      "lexical_no_trigram_ms": 44
+    },
+    {
+      "id": "august-2022-3bc1b5-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 14,
+        "hybrid_lexical_w0.3": 11,
+        "hybrid_no_trigram_w0.3": 11
+      },
+      "lexical_full_ms": 2872,
+      "lexical_no_trigram_ms": 69
+    },
+    {
+      "id": "august-2022-3bc1b5-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 16,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 8,
+        "dense+en_lexical_en_w0.3": 11
+      },
+      "lexical_full_ms": 2194,
+      "lexical_no_trigram_ms": 75
+    },
+    {
+      "id": "august-2022-3bc1b5-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 20,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 3251,
+      "lexical_no_trigram_ms": 144
+    },
+    {
+      "id": "august-2023-cbc05e-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6,
+        "dense+en": 8,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2208,
+      "lexical_no_trigram_ms": 54
+    },
+    {
+      "id": "august-2023-cbc05e-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2927,
+      "lexical_no_trigram_ms": 107
+    },
+    {
+      "id": "august-2024-9bcbcd-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2190,
+      "lexical_no_trigram_ms": 42
+    },
+    {
+      "id": "august-2024-9bcbcd-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2876,
+      "lexical_no_trigram_ms": 79
+    },
+    {
+      "id": "august-2025-4aba71-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 20,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2197,
+      "lexical_no_trigram_ms": 85
+    },
+    {
+      "id": "august-2025-4aba71-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2993,
+      "lexical_no_trigram_ms": 160
+    },
+    {
+      "id": "august-2026-b3493e-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 12,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 12,
+        "hybrid_no_trigram_w0.3": 12,
+        "dense+en": 18,
+        "dense+en_lexical_en_w0.3": 18
+      },
+      "lexical_full_ms": 2200,
+      "lexical_no_trigram_ms": 55
+    },
+    {
+      "id": "august-2026-b3493e-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 19,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 19,
+        "hybrid_no_trigram_w0.3": 19
+      },
+      "lexical_full_ms": 2961,
+      "lexical_no_trigram_ms": 102
+    },
+    {
+      "id": "august-2021-e2f834-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 7
+      },
+      "lexical_full_ms": 2192,
+      "lexical_no_trigram_ms": 58
+    },
+    {
+      "id": "august-2021-e2f834-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 3071,
+      "lexical_no_trigram_ms": 109
+    },
+    {
+      "id": "august-2021-e2f834-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2205,
+      "lexical_no_trigram_ms": 71
+    },
+    {
+      "id": "august-2021-e2f834-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3143,
+      "lexical_no_trigram_ms": 126
+    },
+    {
+      "id": "celex-32013l0011-en-txt-d7598f-c19-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2187,
+      "lexical_no_trigram_ms": 39
+    },
+    {
+      "id": "celex-32013l0011-en-txt-d7598f-c19-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2813,
+      "lexical_no_trigram_ms": 71
+    },
+    {
+      "id": "celex-32013l0011-en-txt-d7598f-c55-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 17,
+        "hybrid_no_trigram_w0.3": 17,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2199,
+      "lexical_no_trigram_ms": 95
+    },
+    {
+      "id": "celex-32013l0011-en-txt-d7598f-c55-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 5
+      },
+      "lexical_full_ms": 2654,
+      "lexical_no_trigram_ms": 178
+    },
+    {
+      "id": "cargo-a4bc34-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2185,
+      "lexical_no_trigram_ms": 50
+    },
+    {
+      "id": "cargo-a4bc34-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5
+      },
+      "lexical_full_ms": 2998,
+      "lexical_no_trigram_ms": 87
+    },
+    {
+      "id": "cargo-a4bc34-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 11,
+        "hybrid_no_trigram": 11,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2181,
+      "lexical_no_trigram_ms": 51
+    },
+    {
+      "id": "cargo-a4bc34-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3134,
+      "lexical_no_trigram_ms": 96
+    },
+    {
+      "id": "case-study-11-0f2fbd-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 740,
+      "lexical_no_trigram_ms": 88
+    },
+    {
+      "id": "case-study-11-0f2fbd-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 2814,
+      "lexical_no_trigram_ms": 88
+    },
+    {
+      "id": "case-study-11-0f2fbd-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2192,
+      "lexical_no_trigram_ms": 47
+    },
+    {
+      "id": "case-study-11-0f2fbd-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2953,
+      "lexical_no_trigram_ms": 93
+    },
+    {
+      "id": "case-study-12-ef343d-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2197,
+      "lexical_no_trigram_ms": 66
+    },
+    {
+      "id": "case-study-12-ef343d-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2921,
+      "lexical_no_trigram_ms": 137
+    },
+    {
+      "id": "case-study-12-ef343d-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2181,
+      "lexical_no_trigram_ms": 96
+    },
+    {
+      "id": "case-study-12-ef343d-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3134,
+      "lexical_no_trigram_ms": 178
+    },
+    {
+      "id": "case-study-2-9df086-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 723,
+      "lexical_no_trigram_ms": 47
+    },
+    {
+      "id": "case-study-2-9df086-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3050,
+      "lexical_no_trigram_ms": 93
+    },
+    {
+      "id": "case-study-2-9df086-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 366,
+      "lexical_no_trigram_ms": 35
+    },
+    {
+      "id": "case-study-2-9df086-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4
+      },
+      "lexical_full_ms": 2478,
+      "lexical_no_trigram_ms": 70
+    },
+    {
+      "id": "case-study-9-dd73c0-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 573,
+      "lexical_no_trigram_ms": 82
+    },
+    {
+      "id": "case-study-9-dd73c0-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3160,
+      "lexical_no_trigram_ms": 119
+    },
+    {
+      "id": "case-study-9-dd73c0-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2272,
+      "lexical_no_trigram_ms": 162
+    },
+    {
+      "id": "case-study-9-dd73c0-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3072,
+      "lexical_no_trigram_ms": 243
+    },
+    {
+      "id": "case-study-1-f7df0f-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2207,
+      "lexical_no_trigram_ms": 42
+    },
+    {
+      "id": "case-study-1-f7df0f-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5
+      },
+      "lexical_full_ms": 2612,
+      "lexical_no_trigram_ms": 77
+    },
+    {
+      "id": "case-study-1-f7df0f-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10,
+        "dense+en": 9,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2205,
+      "lexical_no_trigram_ms": 91
+    },
+    {
+      "id": "case-study-1-f7df0f-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3203,
+      "lexical_no_trigram_ms": 151
+    },
+    {
+      "id": "case-study-13-65a9d7-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 376,
+      "lexical_no_trigram_ms": 128
+    },
+    {
+      "id": "case-study-13-65a9d7-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3386,
+      "lexical_no_trigram_ms": 211
+    },
+    {
+      "id": "case-study-13-65a9d7-c6-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 6
+      },
+      "lexical_full_ms": 360,
+      "lexical_no_trigram_ms": 67
+    },
+    {
+      "id": "case-study-13-65a9d7-c6-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6
+      },
+      "lexical_full_ms": 3124,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "case-study-14-5b3684-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2194,
+      "lexical_no_trigram_ms": 75
+    },
+    {
+      "id": "case-study-14-5b3684-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3042,
+      "lexical_no_trigram_ms": 139
+    },
+    {
+      "id": "case-study-14-5b3684-c7-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 338,
+      "lexical_no_trigram_ms": 55
+    },
+    {
+      "id": "case-study-14-5b3684-c7-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2776,
+      "lexical_no_trigram_ms": 96
+    },
+    {
+      "id": "case-study-15-9d83c3-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2194,
+      "lexical_no_trigram_ms": 42
+    },
+    {
+      "id": "case-study-15-9d83c3-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2679,
+      "lexical_no_trigram_ms": 84
+    },
+    {
+      "id": "case-study-15-9d83c3-c5-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 812,
+      "lexical_no_trigram_ms": 128
+    },
+    {
+      "id": "case-study-15-9d83c3-c5-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3169,
+      "lexical_no_trigram_ms": 201
+    },
+    {
+      "id": "case-study-16-fc781b-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2193,
+      "lexical_no_trigram_ms": 59
+    },
+    {
+      "id": "case-study-16-fc781b-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 3147,
+      "lexical_no_trigram_ms": 122
+    },
+    {
+      "id": "case-study-16-fc781b-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2196,
+      "lexical_no_trigram_ms": 48
+    },
+    {
+      "id": "case-study-16-fc781b-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3216,
+      "lexical_no_trigram_ms": 91
+    },
+    {
+      "id": "case-study-4-88546c-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2177,
+      "lexical_no_trigram_ms": 47
+    },
+    {
+      "id": "case-study-4-88546c-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2833,
+      "lexical_no_trigram_ms": 83
+    },
+    {
+      "id": "case-study-4-88546c-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2211,
+      "lexical_no_trigram_ms": 55
+    },
+    {
+      "id": "case-study-4-88546c-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3151,
+      "lexical_no_trigram_ms": 98
+    },
+    {
+      "id": "case-study-5-833d48-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 6
+      },
+      "lexical_full_ms": 2175,
+      "lexical_no_trigram_ms": 56
+    },
+    {
+      "id": "case-study-5-833d48-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 5
+      },
+      "lexical_full_ms": 2870,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "case-study-5-833d48-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2188,
+      "lexical_no_trigram_ms": 61
+    },
+    {
+      "id": "case-study-5-833d48-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 11,
+        "hybrid_no_trigram": 11,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 2990,
+      "lexical_no_trigram_ms": 105
+    },
+    {
+      "id": "case-study-6-8bb6d5-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2220,
+      "lexical_no_trigram_ms": 35
+    },
+    {
+      "id": "case-study-6-8bb6d5-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2862,
+      "lexical_no_trigram_ms": 63
+    },
+    {
+      "id": "case-study-6-8bb6d5-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2259,
+      "lexical_no_trigram_ms": 123
+    },
+    {
+      "id": "case-study-6-8bb6d5-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3047,
+      "lexical_no_trigram_ms": 162
+    },
+    {
+      "id": "case-study-7-d98140-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2257,
+      "lexical_no_trigram_ms": 62
+    },
+    {
+      "id": "case-study-7-d98140-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 5
+      },
+      "lexical_full_ms": 2889,
+      "lexical_no_trigram_ms": 114
+    },
+    {
+      "id": "case-study-7-d98140-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2194,
+      "lexical_no_trigram_ms": 79
+    },
+    {
+      "id": "case-study-7-d98140-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5
+      },
+      "lexical_full_ms": 3101,
+      "lexical_no_trigram_ms": 151
+    },
+    {
+      "id": "case-study-8-8ee5f1-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2195,
+      "lexical_no_trigram_ms": 57
+    },
+    {
+      "id": "case-study-8-8ee5f1-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 4
+      },
+      "lexical_full_ms": 2778,
+      "lexical_no_trigram_ms": 108
+    },
+    {
+      "id": "case-study-8-8ee5f1-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2182,
+      "lexical_no_trigram_ms": 47
+    },
+    {
+      "id": "case-study-8-8ee5f1-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 6
+      },
+      "lexical_full_ms": 3048,
+      "lexical_no_trigram_ms": 85
+    },
+    {
+      "id": "charter-212eb2-c7-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2186,
+      "lexical_no_trigram_ms": 35
+    },
+    {
+      "id": "charter-212eb2-c7-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2816,
+      "lexical_no_trigram_ms": 67
+    },
+    {
+      "id": "charter-212eb2-c19-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2186,
+      "lexical_no_trigram_ms": 43
+    },
+    {
+      "id": "charter-212eb2-c19-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3155,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "customary-business-practice-of-banks-con-215dc8-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 12,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 13,
+        "hybrid_no_trigram_w0.3": 13,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2193,
+      "lexical_no_trigram_ms": 108
+    },
+    {
+      "id": "customary-business-practice-of-banks-con-215dc8-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3070,
+      "lexical_no_trigram_ms": 204
+    },
+    {
+      "id": "customary-business-practice-of-banks-con-215dc8-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 679,
+      "lexical_no_trigram_ms": 62
+    },
+    {
+      "id": "customary-business-practice-of-banks-con-215dc8-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3499,
+      "lexical_no_trigram_ms": 93
+    },
+    {
+      "id": "customary-business-practice-of-banks-reg-6a8af8-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 409,
+      "lexical_no_trigram_ms": 46
+    },
+    {
+      "id": "customary-business-practice-of-banks-reg-6a8af8-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3009,
+      "lexical_no_trigram_ms": 86
+    },
+    {
+      "id": "customary-business-practice-of-banks-reg-6a8af8-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2317,
+      "lexical_no_trigram_ms": 65
+    },
+    {
+      "id": "customary-business-practice-of-banks-reg-6a8af8-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2759,
+      "lexical_no_trigram_ms": 89
+    },
+    {
+      "id": "customary-business-practice-of-insurance-321ff8-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2205,
+      "lexical_no_trigram_ms": 63
+    },
+    {
+      "id": "customary-business-practice-of-insurance-321ff8-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 3042,
+      "lexical_no_trigram_ms": 121
+    },
+    {
+      "id": "customary-business-practice-of-insurance-321ff8-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2211,
+      "lexical_no_trigram_ms": 111
+    },
+    {
+      "id": "customary-business-practice-of-insurance-321ff8-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3347,
+      "lexical_no_trigram_ms": 212
+    },
+    {
+      "id": "customary-business-practice-on-applicabi-342914-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 454,
+      "lexical_no_trigram_ms": 85
+    },
+    {
+      "id": "customary-business-practice-on-applicabi-342914-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2954,
+      "lexical_no_trigram_ms": 169
+    },
+    {
+      "id": "customary-business-practice-on-applicabi-342914-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 748,
+      "lexical_no_trigram_ms": 144
+    },
+    {
+      "id": "customary-business-practice-on-applicabi-342914-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3157,
+      "lexical_no_trigram_ms": 251
+    },
+    {
+      "id": "customary-business-practice-regarding-in-a77ea4-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2195,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "customary-business-practice-regarding-in-a77ea4-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3014,
+      "lexical_no_trigram_ms": 182
+    },
+    {
+      "id": "customary-business-practice-regarding-in-a77ea4-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2233,
+      "lexical_no_trigram_ms": 81
+    },
+    {
+      "id": "customary-business-practice-regarding-in-a77ea4-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2985,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "customary-business-practice-regarding-in-fca1de-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2183,
+      "lexical_no_trigram_ms": 45
+    },
+    {
+      "id": "customary-business-practice-regarding-in-fca1de-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2994,
+      "lexical_no_trigram_ms": 83
+    },
+    {
+      "id": "customary-business-practice-regarding-in-fca1de-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2253,
+      "lexical_no_trigram_ms": 80
+    },
+    {
+      "id": "customary-business-practice-regarding-in-fca1de-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2843,
+      "lexical_no_trigram_ms": 112
+    },
+    {
+      "id": "customary-business-practice-regarding-pa-d6ccdb-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 14,
+        "hybrid_no_trigram": 14,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2235,
+      "lexical_no_trigram_ms": 190
+    },
+    {
+      "id": "customary-business-practice-regarding-pa-d6ccdb-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3259,
+      "lexical_no_trigram_ms": 308
+    },
+    {
+      "id": "customary-business-practice-regarding-pa-d6ccdb-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 612,
+      "lexical_no_trigram_ms": 170
+    },
+    {
+      "id": "customary-business-practice-regarding-pa-d6ccdb-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3823,
+      "lexical_no_trigram_ms": 276
+    },
+    {
+      "id": "customary-business-practice-regarding-pr-818aff-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2206,
+      "lexical_no_trigram_ms": 116
+    },
+    {
+      "id": "customary-business-practice-regarding-pr-818aff-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3038,
+      "lexical_no_trigram_ms": 220
+    },
+    {
+      "id": "customary-business-practice-regarding-pr-818aff-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2181,
+      "lexical_no_trigram_ms": 89
+    },
+    {
+      "id": "customary-business-practice-regarding-pr-818aff-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3121,
+      "lexical_no_trigram_ms": 169
+    },
+    {
+      "id": "customary-business-practice-regarding-th-ffb563-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2218,
+      "lexical_no_trigram_ms": 68
+    },
+    {
+      "id": "customary-business-practice-regarding-th-ffb563-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3232,
+      "lexical_no_trigram_ms": 105
+    },
+    {
+      "id": "customary-business-practice-regarding-th-ffb563-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2250,
+      "lexical_no_trigram_ms": 107
+    },
+    {
+      "id": "customary-business-practice-regarding-th-ffb563-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3347,
+      "lexical_no_trigram_ms": 165
+    },
+    {
+      "id": "december-2022-363481-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2214,
+      "lexical_no_trigram_ms": 62
+    },
+    {
+      "id": "december-2022-363481-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 18,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2874,
+      "lexical_no_trigram_ms": 109
+    },
+    {
+      "id": "december-2024-63af55-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 10,
+        "hybrid_current": 20,
+        "hybrid_no_trigram": 20,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10,
+        "dense+en": 13,
+        "dense+en_lexical_en_w0.3": 13
+      },
+      "lexical_full_ms": 2220,
+      "lexical_no_trigram_ms": 81
+    },
+    {
+      "id": "december-2024-63af55-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2903,
+      "lexical_no_trigram_ms": 141
+    },
+    {
+      "id": "december-2025-50475e-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2188,
+      "lexical_no_trigram_ms": 87
+    },
+    {
+      "id": "december-2025-50475e-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2846,
+      "lexical_no_trigram_ms": 169
+    },
+    {
+      "id": "fsm-law-07-08-24-eng-50d59f-c13-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2209,
+      "lexical_no_trigram_ms": 75
+    },
+    {
+      "id": "fsm-law-07-08-24-eng-50d59f-c13-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3529,
+      "lexical_no_trigram_ms": 130
+    },
+    {
+      "id": "fsm-law-07-08-24-eng-50d59f-c36-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 339,
+      "lexical_no_trigram_ms": 29
+    },
+    {
+      "id": "fsm-law-07-08-24-eng-50d59f-c36-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2050,
+      "lexical_no_trigram_ms": 52
+    },
+    {
+      "id": "febrauary-2026-7c0f25-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 8,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2196,
+      "lexical_no_trigram_ms": 53
+    },
+    {
+      "id": "febrauary-2026-7c0f25-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 17,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 17,
+        "hybrid_no_trigram_w0.3": 17
+      },
+      "lexical_full_ms": 2836,
+      "lexical_no_trigram_ms": 102
+    },
+    {
+      "id": "february-2022-2671c4-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2221,
+      "lexical_no_trigram_ms": 54
+    },
+    {
+      "id": "february-2022-2671c4-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8
+      },
+      "lexical_full_ms": 3071,
+      "lexical_no_trigram_ms": 99
+    },
+    {
+      "id": "february-2022-2671c4-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2214,
+      "lexical_no_trigram_ms": 55
+    },
+    {
+      "id": "february-2022-2671c4-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2906,
+      "lexical_no_trigram_ms": 101
+    },
+    {
+      "id": "february-2023-e7688c-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 10,
+        "hybrid_current": 20,
+        "hybrid_no_trigram": 20,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2189,
+      "lexical_no_trigram_ms": 67
+    },
+    {
+      "id": "february-2023-e7688c-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 11,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 3082,
+      "lexical_no_trigram_ms": 112
+    },
+    {
+      "id": "february-2024-ce0c5a-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2187,
+      "lexical_no_trigram_ms": 72
+    },
+    {
+      "id": "february-2024-ce0c5a-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2802,
+      "lexical_no_trigram_ms": 139
+    },
+    {
+      "id": "february-2025-70c9ec-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 14,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 14,
+        "hybrid_no_trigram_w0.3": 14,
+        "dense+en": 18,
+        "dense+en_lexical_en_w0.3": 18
+      },
+      "lexical_full_ms": 2215,
+      "lexical_no_trigram_ms": 56
+    },
+    {
+      "id": "february-2025-70c9ec-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 13,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 13,
+        "hybrid_no_trigram_w0.3": 13
+      },
+      "lexical_full_ms": 3168,
+      "lexical_no_trigram_ms": 105
+    },
+    {
+      "id": "february-2021-3141f9-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2366,
+      "lexical_no_trigram_ms": 166
+    },
+    {
+      "id": "february-2021-3141f9-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2972,
+      "lexical_no_trigram_ms": 186
+    },
+    {
+      "id": "february-2021-3141f9-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 10,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2883,
+      "lexical_no_trigram_ms": 84
+    },
+    {
+      "id": "february-2021-3141f9-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8
+      },
+      "lexical_full_ms": 2771,
+      "lexical_no_trigram_ms": 113
+    },
+    {
+      "id": "fraud-c18c90-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2209,
+      "lexical_no_trigram_ms": 58
+    },
+    {
+      "id": "fraud-c18c90-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2974,
+      "lexical_no_trigram_ms": 99
+    },
+    {
+      "id": "fraud-c18c90-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 848,
+      "lexical_no_trigram_ms": 52
+    },
+    {
+      "id": "fraud-c18c90-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 11,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 10
+      },
+      "lexical_full_ms": 2734,
+      "lexical_no_trigram_ms": 98
+    },
+    {
+      "id": "health-insurance-3b956d-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2201,
+      "lexical_no_trigram_ms": 57
+    },
+    {
+      "id": "health-insurance-3b956d-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3023,
+      "lexical_no_trigram_ms": 109
+    },
+    {
+      "id": "health-insurance-3b956d-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2201,
+      "lexical_no_trigram_ms": 41
+    },
+    {
+      "id": "health-insurance-3b956d-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 2880,
+      "lexical_no_trigram_ms": 78
+    },
+    {
+      "id": "january-march-2023-2a9954-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2205,
+      "lexical_no_trigram_ms": 55
+    },
+    {
+      "id": "january-march-2023-2a9954-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3042,
+      "lexical_no_trigram_ms": 92
+    },
+    {
+      "id": "january-march-2023-2a9954-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2197,
+      "lexical_no_trigram_ms": 71
+    },
+    {
+      "id": "january-march-2023-2a9954-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2925,
+      "lexical_no_trigram_ms": 130
+    },
+    {
+      "id": "january-2022-079f53-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 10
+      },
+      "lexical_full_ms": 425,
+      "lexical_no_trigram_ms": 36
+    },
+    {
+      "id": "january-2022-079f53-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 11,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 2880,
+      "lexical_no_trigram_ms": 69
+    },
+    {
+      "id": "january-2022-079f53-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2211,
+      "lexical_no_trigram_ms": 65
+    },
+    {
+      "id": "january-2022-079f53-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2909,
+      "lexical_no_trigram_ms": 126
+    },
+    {
+      "id": "january-2025-1-d8680e-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 20,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 20,
+        "hybrid_no_trigram_w0.3": 20,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2239,
+      "lexical_no_trigram_ms": 54
+    },
+    {
+      "id": "january-2025-1-d8680e-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2894,
+      "lexical_no_trigram_ms": 104
+    },
+    {
+      "id": "january-2025-b19c73-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2232,
+      "lexical_no_trigram_ms": 53
+    },
+    {
+      "id": "january-2025-b19c73-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2964,
+      "lexical_no_trigram_ms": 106
+    },
+    {
+      "id": "january-2021-cdb174-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2187,
+      "lexical_no_trigram_ms": 46
+    },
+    {
+      "id": "january-2021-cdb174-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 8
+      },
+      "lexical_full_ms": 3159,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "january-2021-cdb174-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2226,
+      "lexical_no_trigram_ms": 69
+    },
+    {
+      "id": "january-2021-cdb174-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3039,
+      "lexical_no_trigram_ms": 123
+    },
+    {
+      "id": "january-2023-dcaef2-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2195,
+      "lexical_no_trigram_ms": 53
+    },
+    {
+      "id": "january-2023-dcaef2-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 18,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2845,
+      "lexical_no_trigram_ms": 102
+    },
+    {
+      "id": "january-2024-df3029-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2196,
+      "lexical_no_trigram_ms": 72
+    },
+    {
+      "id": "january-2024-df3029-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2905,
+      "lexical_no_trigram_ms": 132
+    },
+    {
+      "id": "july-2022-151f84-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 14,
+        "hybrid_no_trigram": 14,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 9,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 9
+      },
+      "lexical_full_ms": 401,
+      "lexical_no_trigram_ms": 35
+    },
+    {
+      "id": "july-2022-151f84-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 3005,
+      "lexical_no_trigram_ms": 66
+    },
+    {
+      "id": "july-2022-151f84-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": 17
+      },
+      "lexical_full_ms": 2191,
+      "lexical_no_trigram_ms": 44
+    },
+    {
+      "id": "july-2022-151f84-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2766,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "july-2023-cb8c85-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2200,
+      "lexical_no_trigram_ms": 57
+    },
+    {
+      "id": "july-2023-cb8c85-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2929,
+      "lexical_no_trigram_ms": 110
+    },
+    {
+      "id": "july-2024-9f35d3-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2188,
+      "lexical_no_trigram_ms": 35
+    },
+    {
+      "id": "july-2024-9f35d3-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 20,
+        "hybrid_no_trigram": 13,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5
+      },
+      "lexical_full_ms": 3005,
+      "lexical_no_trigram_ms": 62
+    },
+    {
+      "id": "july-2025-8c22e0-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2185,
+      "lexical_no_trigram_ms": 44
+    },
+    {
+      "id": "july-2025-8c22e0-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2909,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "july-2026-90086b-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 19,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 19,
+        "hybrid_no_trigram_w0.3": 19,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2221,
+      "lexical_no_trigram_ms": 54
+    },
+    {
+      "id": "july-2026-90086b-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2876,
+      "lexical_no_trigram_ms": 106
+    },
+    {
+      "id": "june-2026-ce9428-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2199,
+      "lexical_no_trigram_ms": 60
+    },
+    {
+      "id": "june-2026-ce9428-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3202,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "june-2021-16e63f-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2213,
+      "lexical_no_trigram_ms": 72
+    },
+    {
+      "id": "june-2021-16e63f-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3221,
+      "lexical_no_trigram_ms": 125
+    },
+    {
+      "id": "june-2021-16e63f-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2226,
+      "lexical_no_trigram_ms": 49
+    },
+    {
+      "id": "june-2021-16e63f-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2775,
+      "lexical_no_trigram_ms": 102
+    },
+    {
+      "id": "june-2022-691430-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 13,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 17,
+        "hybrid_no_trigram_w0.3": 17,
+        "dense+en": 9,
+        "dense+en_lexical_en_w0.3": 13
+      },
+      "lexical_full_ms": 2178,
+      "lexical_no_trigram_ms": 56
+    },
+    {
+      "id": "june-2022-691430-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 13,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 12,
+        "hybrid_no_trigram_w0.3": 11
+      },
+      "lexical_full_ms": 3072,
+      "lexical_no_trigram_ms": 97
+    },
+    {
+      "id": "june-2022-691430-c5-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 20,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10,
+        "dense+en": 11,
+        "dense+en_lexical_en_w0.3": 14
+      },
+      "lexical_full_ms": 396,
+      "lexical_no_trigram_ms": 41
+    },
+    {
+      "id": "june-2022-691430-c5-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 8,
+        "hybrid_current": 17,
+        "hybrid_no_trigram": 17,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 9
+      },
+      "lexical_full_ms": 2760,
+      "lexical_no_trigram_ms": 74
+    },
+    {
+      "id": "june-2023-4a0920-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2206,
+      "lexical_no_trigram_ms": 37
+    },
+    {
+      "id": "june-2023-4a0920-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2894,
+      "lexical_no_trigram_ms": 65
+    },
+    {
+      "id": "june-2024-968263-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2214,
+      "lexical_no_trigram_ms": 99
+    },
+    {
+      "id": "june-2024-968263-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3267,
+      "lexical_no_trigram_ms": 172
+    },
+    {
+      "id": "june-2025-340782-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2210,
+      "lexical_no_trigram_ms": 51
+    },
+    {
+      "id": "june-2025-340782-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2821,
+      "lexical_no_trigram_ms": 98
+    },
+    {
+      "id": "law-on-attraction-of-bank-deposits-741666-c6-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2195,
+      "lexical_no_trigram_ms": 138
+    },
+    {
+      "id": "law-on-attraction-of-bank-deposits-741666-c6-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3087,
+      "lexical_no_trigram_ms": 231
+    },
+    {
+      "id": "law-on-attraction-of-bank-deposits-741666-c15-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2188,
+      "lexical_no_trigram_ms": 90
+    },
+    {
+      "id": "law-on-attraction-of-bank-deposits-741666-c15-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2935,
+      "lexical_no_trigram_ms": 178
+    },
+    {
+      "id": "law-on-banks-and-banking-ab55b4-c24-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2193,
+      "lexical_no_trigram_ms": 160
+    },
+    {
+      "id": "law-on-banks-and-banking-ab55b4-c24-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3169,
+      "lexical_no_trigram_ms": 316
+    },
+    {
+      "id": "law-on-banks-and-banking-ab55b4-c73-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 13,
+        "hybrid_no_trigram": 14,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": 7,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2187,
+      "lexical_no_trigram_ms": 51
+    },
+    {
+      "id": "law-on-banks-and-banking-ab55b4-c73-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3264,
+      "lexical_no_trigram_ms": 100
+    },
+    {
+      "id": "law-on-cba-a56f1d-c17-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2214,
+      "lexical_no_trigram_ms": 39
+    },
+    {
+      "id": "law-on-cba-a56f1d-c17-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3035,
+      "lexical_no_trigram_ms": 74
+    },
+    {
+      "id": "law-on-cba-a56f1d-c55-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2192,
+      "lexical_no_trigram_ms": 45
+    },
+    {
+      "id": "law-on-cba-a56f1d-c55-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 3148,
+      "lexical_no_trigram_ms": 87
+    },
+    {
+      "id": "law-on-credit-organizations-08a2d0-c8-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2200,
+      "lexical_no_trigram_ms": 98
+    },
+    {
+      "id": "law-on-credit-organizations-08a2d0-c8-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6
+      },
+      "lexical_full_ms": 3034,
+      "lexical_no_trigram_ms": 184
+    },
+    {
+      "id": "law-on-credit-organizations-08a2d0-c22-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2197,
+      "lexical_no_trigram_ms": 64
+    },
+    {
+      "id": "law-on-credit-organizations-08a2d0-c22-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3366,
+      "lexical_no_trigram_ms": 104
+    },
+    {
+      "id": "law-on-currency-regulation-2425c1-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2221,
+      "lexical_no_trigram_ms": 48
+    },
+    {
+      "id": "law-on-currency-regulation-2425c1-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3007,
+      "lexical_no_trigram_ms": 87
+    },
+    {
+      "id": "law-on-currency-regulation-2425c1-c9-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2185,
+      "lexical_no_trigram_ms": 61
+    },
+    {
+      "id": "law-on-currency-regulation-2425c1-c9-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3058,
+      "lexical_no_trigram_ms": 112
+    },
+    {
+      "id": "law-on-fsm-1-d67066-c12-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2184,
+      "lexical_no_trigram_ms": 71
+    },
+    {
+      "id": "law-on-fsm-1-d67066-c12-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2857,
+      "lexical_no_trigram_ms": 144
+    },
+    {
+      "id": "law-on-fsm-1-d67066-c31-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 392,
+      "lexical_no_trigram_ms": 28
+    },
+    {
+      "id": "law-on-fsm-1-d67066-c31-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 1947,
+      "lexical_no_trigram_ms": 52
+    },
+    {
+      "id": "law-on-funded-pensions-b03a91-c37-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 8,
+        "hybrid_current": 15,
+        "hybrid_no_trigram": 15,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2191,
+      "lexical_no_trigram_ms": 54
+    },
+    {
+      "id": "law-on-funded-pensions-b03a91-c37-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 2874,
+      "lexical_no_trigram_ms": 102
+    },
+    {
+      "id": "law-on-funded-pensions-b03a91-c115-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2198,
+      "lexical_no_trigram_ms": 117
+    },
+    {
+      "id": "law-on-funded-pensions-b03a91-c115-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3113,
+      "lexical_no_trigram_ms": 216
+    },
+    {
+      "id": "law-on-guarantee-896b69-c12-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 805,
+      "lexical_no_trigram_ms": 63
+    },
+    {
+      "id": "law-on-guarantee-896b69-c12-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3789,
+      "lexical_no_trigram_ms": 112
+    },
+    {
+      "id": "law-on-guarantee-896b69-c32-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 6
+      },
+      "lexical_full_ms": 805,
+      "lexical_no_trigram_ms": 58
+    },
+    {
+      "id": "law-on-guarantee-896b69-c32-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 2751,
+      "lexical_no_trigram_ms": 106
+    },
+    {
+      "id": "law-on-insurance-and-insurance-activitie-0b0d45-c60-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2206,
+      "lexical_no_trigram_ms": 42
+    },
+    {
+      "id": "law-on-insurance-and-insurance-activitie-0b0d45-c60-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2885,
+      "lexical_no_trigram_ms": 74
+    },
+    {
+      "id": "law-on-insurance-and-insurance-activitie-0b0d45-c188-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2200,
+      "lexical_no_trigram_ms": 90
+    },
+    {
+      "id": "law-on-insurance-and-insurance-activitie-0b0d45-c188-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3329,
+      "lexical_no_trigram_ms": 182
+    },
+    {
+      "id": "law-on-investment-funds-662e0b-c64-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2212,
+      "lexical_no_trigram_ms": 59
+    },
+    {
+      "id": "law-on-investment-funds-662e0b-c64-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2917,
+      "lexical_no_trigram_ms": 116
+    },
+    {
+      "id": "law-on-investment-funds-662e0b-c190-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2187,
+      "lexical_no_trigram_ms": 65
+    },
+    {
+      "id": "law-on-investment-funds-662e0b-c190-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3561,
+      "lexical_no_trigram_ms": 120
+    },
+    {
+      "id": "law-on-payment-and-settlement-systems-5ff760-c13-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 7,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2202,
+      "lexical_no_trigram_ms": 92
+    },
+    {
+      "id": "law-on-payment-and-settlement-systems-5ff760-c13-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 13,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8
+      },
+      "lexical_full_ms": 3278,
+      "lexical_no_trigram_ms": 180
+    },
+    {
+      "id": "law-on-payment-and-settlement-systems-5ff760-c39-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2194,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "law-on-payment-and-settlement-systems-5ff760-c39-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3665,
+      "lexical_no_trigram_ms": 136
+    },
+    {
+      "id": "law-on-securities-market-109840-c75-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2229,
+      "lexical_no_trigram_ms": 91
+    },
+    {
+      "id": "law-on-securities-market-109840-c75-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 3103,
+      "lexical_no_trigram_ms": 184
+    },
+    {
+      "id": "law-on-securities-market-109840-c237-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2199,
+      "lexical_no_trigram_ms": 54
+    },
+    {
+      "id": "law-on-securities-market-109840-c237-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3091,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "law-on-consumer-credits-56c9ae-c7-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 9,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2191,
+      "lexical_no_trigram_ms": 63
+    },
+    {
+      "id": "law-on-consumer-credits-56c9ae-c7-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3079,
+      "lexical_no_trigram_ms": 122
+    },
+    {
+      "id": "law-on-consumer-credits-56c9ae-c21-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2207,
+      "lexical_no_trigram_ms": 69
+    },
+    {
+      "id": "law-on-consumer-credits-56c9ae-c21-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 2932,
+      "lexical_no_trigram_ms": 137
+    },
+    {
+      "id": "march-2023-cd8719-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2213,
+      "lexical_no_trigram_ms": 99
+    },
+    {
+      "id": "march-2023-cd8719-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3212,
+      "lexical_no_trigram_ms": 189
+    },
+    {
+      "id": "march-2023-cd8719-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 12,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 12,
+        "hybrid_no_trigram_w0.3": 12,
+        "dense+en": 14,
+        "dense+en_lexical_en_w0.3": 14
+      },
+      "lexical_full_ms": 2184,
+      "lexical_no_trigram_ms": 38
+    },
+    {
+      "id": "march-2023-cd8719-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2767,
+      "lexical_no_trigram_ms": 70
+    },
+    {
+      "id": "mtpl-dispute-over-fault-and-damage-asses-3e9846-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2210,
+      "lexical_no_trigram_ms": 56
+    },
+    {
+      "id": "mtpl-dispute-over-fault-and-damage-asses-3e9846-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2889,
+      "lexical_no_trigram_ms": 96
+    },
+    {
+      "id": "mtpl-dispute-over-fault-and-damage-asses-3e9846-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 7
+      },
+      "lexical_full_ms": 692,
+      "lexical_no_trigram_ms": 77
+    },
+    {
+      "id": "mtpl-dispute-over-fault-and-damage-asses-3e9846-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 3096,
+      "lexical_no_trigram_ms": 144
+    },
+    {
+      "id": "march-2022-0d202e-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 395,
+      "lexical_no_trigram_ms": 35
+    },
+    {
+      "id": "march-2022-0d202e-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2988,
+      "lexical_no_trigram_ms": 68
+    },
+    {
+      "id": "march-2022-0d202e-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 11,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2197,
+      "lexical_no_trigram_ms": 67
+    },
+    {
+      "id": "march-2022-0d202e-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3247,
+      "lexical_no_trigram_ms": 118
+    },
+    {
+      "id": "march-2024-cf06bf-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 11,
+        "hybrid_no_trigram": 11,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 11
+      },
+      "lexical_full_ms": 2199,
+      "lexical_no_trigram_ms": 43
+    },
+    {
+      "id": "march-2024-cf06bf-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 15,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 10
+      },
+      "lexical_full_ms": 3004,
+      "lexical_no_trigram_ms": 70
+    },
+    {
+      "id": "march-2024-cf06bf-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2756,
+      "lexical_no_trigram_ms": 61
+    },
+    {
+      "id": "march-2024-cf06bf-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5
+      },
+      "lexical_full_ms": 2936,
+      "lexical_no_trigram_ms": 102
+    },
+    {
+      "id": "march-2025-eb5107-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2188,
+      "lexical_no_trigram_ms": 58
+    },
+    {
+      "id": "march-2025-eb5107-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2853,
+      "lexical_no_trigram_ms": 111
+    },
+    {
+      "id": "march-2026-25d83c-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 5,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2200,
+      "lexical_no_trigram_ms": 59
+    },
+    {
+      "id": "march-2026-25d83c-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 3046,
+      "lexical_no_trigram_ms": 106
+    },
+    {
+      "id": "march-2021-32bdcc-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2201,
+      "lexical_no_trigram_ms": 53
+    },
+    {
+      "id": "march-2021-32bdcc-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3121,
+      "lexical_no_trigram_ms": 96
+    },
+    {
+      "id": "march-2021-32bdcc-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 10,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 8,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": 5,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2192,
+      "lexical_no_trigram_ms": 51
+    },
+    {
+      "id": "march-2021-32bdcc-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 2755,
+      "lexical_no_trigram_ms": 98
+    },
+    {
+      "id": "may-2021-3a7d35-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2196,
+      "lexical_no_trigram_ms": 58
+    },
+    {
+      "id": "may-2021-3a7d35-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3168,
+      "lexical_no_trigram_ms": 107
+    },
+    {
+      "id": "may-2021-3a7d35-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 5,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2358,
+      "lexical_no_trigram_ms": 114
+    },
+    {
+      "id": "may-2021-3a7d35-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 2924,
+      "lexical_no_trigram_ms": 72
+    },
+    {
+      "id": "may-2022-3711e9-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 9,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 14,
+        "hybrid_no_trigram_w0.3": 14,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 9
+      },
+      "lexical_full_ms": 2552,
+      "lexical_no_trigram_ms": 44
+    },
+    {
+      "id": "may-2022-3711e9-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 11,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 3003,
+      "lexical_no_trigram_ms": 68
+    },
+    {
+      "id": "may-2022-3711e9-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2186,
+      "lexical_no_trigram_ms": 61
+    },
+    {
+      "id": "may-2022-3711e9-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3249,
+      "lexical_no_trigram_ms": 105
+    },
+    {
+      "id": "may-2023-7c2bd6-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2195,
+      "lexical_no_trigram_ms": 59
+    },
+    {
+      "id": "may-2023-7c2bd6-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 3198,
+      "lexical_no_trigram_ms": 111
+    },
+    {
+      "id": "may-2024-5c50f2-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": 7
+      },
+      "lexical_full_ms": 2449,
+      "lexical_no_trigram_ms": 72
+    },
+    {
+      "id": "may-2024-5c50f2-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6
+      },
+      "lexical_full_ms": 3010,
+      "lexical_no_trigram_ms": 125
+    },
+    {
+      "id": "may-2025-85c1e3-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 15,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 17,
+        "hybrid_no_trigram_w0.3": 17,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2229,
+      "lexical_no_trigram_ms": 33
+    },
+    {
+      "id": "may-2025-85c1e3-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 16,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2835,
+      "lexical_no_trigram_ms": 62
+    },
+    {
+      "id": "may-2026-1b6dbb-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 11,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 11,
+        "hybrid_no_trigram_w0.3": 12,
+        "dense+en": 13,
+        "dense+en_lexical_en_w0.3": 13
+      },
+      "lexical_full_ms": 2212,
+      "lexical_no_trigram_ms": 60
+    },
+    {
+      "id": "may-2026-1b6dbb-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 19,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 19,
+        "hybrid_no_trigram_w0.3": 19
+      },
+      "lexical_full_ms": 2971,
+      "lexical_no_trigram_ms": 108
+    },
+    {
+      "id": "november-2022-cbcbf5-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2231,
+      "lexical_no_trigram_ms": 65
+    },
+    {
+      "id": "november-2022-cbcbf5-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3455,
+      "lexical_no_trigram_ms": 143
+    },
+    {
+      "id": "november-2022-cbcbf5-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 11,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2243,
+      "lexical_no_trigram_ms": 72
+    },
+    {
+      "id": "november-2022-cbcbf5-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 3262,
+      "lexical_no_trigram_ms": 127
+    },
+    {
+      "id": "november-2023-751c09-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2207,
+      "lexical_no_trigram_ms": 64
+    },
+    {
+      "id": "november-2023-751c09-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 3156,
+      "lexical_no_trigram_ms": 116
+    },
+    {
+      "id": "november-2024-e4c236-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 15,
+        "hybrid_no_trigram": 15,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 10,
+        "dense+en_lexical_en_w0.3": 11
+      },
+      "lexical_full_ms": 2193,
+      "lexical_no_trigram_ms": 53
+    },
+    {
+      "id": "november-2024-e4c236-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2863,
+      "lexical_no_trigram_ms": 101
+    },
+    {
+      "id": "november-2025-7cfd94-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 5,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2197,
+      "lexical_no_trigram_ms": 69
+    },
+    {
+      "id": "november-2025-7cfd94-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2767,
+      "lexical_no_trigram_ms": 125
+    },
+    {
+      "id": "october-2022-5d074e-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2196,
+      "lexical_no_trigram_ms": 80
+    },
+    {
+      "id": "october-2022-5d074e-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3330,
+      "lexical_no_trigram_ms": 153
+    },
+    {
+      "id": "october-2022-5d074e-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2194,
+      "lexical_no_trigram_ms": 58
+    },
+    {
+      "id": "october-2022-5d074e-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 11,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 14,
+        "hybrid_no_trigram_w0.3": 14
+      },
+      "lexical_full_ms": 2881,
+      "lexical_no_trigram_ms": 113
+    },
+    {
+      "id": "october-2023-62494a-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 11,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 11,
+        "hybrid_no_trigram_w0.3": 11,
+        "dense+en": 18,
+        "dense+en_lexical_en_w0.3": 18
+      },
+      "lexical_full_ms": 2191,
+      "lexical_no_trigram_ms": 97
+    },
+    {
+      "id": "october-2023-62494a-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 13,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 13,
+        "hybrid_no_trigram_w0.3": 13
+      },
+      "lexical_full_ms": 2988,
+      "lexical_no_trigram_ms": 175
+    },
+    {
+      "id": "october-2024-cb3727-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 8,
+        "hybrid_current": 16,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 10,
+        "dense+en_lexical_en_w0.3": 10
+      },
+      "lexical_full_ms": 2195,
+      "lexical_no_trigram_ms": 54
+    },
+    {
+      "id": "october-2024-cb3727-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 19,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 19,
+        "hybrid_no_trigram_w0.3": 19
+      },
+      "lexical_full_ms": 2873,
+      "lexical_no_trigram_ms": 107
+    },
+    {
+      "id": "october-2025-1-7a65a0-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 18,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 18,
+        "hybrid_no_trigram_w0.3": 18,
+        "dense+en": 20,
+        "dense+en_lexical_en_w0.3": 20
+      },
+      "lexical_full_ms": 2197,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "october-2025-1-7a65a0-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2834,
+      "lexical_no_trigram_ms": 143
+    },
+    {
+      "id": "regression-34fe55-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2208,
+      "lexical_no_trigram_ms": 56
+    },
+    {
+      "id": "regression-34fe55-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 3044,
+      "lexical_no_trigram_ms": 106
+    },
+    {
+      "id": "regression-34fe55-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 12,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 12,
+        "hybrid_no_trigram_w0.3": 12,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 7
+      },
+      "lexical_full_ms": 2187,
+      "lexical_no_trigram_ms": 57
+    },
+    {
+      "id": "regression-34fe55-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6
+      },
+      "lexical_full_ms": 3409,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "september-2021-2f92d7-c0-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 408,
+      "lexical_no_trigram_ms": 37
+    },
+    {
+      "id": "september-2021-2f92d7-c0-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3410,
+      "lexical_no_trigram_ms": 77
+    },
+    {
+      "id": "september-2021-2f92d7-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 7,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 629,
+      "lexical_no_trigram_ms": 53
+    },
+    {
+      "id": "september-2021-2f92d7-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 10,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3297,
+      "lexical_no_trigram_ms": 88
+    },
+    {
+      "id": "september-2023-551a44-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 15,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 15,
+        "hybrid_no_trigram_w0.3": 15,
+        "dense+en": 20,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2221,
+      "lexical_no_trigram_ms": 55
+    },
+    {
+      "id": "september-2023-551a44-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 18,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2950,
+      "lexical_no_trigram_ms": 103
+    },
+    {
+      "id": "september-2024-5f0fc6-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 14,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 14,
+        "hybrid_no_trigram_w0.3": 14,
+        "dense+en": 18,
+        "dense+en_lexical_en_w0.3": 18
+      },
+      "lexical_full_ms": 2195,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "september-2024-5f0fc6-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 3251,
+      "lexical_no_trigram_ms": 127
+    },
+    {
+      "id": "september-2025-1-3a3650-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2215,
+      "lexical_no_trigram_ms": 57
+    },
+    {
+      "id": "september-2025-1-3a3650-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 19,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 19,
+        "hybrid_no_trigram_w0.3": 19
+      },
+      "lexical_full_ms": 2977,
+      "lexical_no_trigram_ms": 108
+    },
+    {
+      "id": "september-2026-1-9889cd-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2199,
+      "lexical_no_trigram_ms": 45
+    },
+    {
+      "id": "september-2026-1-9889cd-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 17,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 17,
+        "hybrid_no_trigram_w0.3": 17
+      },
+      "lexical_full_ms": 2911,
+      "lexical_no_trigram_ms": 81
+    },
+    {
+      "id": "case-study-10-f055a4-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2203,
+      "lexical_no_trigram_ms": 66
+    },
+    {
+      "id": "case-study-10-f055a4-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2865,
+      "lexical_no_trigram_ms": 119
+    },
+    {
+      "id": "case-study-10-f055a4-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 331,
+      "lexical_no_trigram_ms": 56
+    },
+    {
+      "id": "case-study-10-f055a4-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4
+      },
+      "lexical_full_ms": 3062,
+      "lexical_no_trigram_ms": 109
+    },
+    {
+      "id": "case-study-3-dbe68a-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 13,
+        "hybrid_no_trigram": 13,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2222,
+      "lexical_no_trigram_ms": 38
+    },
+    {
+      "id": "case-study-3-dbe68a-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4
+      },
+      "lexical_full_ms": 2876,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "case-study-3-dbe68a-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 10,
+        "hybrid_current": 19,
+        "hybrid_no_trigram": 19,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10,
+        "dense+en": 9,
+        "dense+en_lexical_en_w0.3": 14
+      },
+      "lexical_full_ms": 2222,
+      "lexical_no_trigram_ms": 95
+    },
+    {
+      "id": "case-study-3-dbe68a-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 19,
+        "hybrid_no_trigram": 18,
+        "hybrid_lexical_w0.3": 11,
+        "hybrid_no_trigram_w0.3": 11
+      },
+      "lexical_full_ms": 3237,
+      "lexical_no_trigram_ms": 181
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-f8b320-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 543,
+      "lexical_no_trigram_ms": 45
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-f8b320-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2853,
+      "lexical_no_trigram_ms": 92
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-f8b320-c5-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 569,
+      "lexical_no_trigram_ms": 104
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-f8b320-c5-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3644,
+      "lexical_no_trigram_ms": 160
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-663c0b-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 5,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 701,
+      "lexical_no_trigram_ms": 44
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-663c0b-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2859,
+      "lexical_no_trigram_ms": 78
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-663c0b-c9-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 532,
+      "lexical_no_trigram_ms": 93
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-663c0b-c9-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3163,
+      "lexical_no_trigram_ms": 153
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-90623d-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 361,
+      "lexical_no_trigram_ms": 83
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-90623d-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3180,
+      "lexical_no_trigram_ms": 149
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-90623d-c6-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 6,
+        "hybrid_no_trigram": 6,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 4,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 2229,
+      "lexical_no_trigram_ms": 58
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-90623d-c6-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3430,
+      "lexical_no_trigram_ms": 110
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-285395-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 9,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2177,
+      "lexical_no_trigram_ms": 31
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-285395-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2996,
+      "lexical_no_trigram_ms": 65
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-285395-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 10,
+        "hybrid_no_trigram_w0.3": 10,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2303,
+      "lexical_no_trigram_ms": 114
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-285395-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3649,
+      "lexical_no_trigram_ms": 182
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-23dd0d-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2200,
+      "lexical_no_trigram_ms": 42
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-23dd0d-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2931,
+      "lexical_no_trigram_ms": 78
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-23dd0d-c6-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2190,
+      "lexical_no_trigram_ms": 38
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-23dd0d-c6-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2904,
+      "lexical_no_trigram_ms": 76
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-a49289-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 12,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 6,
+        "hybrid_no_trigram_w0.3": 6,
+        "dense+en": 7,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2200,
+      "lexical_no_trigram_ms": 93
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-a49289-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3003,
+      "lexical_no_trigram_ms": 162
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-a49289-c7-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": null,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null,
+        "dense+en": null,
+        "dense+en_lexical_en_w0.3": null
+      },
+      "lexical_full_ms": 2190,
+      "lexical_no_trigram_ms": 45
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-a49289-c7-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 15,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": null,
+        "hybrid_no_trigram_w0.3": null
+      },
+      "lexical_full_ms": 2874,
+      "lexical_no_trigram_ms": 84
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-52f779-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 654,
+      "lexical_no_trigram_ms": 42
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-52f779-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2585,
+      "lexical_no_trigram_ms": 75
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-52f779-c8-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 11,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 11,
+        "hybrid_no_trigram_w0.3": 11,
+        "dense+en": 10,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2256,
+      "lexical_no_trigram_ms": 117
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-52f779-c8-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3072,
+      "lexical_no_trigram_ms": 174
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-b323b2-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2221,
+      "lexical_no_trigram_ms": 60
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-b323b2-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2860,
+      "lexical_no_trigram_ms": 118
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-b323b2-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2895,
+      "lexical_no_trigram_ms": 45
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-b323b2-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 15,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 9,
+        "hybrid_no_trigram_w0.3": 9
+      },
+      "lexical_full_ms": 2706,
+      "lexical_no_trigram_ms": 85
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-645910-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 8
+      },
+      "lexical_full_ms": 2219,
+      "lexical_no_trigram_ms": 53
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-645910-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 4,
+        "hybrid_current": 17,
+        "hybrid_no_trigram": 18,
+        "hybrid_lexical_w0.3": 11,
+        "hybrid_no_trigram_w0.3": 10
+      },
+      "lexical_full_ms": 2945,
+      "lexical_no_trigram_ms": 105
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-645910-c7-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2200,
+      "lexical_no_trigram_ms": 64
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-645910-c7-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2905,
+      "lexical_no_trigram_ms": 113
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-2e56e6-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 5
+      },
+      "lexical_full_ms": 2193,
+      "lexical_no_trigram_ms": 32
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-2e56e6-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 12,
+        "hybrid_lexical_w0.3": 7,
+        "hybrid_no_trigram_w0.3": 7
+      },
+      "lexical_full_ms": 3076,
+      "lexical_no_trigram_ms": 62
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-2e56e6-c10-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2196,
+      "lexical_no_trigram_ms": 104
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-2e56e6-c10-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3960,
+      "lexical_no_trigram_ms": 216
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-70b0fb-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 4,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2427,
+      "lexical_no_trigram_ms": 176
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-70b0fb-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3471,
+      "lexical_no_trigram_ms": 244
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-70b0fb-c6-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 7,
+        "hybrid_no_trigram": 7,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2239,
+      "lexical_no_trigram_ms": 123
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-37c5ae-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 13,
+        "hybrid_current": null,
+        "hybrid_no_trigram": null,
+        "hybrid_lexical_w0.3": 13,
+        "hybrid_no_trigram_w0.3": 13,
+        "dense+en": 8,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2212,
+      "lexical_no_trigram_ms": 47
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-37c5ae-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 6,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2595,
+      "lexical_no_trigram_ms": 92
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-37c5ae-c5-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 3,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 3
+      },
+      "lexical_full_ms": 2250,
+      "lexical_no_trigram_ms": 128
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-37c5ae-c5-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 4,
+        "hybrid_lexical_w0.3": 3,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3807,
+      "lexical_no_trigram_ms": 193
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-565400-c2-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2217,
+      "lexical_no_trigram_ms": 72
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-565400-c2-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 3191,
+      "lexical_no_trigram_ms": 133
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-565400-c6-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 10,
+        "hybrid_no_trigram": 10,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 774,
+      "lexical_no_trigram_ms": 101
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-565400-c6-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2919,
+      "lexical_no_trigram_ms": 158
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-5add3e-c1-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 8,
+        "hybrid_current": 16,
+        "hybrid_no_trigram": 15,
+        "hybrid_lexical_w0.3": 8,
+        "hybrid_no_trigram_w0.3": 8,
+        "dense+en": 3,
+        "dense+en_lexical_en_w0.3": 4
+      },
+      "lexical_full_ms": 2221,
+      "lexical_no_trigram_ms": 53
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-5add3e-c1-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 5,
+        "hybrid_no_trigram": 5,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 3
+      },
+      "lexical_full_ms": 2873,
+      "lexical_no_trigram_ms": 95
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-5add3e-c5-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 5,
+        "hybrid_current": 9,
+        "hybrid_no_trigram": 9,
+        "hybrid_lexical_w0.3": 5,
+        "hybrid_no_trigram_w0.3": 5,
+        "dense+en": 5,
+        "dense+en_lexical_en_w0.3": 9
+      },
+      "lexical_full_ms": 2214,
+      "lexical_no_trigram_ms": 85
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-5add3e-c5-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 7,
+        "hybrid_current": 17,
+        "hybrid_no_trigram": 16,
+        "hybrid_lexical_w0.3": 11,
+        "hybrid_no_trigram_w0.3": 12
+      },
+      "lexical_full_ms": 3154,
+      "lexical_no_trigram_ms": 163
+    },
+    {
+      "id": "september-2022-062dd6-c3-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 3,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 2,
+        "hybrid_no_trigram_w0.3": 2,
+        "dense+en": 4,
+        "dense+en_lexical_en_w0.3": 2
+      },
+      "lexical_full_ms": 430,
+      "lexical_no_trigram_ms": 35
+    },
+    {
+      "id": "september-2022-062dd6-c3-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 3,
+        "hybrid_current": 2,
+        "hybrid_no_trigram": 2,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 2
+      },
+      "lexical_full_ms": 3078,
+      "lexical_no_trigram_ms": 68
+    },
+    {
+      "id": "september-2022-062dd6-c4-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 2,
+        "hybrid_current": 8,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 4,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 2,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 2215,
+      "lexical_no_trigram_ms": 61
+    },
+    {
+      "id": "september-2022-062dd6-c4-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 12,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 3,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 2948,
+      "lexical_no_trigram_ms": 106
+    },
+    {
+      "id": "arwyq7prevya4ac-հհօրենքըավտոտրանսպորտայի-fe70a2-c36-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 455,
+      "lexical_no_trigram_ms": 17
+    },
+    {
+      "id": "arwyq7prevya4ac-հհօրենքըավտոտրանսպորտայի-fe70a2-c36-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 475,
+      "lexical_no_trigram_ms": 20
+    },
+    {
+      "id": "arwyq7prevya4ac-հհօրենքըավտոտրանսպորտայի-fe70a2-c108-hy",
+      "language": "hy",
+      "has_twin": true,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1,
+        "dense+en": 1,
+        "dense+en_lexical_en_w0.3": 1
+      },
+      "lexical_full_ms": 489,
+      "lexical_no_trigram_ms": 4
+    },
+    {
+      "id": "arwyq7prevya4ac-հհօրենքըավտոտրանսպորտայի-fe70a2-c108-en",
+      "language": "en",
+      "has_twin": false,
+      "ranks": {
+        "dense": 1,
+        "hybrid_current": 1,
+        "hybrid_no_trigram": 1,
+        "hybrid_lexical_w0.3": 1,
+        "hybrid_no_trigram_w0.3": 1
+      },
+      "lexical_full_ms": 442,
+      "lexical_no_trigram_ms": 3
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+---
+description: Durable job, outbox, worker and reconciliation rules
+globs: packages/application/jobs.py,apps/worker/**,packages/adapters/celery_queue.py
+alwaysApply: false
+---
+
+# Jobs and workers
+
+- PostgreSQL holds all job state; Celery/Redis only carries job ids. Create work as a `jobs` row plus an
+  `outbox_events` row in the same transaction (`JobRunner._enqueue`); the dispatcher publishes it.
+- Every write that depends on owning a job calls `uow.jobs.assert_lease(lease)` (fencing). Stages must be
+  idempotent: deterministic chunk/point ids, persisted extraction artifact as resume point.
+- Errors: `TransientJobError`/`ServiceUnavailable` retry with backoff; `PermanentJobError` fails the job.
+- Reconciliation: quick run every `RECONCILE_INTERVAL_SECONDS`; deep run (`payload.deep`) daily and at
+  dispatcher start does orphan scans, staging cleanup and retention (`JOB_RETENTION_DAYS`). Keep full scans
+  out of the quick path.
+- `ingest_version` jobs are document history: never prune them.
+- The ingest worker uses `--autoscale=1,0` (process exits when idle); do not keep models in the parent.
+- Integration coverage: `tests/integration/test_pipeline.py` (`drain_jobs` runs jobs synchronously).

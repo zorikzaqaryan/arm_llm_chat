@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-03T06:19:14+00:00",
+  "huggingface": {
+    "embedding": {
+      "repo": "Metric-AI/armenian-text-embeddings-2-large",
+      "revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+      "license": "mit",
+      "files": {
+        "1_Pooling/config.json": "a30548e8bc4255aafe5e5c638f6b15712eebbc8e84ea5988a5835f976c412907",
+        "README.md": "5f724a3ef66456e727d19901ad92573daf58204a2784fb41620f8f51ed3e61fc",
+        "config.json": "0641e714116bcf6064a006ee3ff53c3e763b9a2f4ccc6a0e26383116e6be4e16",
+        "config_sentence_transformers.json": "e5524572e81306227de9f2bf135c4ebd2157e54cc0dc10bc20ab7ed67f1eb1d3",
+        "model.safetensors": "07f70095240a43c452de80e14e39cf5bffb996dae02f65a210626dcc571e81c5",
+        "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+        "sentence_bert_config.json": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+        "tokenizer.json": "3a56def25aa40facc030ea8b0b87f3688e4b3c39eb8b45d5702b3a1300fe2a20",
+        "tokenizer_config.json": "dfb4021b23969fc942e96b2c4ac906d94712b4b96ef7081cb66a0ea211896d51"
+      }
+    },
+    "generator_tokenizer": {
+      "repo": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "files": {
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+      }
+    }
+  },
+  "docling": {
+    "status": "ok",
+    "path": "/models/docling",
+    "files": 73,
+    "docling_version": "2.156.0"
+  },
+  "generator": {
+    "status": "ok",
+    "ollama_version": "0.40.19",
+    "base_model": "qwen3.5:9b",
+    "base_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "model": "armenian-chat-v1",
+    "model_digest": "6e19e5288d167017017555fec906b657b9af0e888f82d13e2df34ec0290d6a26",
+    "details": {
+      "parent_model": "model.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "9.0B",
+      "quantization_level": "Q4_K_M",
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "context_tokens": 16384,
+    "license_excerpt": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for "
+  }
+}

@@ -1,0 +1,23 @@
+# OPTIONAL hosted-generator mode: the chat model runs on OpenRouter instead of local Ollama.
+# Prompts and retrieved document excerpts leave this machine; embeddings, search and storage stay local.
+# Requires OPENROUTER_API_KEY in .env. Usage: ./scripts/up-openrouter.sh
+services:
+  ollama:
+    profiles: [bundled-ollama]   # disabled in this mode
+
+  api:
+    environment:
+      LLM_PROVIDER: openai_compatible
+      LLM_BASE_URL: https://openrouter.ai/api
+      LLM_MODEL: ${OPENROUTER_MODEL:-qwen/qwen3.5-35b-a3b}
+      LLM_API_KEY: ${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY in .env}
+      LLM_OPENAI_SUPPORTS_JSON_SCHEMA: "true"
+      # Answers generated at the same time, deployment-wide (local Ollama mode keeps 1). Measured 2026-12-07:
+      # 8 parallel answers took 6.7 s total against 20.9 s sequentially, with identical outcomes.
+      LLM_MAX_CONCURRENCY: ${OPENROUTER_MAX_CONCURRENCY:-8}
+      # No hidden reasoning; route only to providers that honour response_format/json_schema.
+      # Provider order measured 2026-12-07 for qwen3.5-35b-a3b (6.4k-token prompt, p50): Venice 2.6 s,
+      # Alibaba 3.6 s ... DeepInfra 9.1 s. Others remain as fallbacks. Override with OPENROUTER_PROVIDER_ORDER.
+      LLM_OPENAI_EXTRA_BODY: '{"reasoning": {"enabled": false}, "provider": {"require_parameters": true, "data_collection": "deny", "order": ${OPENROUTER_PROVIDER_ORDER:-["venice", "alibaba"]}}}'
+    # The internal backend network has no internet route; egress is needed to reach OpenRouter.
+    networks: [backend, egress]

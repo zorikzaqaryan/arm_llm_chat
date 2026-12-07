@@ -1,0 +1,9 @@
+# Excluded from Cursor's semantic index (still readable by path). Keep in sync with .ignore.
+evaluation/results/*.json
+evaluation/results/*.md
+!evaluation/results/INDEX.md
+evaluation/datasets/generated/
+armenian_language_chat.md
+uv.lock
+pdf_examples/
+.idea/

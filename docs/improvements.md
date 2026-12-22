@@ -14,6 +14,8 @@ What was measured on the running stack (OpenRouter mode, `qwen/qwen3.5-9b`, 149 
 | B3. Parallel answers: `LLM_MAX_CONCURRENCY` 1 → 8 in OpenRouter mode (2026-12-07) | `compose.openrouter.yaml` (`OPENROUTER_MAX_CONCURRENCY`) | Shared pipeline is thread-safe: 8 questions gave identical outcomes run sequentially and in parallel. 8 answers took 6.7 s instead of 20.9 s (3.1× throughput); single-answer time under full load +1–2 s (embedding queue). Still 1 answer at a time per user |
 | C. Ingest worker on demand | `compose.yaml` (`--autoscale=1,0`), `scripts/ingest-folder.sh` (`STOP_WORKER_AFTER=1`) | Idle worker: Celery parent only, 67 MB. Ingest process forked on demand and gone ~36 s after the queue empties (verified on an isolated queue) |
 | D. Retention and quick/deep reconciliation | `RECONCILE_DEEP_INTERVAL_SECONDS`, `JOB_RETENTION_DAYS`, `SESSION_RETENTION_DAYS`; `application/jobs.py`, repositories | Every 5 min: quick run (leases, lost messages, stale runs, purges). Once a day and at start: deep run (orphan scans, staging, pruning). Verified live and by a new integration test |
+| E. Keyword search moved to Qdrant (2026-12-07; [scaling.md](scaling.md) recommendation 1) | `LEXICAL_PROVIDER=qdrant`; `application/sparse.py`, `adapters/qdrant_lexical.py`, `JobRunner`, `api.cli rebuild-lexical` | 482-item sweep, same corpus and run: hybrid R@10 **0.786 → 0.803**, R@1 0.326 → **0.413**, MRR 0.465 → **0.532**, R@20 0.871 → 0.902; keyword branch p50 **68 → 6 ms** (p95 212 → 15 ms). 75 Armenian held-out questions: accuracy 0.627–0.633 → 0.673, faithful 0.78–0.80 → 0.89 (within noise, no drop), answer p50 2.65 s |
+| F. Local **Ayb-0.5-9B** (MLX) held-out accuracy (2026-12-16) | Host `mlx_lm.server` + `compose.ayb-mlx.yaml`; `EVAL_AYB_MLX=1 ./scripts/eval-qa.sh evaluate …`; tokenizer `Metric-AI/Ayb-0.5-9B` | Same 76 Armenian held-out items, same retrieval (`lex=qdrant`, R@10 0.787), same judge. See comparison table below |
 
 Tests: 108 unit and 37 integration/security tests pass, including new tests for weighted fusion, the trigram
 switch, quick/deep scheduling and retention. End-to-end check over HTTP with the new model: Armenian answer
@@ -22,10 +24,71 @@ citing FSM law Article 6, in about 3.7 s.
 Combined effect of A + B on the full set: accuracy **0.476 → 0.621**, fully correct **0.357 → 0.579**, wrong
 answers **84 → 25**, faithful answers **0.44 → 0.85**, answer time p50 **5.75 s → 2.63 s**.
 
-### Qwen3.5-family comparison (same 75 Armenian held-out questions, new search, same judge)
+### E. Keyword search in Qdrant: design and measurements (2026-12-07)
 
-The prompt budget is counted with the Qwen3.5 tokenizer and chat template (`LLM_TOKENIZER_REPO`), so only
-Qwen3.5-family models were considered.
+PostgreSQL FTS ranked every chunk matching an OR of all question terms and prefixes (~71% of chunks), so
+its cost grew linearly with the corpus. Now:
+
+- **Sparse branch (Qdrant).** BM25-style sparse vectors built with `domain.text.words`. Stopwords are
+  removed and terms hashed to stable uint32 ids (blake2b). Words of 5+ letters also get a prefix token
+  `~` + first 5 letters, standing in for the FTS prefix terms. Documents store saturated term
+  frequencies; Qdrant applies IDF at query time (`Modifier.IDF`). Query prefix tokens weigh 0.5.
+- **Collection.** Dedicated sparse-only collection `chunks_lexical_<encoder fingerprint>`, independent of
+  the embedding profile. It is filled from `chunks.lexical_text`, so it never needs re-embedding.
+- **Exact-reference branch (PostgreSQL).** `ILIKE` on law numbers and quoted phrases of 3+ characters,
+  which can use the trigram index. It is fused with the sparse branch by RRF, references weighted ×2 as
+  before. FTS and trigram do not run.
+- **Sync with ingestion.** Ingestion writes the sparse points and includes them in the publish-time count
+  check. Cleanup, purge and deep reconciliation delete them. `api.cli rebuild-lexical` backfills the
+  collection (2,657 chunks in 1.6 s).
+
+Sweep `retrieval_sweep_lexical_qdrant.json` (482 items, keyword top 40, lexical weight 0.3):
+
+| Variant | R@1 | R@5 | R@10 | R@20 | MRR | Keyword p50 / p95 |
+|---|---|---|---|---|---|---|
+| Hybrid, PostgreSQL FTS (previous) | 0.326 | 0.627 | 0.786 | 0.871 | 0.465 | 68 / 212 ms |
+| **Hybrid, Qdrant sparse + references (new)** | **0.413** | **0.658** | **0.803** | **0.902** | **0.532** | **6 / 15 ms** |
+| Hybrid, Qdrant sparse only | 0.438 | 0.693 | 0.795 | 0.911 | 0.551 | 3 / 5 ms |
+| Keyword only: FTS / sparse + references | 0.081 / 0.259 | | 0.174 / 0.390 | | | |
+
+By language (hybrid R@10): Armenian questions 0.801 → 0.797 (one item, noise), English 0.772 → 0.809.
+Armenian keyword-only recall stays low with either engine (FTS 0.116, sparse + references 0.141). Dense
+retrieval carries Armenian questions; an Armenian stemmer remains the open lever.
+
+Encoder tuning (`sparse_tuning_round1/2.json`, hybrid R@10 all / Armenian):
+
+| Setting | Result |
+|---|---|
+| `b` 0.75 → **0.5** | 0.788 → 0.803 / 0.797 → 0.797 |
+| `b` 0.3 | 0.820 / 0.793. Higher overall, but the gain is all English, and it is the most-optimised of ~10 configurations on the same data |
+| prefix 5+7, prefix 6, prefix weight 0.3 / 1.0, `k1` 0.9 / 1.5 | within ±0.006 of the chosen setting |
+| reference weight 2 → 1, or no pure-number references | Armenian 0.797 → 0.776–0.780 (rejected) |
+
+IDF is computed over the whole collection, all workspaces together ([security.md](security.md)).
+
+### Generator comparison — Armenian held-out (76 items, same dataset split)
+
+Same judge (`anthropic/claude-haiku-5.5`). Retrieval R@10 is ~0.79 wherever `lex` is listed (shared corpus).
+Differences under ~5 points on 75 items are noise. Reports live under `evaluation/results/` (see
+[INDEX.md](../evaluation/results/INDEX.md)).
+
+#### Same day, Qdrant keyword index (2026-12-16)
+
+| Generator | Accuracy | Fully correct | Answered | Faithful | hy language good | p50 | Notes |
+|---|---|---|---|---|---|---|---|
+| **Ayb-0.5-9B (MLX, local)** | **0.700** | **0.680** | **0.960** | 0.667 | 0.903 | 11.1 s | `cmp_hy_heldout_ayb-0.5-9b_mlx.json`; CC BY-NC; uses Ayb tokenizer |
+| `qwen/qwen3.5-35b-a3b` (OpenRouter) | 0.627 | 0.560 | 0.760 | **0.807** | 0.930 | **3.1 s** | `cmp_hy_heldout_35b_qdrant_2026-12-16.json` |
+| `qwen/qwen3.5-35b-a3b` (OpenRouter, 2026-12-07) | 0.673 | 0.627 | 0.747 | **0.893** | — | **2.7 s** | `lexical_qdrant_hy_heldout.json` (best hosted baseline) |
+
+Ayb answers more often and scores higher on accuracy/strict accuracy on this set, but is **slower** on
+Apple Silicon MLX (~11 s p50 vs ~3 s) and **less faithful** (0.67 vs 0.81–0.89): more answers that the
+judge marks as going beyond the sources. Hosted 35b-a3b remains the default production generator for
+speed, faithfulness and commercial licensing. Ayb is a strong local / Armenian-specialized option for
+evaluation and offline use.
+
+#### Earlier Qwen3.5-family OpenRouter sweep (postgres lexical era)
+
+The prompt budget used `LLM_TOKENIZER_REPO=Qwen/Qwen3.5-9B` for these rows.
 
 | Generator | Accuracy | Fully correct | Answered | Wrong | Faithful | Fluent Armenian | p50 | $/M in/out |
 |---|---|---|---|---|---|---|---|---|

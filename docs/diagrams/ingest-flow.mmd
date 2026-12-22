@@ -1,0 +1,25 @@
+%%{init: {"theme": "neutral", "flowchart": {"htmlLabels": true}} }%%
+flowchart TB
+  up["Upload PDF / DOCX"]
+  job["Ingest job<br/>Celery worker"]
+  blob[("Blob volume<br/>original file")]
+  docling["Extract<br/>Docling + Tesseract hye"]
+  review{"Needs OCR<br/>review?"}
+  hold["Wait for manager<br/>acknowledge"]
+  split["Chunk<br/>headings + sentences<br/>fit ATE-2 max tokens"]
+  pg[("PostgreSQL<br/>pages + chunks text")]
+  emb["Embed passages<br/>ATE-2-large 1024-d"]
+  qd[("Qdrant dense points")]
+  lex["Encode lexical text<br/>sparse vectors"]
+  qds[("Qdrant keyword collection")]
+  pub["Publish version<br/>searchable"]
+
+  up --> job --> blob
+  job --> docling --> review
+  review -->|yes| hold --> split
+  review -->|no| split
+  split --> pg
+  pg --> emb --> qd
+  pg --> lex --> qds
+  qd --> pub
+  qds --> pub

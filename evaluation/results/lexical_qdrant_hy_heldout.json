@@ -1,0 +1,4768 @@
+{
+  "environment": {
+    "timestamp": "2026-12-07T09:21:30+00:00",
+    "code_version": "uncommitted-working-tree",
+    "dataset": "qa_fsm_laws_v1.jsonl",
+    "dataset_sha256": "62d5707d5ef709242b1f6eafe7e90a3d6325c08e85b33634587ac0a3e06de2bb",
+    "embedding": {
+      "model": "Metric-AI/armenian-text-embeddings-2-large",
+      "revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+      "fingerprint": "emb-df422c8fce1f2f477600ed1d"
+    },
+    "generator": {
+      "model": "qwen/qwen3.5-35b-a3b",
+      "base": "qwen3.5:9b",
+      "digest": "6e19e5288d167017017555fec906b657b9af0e888f82d13e2df34ec0290d6a26",
+      "quantization": "Q4_K_M"
+    },
+    "prompt_sha256": "4105a7e78a76c68e010b85d2e3400a6d64e865fc133e38a0e93d607c716e60c1",
+    "processing_fingerprint": "proc-b8b509e443aeac7c6cddeb3c",
+    "settings": {
+      "llm_provider": "openai_compatible",
+      "llm_model": "qwen/qwen3.5-35b-a3b",
+      "llm_model_base": "qwen3.5:9b",
+      "llm_context_tokens": 16384,
+      "llm_max_output_tokens": 2048,
+      "llm_temperature": 0.1,
+      "embedding_model": "Metric-AI/armenian-text-embeddings-2-large",
+      "embedding_model_revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+      "dense_top_k": 40,
+      "lexical_top_k": 40,
+      "rrf_k": 60,
+      "rrf_lexical_weight": 0.3,
+      "lexical_provider": "qdrant",
+      "lexical_trigram_enabled": false,
+      "rerank_top_k": 30,
+      "reranker_enabled": false,
+      "evidence_target_chunks": 6,
+      "evidence_max_chunks": 8,
+      "query_rewrite": false
+    },
+    "hardware": {
+      "machine": "aarch64",
+      "cpus": 10,
+      "python": "3.12.16"
+    }
+  },
+  "judge_model": "anthropic/claude-haiku-5.5",
+  "judge_usage": {
+    "calls": 56,
+    "prompt_tokens": 129795,
+    "completion_tokens": 10778,
+    "failures": 0
+  },
+  "cost_usd": {
+    "generator": 0.0607,
+    "judge": 0.0184,
+    "total": 0.0791,
+    "note": "this run only; resumed rows are not re-priced"
+  },
+  "summary": {
+    "overall": {
+      "n": 76,
+      "accuracy": 0.673,
+      "strict_accuracy": 0.627,
+      "answered_rate": 0.747,
+      "faithful_rate": 0.893,
+      "hybrid_evidence_recall@10": 0.787,
+      "n_items": 76,
+      "n_answerable": 75,
+      "n_out_of_scope": 1,
+      "infrastructure_errors": 0,
+      "false_abstention_rate": 0.253,
+      "correct_abstention_rate": 1.0,
+      "cites_source_document_rate": 0.964,
+      "cites_evidence_rate": 0.946,
+      "numeric_facts_rate": 0.868,
+      "armenian_answer_rate": 1.0,
+      "judge_language_good_rate": 0.982,
+      "repair_rate": 0.0
+    },
+    "outcomes": {
+      "correct": 47,
+      "correct_abstention": 1,
+      "false_abstention": 19,
+      "incorrect": 2,
+      "partially_correct": 7
+    },
+    "failure_stages": {
+      "generation": 13,
+      "retrieval": 15
+    },
+    "retrieval": {
+      "dense": {
+        "evidence": {
+          "recall@1": 0.427,
+          "recall@5": 0.68,
+          "recall@10": 0.787,
+          "recall@20": 0.907,
+          "mrr": 0.541
+        },
+        "document": {
+          "recall@1": 0.653,
+          "recall@5": 0.853,
+          "recall@10": 0.933,
+          "recall@20": 0.96,
+          "mrr": 0.737
+        }
+      },
+      "lexical": {
+        "evidence": {
+          "recall@1": 0.04,
+          "recall@5": 0.08,
+          "recall@10": 0.107,
+          "recall@20": 0.227,
+          "mrr": 0.066
+        },
+        "document": {
+          "recall@1": 0.053,
+          "recall@5": 0.2,
+          "recall@10": 0.333,
+          "recall@20": 0.507,
+          "mrr": 0.133
+        }
+      },
+      "hybrid": {
+        "evidence": {
+          "recall@1": 0.373,
+          "recall@5": 0.64,
+          "recall@10": 0.787,
+          "recall@20": 0.907,
+          "mrr": 0.493
+        },
+        "document": {
+          "recall@1": 0.56,
+          "recall@5": 0.8,
+          "recall@10": 0.947,
+          "recall@20": 0.96,
+          "mrr": 0.672
+        }
+      }
+    },
+    "latency_seconds": {
+      "p50": 2.65,
+      "p95": 5.29,
+      "max": 6.27
+    },
+    "generator_tokens": {
+      "prompt_total": 279311,
+      "prompt_mean": 3675,
+      "completion_total": 21616,
+      "provider_to_local_ratio_p50": 1.0,
+      "provider_to_local_ratio_max": 1.0
+    },
+    "by_language": {
+      "hy": {
+        "n": 76,
+        "accuracy": 0.673,
+        "strict_accuracy": 0.627,
+        "answered_rate": 0.747,
+        "faithful_rate": 0.893,
+        "hybrid_evidence_recall@10": 0.787
+      }
+    },
+    "by_category": {
+      "abstention": {
+        "n": 1,
+        "accuracy": null,
+        "strict_accuracy": null,
+        "answered_rate": null,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": null
+      },
+      "date": {
+        "n": 2,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.5,
+        "answered_rate": 0.5,
+        "faithful_rate": 0.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "definition": {
+        "n": 2,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "fact": {
+        "n": 10,
+        "accuracy": 0.8,
+        "strict_accuracy": 0.7,
+        "answered_rate": 0.9,
+        "faithful_rate": 0.889,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "number": {
+        "n": 53,
+        "accuracy": 0.613,
+        "strict_accuracy": 0.585,
+        "answered_rate": 0.679,
+        "faithful_rate": 0.917,
+        "hybrid_evidence_recall@10": 0.698
+      },
+      "procedure": {
+        "n": 8,
+        "accuracy": 0.875,
+        "strict_accuracy": 0.75,
+        "answered_rate": 1.0,
+        "faithful_rate": 0.875,
+        "hybrid_evidence_recall@10": 1.0
+      }
+    },
+    "by_knowledge_base": {
+      "FSM-docs": {
+        "n": 75,
+        "accuracy": 0.673,
+        "strict_accuracy": 0.627,
+        "answered_rate": 0.747,
+        "faithful_rate": 0.893,
+        "hybrid_evidence_recall@10": 0.787
+      },
+      "FSM-docs, Օրենքներ": {
+        "n": 1,
+        "accuracy": null,
+        "strict_accuracy": null,
+        "answered_rate": null,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": null
+      }
+    },
+    "by_split": {
+      "heldout": {
+        "n": 76,
+        "accuracy": 0.673,
+        "strict_accuracy": 0.627,
+        "answered_rate": 0.747,
+        "faithful_rate": 0.893,
+        "hybrid_evidence_recall@10": 0.787
+      }
+    },
+    "by_document": {
+      "1 (1).pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "1st quarter.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "3-nd qrt 2025.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "3-rd qrt 2024.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "3-rd-qrt-2022.pdf": {
+        "n": 2,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.5,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 0.5
+      },
+      "3rd qrt 2023.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "4-rd qrt 2024.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "5 (2).pdf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "April 2021.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "April 2024.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "April 2026.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "August 2023.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "August_2021.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Cargo.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Case Study 12.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Case Study 2.pdf": {
+        "n": 1,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 0.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Case Study 9.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Case study 13.pdf": {
+        "n": 1,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Case study 14.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Case study 15.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Case study 7.pdf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Case study 8.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Charter.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "Customary business practice of banks concerning consecutive mortgage.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "Customary business practice of insurance companies regarding the list of “licensed drivers” in the insurance contract.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Customary business practice regarding insurance companies setting a timeframe for clients to get documents required for insurance indemnification.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 0.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Customary business practice regarding pawnshops notifying in writing the pledgor before sale of collateral.pdf": {
+        "n": 1,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "December 2022.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "December 2025.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "FSM Law_07.08.24_eng.pdf": {
+        "n": 1,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 0.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "February 2022.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Fraud.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Health Insurance.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "January 2025.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "January_2021.pdf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "July 2025.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "June 2021.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "June 2022.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "Law on Banks and Banking.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Law on Credit Organizations.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Law on Currency Regulation.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Law on FSM (1).pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Law on Funded Pensions.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Law on Insurance and Insurance Activities.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "Law on Payment and Settlement Systems.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 0.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "MARCH 2023.pdf": {
+        "n": 2,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.5,
+        "answered_rate": 0.5,
+        "faithful_rate": 0.0,
+        "hybrid_evidence_recall@10": 0.5
+      },
+      "MTPL Dispute Over Fault and Damage Assessment.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "March 2022.pdf": {
+        "n": 1,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "March 2024.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "March 2026.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "May 2025.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "November 2022.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "November 2024.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "October 2022.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "October 2023.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "October 2025 (1).pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "Regression.pdf": {
+        "n": 1,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 0.0,
+        "hybrid_evidence_recall@10": 0.0
+      },
+      "case study 10.pdf": {
+        "n": 1,
+        "accuracy": 0.0,
+        "strict_accuracy": 0.0,
+        "answered_rate": 0.0,
+        "faithful_rate": null,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "claim lodged against a bank in connection with a deposit invested in favor of third party.pdf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "claim lodged against a bank in connection with annulment of a payment order.pdf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "claim lodged against a bank in connection with sale of collateral.pdf": {
+        "n": 2,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "claim lodged against an insurance company in connection with assistance insurance.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "claim lodged against an insurance company in connection with insurance indemnification.pdf": {
+        "n": 2,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.5,
+        "answered_rate": 0.5,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 0.5
+      },
+      "claim lodged against an insurance company in connection with motor vehicle insurance.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "claim lodged against an insurance company in connection with the amount of insurance compensation.pdf": {
+        "n": 1,
+        "accuracy": 1.0,
+        "strict_accuracy": 1.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      },
+      "september-2022.pdf": {
+        "n": 1,
+        "accuracy": 0.5,
+        "strict_accuracy": 0.0,
+        "answered_rate": 1.0,
+        "faithful_rate": 1.0,
+        "hybrid_evidence_recall@10": 1.0
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "1-1-ab11ca-c1-hy",
+      "question": "Բանկը ի՞նչ ժամկետում պետք է մուտքագրի հաշվին ստացված դրամական միջոցները, երբ վճարային փաստաթուղթը Բանկ է մուտք լինում, ըստ բանկային հաշվի պայմանագրի պահանջների:",
+      "document": "1 (1).pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "procedure",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 4.89,
+      "status": "answered",
+      "answer": "Ըստ բանկային հաշվի պայմանագրի պահանջների՝ Բանկը պարտավոր է հաշվին մուտք եղած դրամական միջոցները մուտքագրել ոչ ուշ, քան վճարային փաստաթուղթը Բանկ մուտք լինելու հաջորդ օրը։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "1 (1).pdf",
+          "location": "էջեր 3–4, 11 ԻՆՉ Է ԲԱՆԿԱՅԻՆ ՀԱՇԻՎԸ",
+          "document_id": "19d8db51-d0da-4ce4-bf45-b23b1eb89264"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 5397,
+      "prompt_tokens_local": 5397,
+      "completion_tokens": 178,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer states the bank must credit funds no later than the next day after the payment document arrives at the bank, which matches the passage and reference answer. The Armenian is fluent and the claim is fully supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "1st-quarter-fd51d7-c4-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի կողմից 2022 թվականի հունվար-մարտ ամիսներին քննված և կարգավորված հայտարարությունների ընդհանուր քանակը որքա՞ն է և հաճախորդներին ինչ գումար է փոխհատուցվել։",
+      "document": "1st quarter.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 7
+        },
+        "hybrid": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        }
+      },
+      "seconds": 5.18,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4202,
+      "prompt_tokens_local": 4202,
+      "completion_tokens": 381,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "3-nd-qrt-2025-fab270-c2-hy",
+      "question": "2025 թվականի 3-րդ եռամսյակի վիճակագրության համաձայն, քանի՞ դիմում է ներկայացրել ֆիզիկական անձը ապահովագրական կազմակերպությունների դեմ՝ կապված մեքենայի ապահովագրության (vehicle insurance) հետ;",
+      "document": "3-nd qrt 2025.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 5,
+          "document_rank": 5
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 3
+        },
+        "hybrid": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        }
+      },
+      "seconds": 6.03,
+      "status": "answered",
+      "answer": "2025 թվականի 3-րդ եռամսյակի վիճակագրության համաձայն՝ ֆիզիկական անձանց կողմից ապահովագրական կազմակերպությունների դեմ ներկայացված մեքենայի ապահովագրության (Vehicle insurance) հետ կապված դիմումների քանակը կազմել է 35։",
+      "cited": [
+        {
+          "marker": "S6",
+          "title": "3-nd qrt 2025.pdf",
+          "location": "էջ 2, Claims by type of product",
+          "document_id": "5a87048e-f606-4746-8adc-c0d334a3c141"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3568,
+      "prompt_tokens_local": 3568,
+      "completion_tokens": 184,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The passage lists 35 natural-person claims against insurance organisations for vehicle insurance, and the system answered 35 in fluent Eastern Armenian citing the matching excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "3-rd-qrt-2024-38127b-c2-hy",
+      "question": "Քանի՞ հայց են ֆիզիկական անձինք ներկայացրել ապահովագրական կազմակերպությունների դեմ 2024 թվականի 3-րդ եռամսյակում՞",
+      "document": "3-rd qrt 2024.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 9
+        },
+        "hybrid": {
+          "evidence_rank": 5,
+          "document_rank": 3
+        }
+      },
+      "seconds": 6.27,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2475,
+      "prompt_tokens_local": 2475,
+      "completion_tokens": 443,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "3-rd-qrt-2022-b6f7f2-c3-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի գրասենյակը 2022 թվականի հուլիս–սեպտեմբեր ամիսներին քանի բողոք է ստացել:",
+      "document": "3-rd-qrt-2022.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        }
+      },
+      "seconds": 1.92,
+      "status": "answered",
+      "answer": "2022 թվականի հուլիս–սեպտեմբեր ամիսներին Ֆինանսական համակարգի միջնորդի գրասենյակը ստացել է 4,103 բողոք:",
+      "cited": [
+        {
+          "marker": "S7",
+          "title": "3-rd-qrt-2022.pdf",
+          "location": "էջեր 1–2, JULY-SEPTEMBER 2022",
+          "document_id": "f1a8f3a1-c938-4cbe-b980-612402fe50c2"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3580,
+      "prompt_tokens_local": 3580,
+      "completion_tokens": 112,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The passage states the Office received 4,103 complaints from July to September, and the system answer gives exactly that figure in fluent Eastern Armenian, supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "3-rd-qrt-2022-b6f7f2-c4-hy",
+      "question": "2022 թվականի հուլիս-սեպտեմբեր ամիսներին Ֆինանսական համակարգի միջնորդը քանի AMD փոխհատուցում է ապահովել հաճախորդներին հայցերի գծով:",
+      "document": "3-rd-qrt-2022.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": null,
+          "document_rank": null
+        }
+      },
+      "seconds": 4.87,
+      "status": "answered",
+      "answer": "2022 թվականի հուլիս ամսին Ֆինանսական համակարգի միջնորդը հաճախորդներին ապահովել է 22,487,067 AMD փոխհատուցում՝ 402 հայցի դիտարկման և լուծման արդյունքում։\n2022 թվականի սեպտեմբեր ամսին Ֆինանսական համակարգի միջնորդը հաճախորդներին ապահովել է 24,848,812 AMD փոխհատուցում՝ 478 հայցի դիտարկման և լուծման արդյունքում։\nՀուլիս և սեպտեմբեր ամիսների համար տրամադրված տվյալների հիման վրա՝ փոխհատուցման ընդհանուր գումարը կազմում է 47,335,879 AMD (22,487,067 + 24,848,812)։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "september-2022.pdf",
+          "location": "էջ 2, STATISTICAL DATA SEPTEMBER 2022",
+          "document_id": "e74765ef-c071-4f96-b291-65bcc00bd75b"
+        },
+        {
+          "marker": "S2",
+          "title": "July 2022.pdf",
+          "location": "էջ 2, STATISTICAL DATA JULY 2022",
+          "document_id": "c7baf792-d651-40eb-9676-2fb1dc0f5096"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4210,
+      "prompt_tokens_local": 4210,
+      "completion_tokens": 643,
+      "armenian_answer": true,
+      "cites_source_document": false,
+      "cites_evidence": false,
+      "numeric_facts_present": false,
+      "judge": {
+        "correctness": "incorrect",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "The system answered with the sum of monthly figures for July and September only (47,335,879 AMD) and omitted August; the question asks for the July–September total, which is 70,577,545 AMD as stated in the source passage.",
+        "rationale": "The cited excerpts support the July and September monthly figures, but the answer's total omits August and therefore does not match the passage's 70,577,545 AMD quarterly compensation figure."
+      },
+      "outcome": "incorrect",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "3rd-qrt-2023-5bfbea-c2-hy",
+      "question": "2023 թվականի երրորդ եռամսյակում ֆինանսական համակարգի միջնորդի գրասենյակին ֆիզիկական անձանց կողմից փոխանցման կազմակերպությունների դեմ քանի հայց է ներկայացվել՞:",
+      "document": "3rd qrt 2023.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 8,
+          "document_rank": 2
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 5
+        },
+        "hybrid": {
+          "evidence_rank": 8,
+          "document_rank": 2
+        }
+      },
+      "seconds": 2.82,
+      "status": "answered",
+      "answer": "2023 թվականի երրորդ եռամսյակում (հուլիս-սեպտեմբեր) ֆինանսական համակարգի միջնորդի գրասենյակին ֆիզիկական անձանց կողմից փոխանցման կազմակերպությունների դեմ ներկայացվել է 13 հայց։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "3rd qrt 2023.pdf",
+          "location": "էջեր 1–2, Claims by type of product",
+          "document_id": "101b61a2-704c-40a3-840b-1beebc9cd3e2"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3922,
+      "prompt_tokens_local": 3922,
+      "completion_tokens": 170,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The passage lists 13 natural-person claims against money transfer organizations, and the system answers 13 correctly in fluent Armenian, with the cited excerpt supporting it. The added July–September parenthetical is consistent with the third quarter."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "4-rd-qrt-2024-4e24d4-c3-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի 2024 թվականի 4-րդ եռամսյակի վիճակագրության համաձայն, քանի՞ դիմում ներկայացրին ֆիզիկական անձինք ապահովագրական կազմակերպությունների դեմ CMTPLI (ներառյալ Բյուրո) հիմքով։",
+      "document": "4-rd qrt 2024.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 7,
+          "document_rank": 7
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 10
+        },
+        "hybrid": {
+          "evidence_rank": 7,
+          "document_rank": 7
+        }
+      },
+      "seconds": 3.22,
+      "status": "answered",
+      "answer": "Ֆինանսական համակարգի միջնորդի 2024 թվականի 4-րդ եռամսյակի վիճակագրության համաձայն՝ ֆիզիկական անձինք ապահովագրական կազմակերպությունների դեմ CMTPLI (ներառյալ Բյուրո) հիմքով ներկայացրել են 1306 դիմում։",
+      "cited": [
+        {
+          "marker": "S8",
+          "title": "4-rd qrt 2024.pdf",
+          "location": "էջ 2, Claims by type of product",
+          "document_id": "7be9e175-0fb3-4e0a-a345-3a7a951a44b8"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3984,
+      "prompt_tokens_local": 3984,
+      "completion_tokens": 190,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The passage lists 1306 natural-person claims against insurance organisations under CMTPLI (including Bureau), and the system answer states exactly this in fluent Eastern Armenian with the correct citation."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "5-2-94f92a-c5-hy",
+      "question": "Լողացող տոկոսադրույքի դեպքում կրեդիտի անվանական տոկոսադրույքը տարեկան որքան անգամ կարող է փոփոխվել:",
+      "document": "5 (2).pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 1.86,
+      "status": "answered",
+      "answer": "Լողացող տոկոսադրույքի կիրառման դեպքում կրեդիտի անվանական տոկոսադրույքը կարող է փոփոխվել տարեկան ոչ ավելի, քան երկու անգամ։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "5 (2).pdf",
+          "location": "էջ 6, Լողացող տոկոսադրույքի կիրառման դեպքում`",
+          "document_id": "48ccdea6-c5cc-42d8-9fc6-cbc18070bba1"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 5149,
+      "prompt_tokens_local": 5149,
+      "completion_tokens": 147,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answers that the nominal rate may change no more than twice a year, which matches the cited passage exactly. The Armenian is fluent and the citation supports the claim."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "5-2-94f92a-c11-hy",
+      "question": "Եթե վարկը վաղաժամկետ մարվում է պայմանագրի գործողության առաջին տարվա ընթացքում, ինչ առավելագույն տոկոսի չափով միանվագ տուգանք կարող է գանձել բանկը վաղաժամկետ մարված գումարից։",
+      "document": "5 (2).pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.51,
+      "status": "answered",
+      "answer": "Եթե վարկը վաղաժամկետ մարվում է պայմանագրի գործողության առաջին տարվա ընթացքում, բանկը կամ վարկային կազմակերպությունը կարող է գանձել միանվագ տուգանք՝ կրեդիտի վաղաժամկետ մարված գումարի առավելագույնը 0.6 տոկոսի չափով։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "5 (2).pdf",
+          "location": "էջեր 12–13, Վաղաժամկետ մարման իրավունքը",
+          "document_id": "48ccdea6-c5cc-42d8-9fc6-cbc18070bba1"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 5251,
+      "prompt_tokens_local": 5251,
+      "completion_tokens": 199,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states the maximum one-time penalty of 0.6% of the prepaid amount for prepayment in the first year, which matches the passage and reference. The Armenian is fluent and the claim is fully supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "april-2021-d9b185-c1-hy",
+      "question": "2021 թվականի ապրիլին ապահովագրական ընկերությունների դեմ ներկայացված պահանջներից քանիսն էին վերաբերում ՄՏՊԼԻ ապահովագրությանը՝ ըստ Ֆինանսական համակարգի միջնորդի ամփոփագրի?",
+      "document": "April 2021.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        }
+      },
+      "seconds": 3.48,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3736,
+      "prompt_tokens_local": 3736,
+      "completion_tokens": 319,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "april-2024-40d6b2-c3-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի գրասենյակը 2024 թվականի ապրիլին քանի հայտարարություն է քննարկել և կարգավորել, և ինչ գումար է հաճախորդներին փոխհատուցվել:",
+      "document": "April 2024.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": null,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 11
+        },
+        "hybrid": {
+          "evidence_rank": null,
+          "document_rank": 1
+        }
+      },
+      "seconds": 3.01,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2183,
+      "prompt_tokens_local": 2183,
+      "completion_tokens": 230,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "april-2026-83a953-c3-hy",
+      "question": "Ապրիլ 2026-ի վիճակագրության համաձայն, Ֆինանսական համակարգի միջնորդի գրասենյակում քննված և կարգավորված պահանջների արդյունքում հաճախորդներին ընդամենը որքա՞ն գումար է փոխհատուցվել:",
+      "document": "April 2026.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 15,
+          "document_rank": 2
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 15,
+          "document_rank": 2
+        }
+      },
+      "seconds": 3.01,
+      "status": "answered",
+      "answer": "Ապրիլ-հունիս ամիսներին Ֆինանսական համակարգի միջնորդի գրասենյակը քննել և կարգավորել է 1,888 պահանջ, որի արդյունքում հաճախորդներին փոխհատուցվել է 139,403,521 AMD գումար։\nՄիայն հունիս ամսվա համար տվյալները ցույց են տալիս, որ քննվել և կարգավորվել է 679 պահանջ, և հաճախորդներին փոխհատուցվել է 47,620,645 AMD։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "2-cv 2025 (2).pdf",
+          "location": "էջեր 1–2, APRIL-JUNY 2026",
+          "document_id": "9259064e-fb85-450c-97c0-46fe42cf33ab"
+        },
+        {
+          "marker": "S3",
+          "title": "June  2026.pdf",
+          "location": "էջեր 1–2, Claims by type of product",
+          "document_id": "2ec7dba7-d15a-4960-9667-1a22e6fcbef9"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3815,
+      "prompt_tokens_local": 3815,
+      "completion_tokens": 401,
+      "armenian_answer": true,
+      "cites_source_document": false,
+      "cites_evidence": false,
+      "numeric_facts_present": false,
+      "judge": {
+        "correctness": "incorrect",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "The question asks for April 2026 figures (702 claims, 47,158,507 AMD), but the system answered with April–June totals (1,888 claims, 139,403,521 AMD) and June-only figures, which are different periods.",
+        "rationale": "The system ignored the April 2026 document and used a multi-month and June statistic instead, so the key facts 47,158,507 AMD and 702 claims are missing; its cited figures are supported by the excerpts but answer a different question."
+      },
+      "outcome": "incorrect",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "august-2023-cbc05e-c2-hy",
+      "question": "2023 թվականի օգոստոսին Ֆինանսական համակարգի միջնորդի գրասենյակում քանի՞ հայցադիմում է քննվել և կարգավորվել, և սպառողներին որքա՞ն գումար է փոխհատուցվել:",
+      "document": "August 2023.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 17
+        },
+        "hybrid": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        }
+      },
+      "seconds": 3.15,
+      "status": "answered",
+      "answer": "2023 թվականի օգոստոսին Ֆինանսական համակարգի միջնորդի գրասենյակը քննել և կարգավորել է 471 հայցադիմում։\nԱյդ ընթացքում սպառողներին փոխհատուցվել է 28,088,862 ՀՀ դրամ։",
+      "cited": [
+        {
+          "marker": "S6",
+          "title": "August 2023.pdf",
+          "location": "էջ 2, Claims by type of product",
+          "document_id": "965f41b6-04ce-4d02-822c-36e306bd0591"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4346,
+      "prompt_tokens_local": 4346,
+      "completion_tokens": 204,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states 471 claims were reviewed and settled in August 2023 and 28,088,862 AMD was compensated, both matching the passage. The Armenian is fluent and the currency is rendered as ՀՀ դրամ, a faithful equivalent of AMD."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "august-2021-e2f834-c1-hy",
+      "question": "Ի՞նչ թիվ է նշված 2021 թվականի օգոստոսի Ֆինանսական համակարգի medиатորի ամփոփագրում՝ ապահովագրական ընկերությունների դեմ ուղղված պահանջների՝ MTPLI (ներառյալ Բյուրոն) ենթակատեգորիայի համար:",
+      "document": "August_2021.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 3,
+          "document_rank": 3
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.9,
+      "status": "answered",
+      "answer": "2021 թվականի օգոստոս ամսվա ֆինանսական համակարգի միջնորդի ամփոփագրում ապահովագրական ընկերությունների դեմ ուղղված պահանջների MTPLI (ներառյալ Բյուրոն) ենթակատեգորիայի համար նշված թիվը 325 է։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "August_2021.pdf",
+          "location": "էջեր 1–2, Financial System Mediator's summary for August 2021",
+          "document_id": "8d88e38a-6875-4648-ba2a-038e47f14d55"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3985,
+      "prompt_tokens_local": 3985,
+      "completion_tokens": 185,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The passage lists 'MTPLI (including Bureau) | 325' under claims against insurance companies, and the system answer correctly reports 325 in fluent Eastern Armenian, supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "cargo-a4bc34-c3-hy",
+      "question": "Ինչ չափի վնաս է գնահատվել Հաճախորդի սեփականությանը՝ մասնագետի եզրակացության համաձայն, ըստ Միջնորդի որոշման վերաբերյալ գործի՝ ապահովագրական ընկերության բեռի վերաբերյալ գործով?",
+      "document": "Cargo.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        }
+      },
+      "seconds": 2.75,
+      "status": "answered",
+      "answer": "Ըստ Միջնորդի որոշման՝ մասնագետի եզրակացության համաձայն՝ Հաճախորդի սեփականությանը պատճառված վնասը գնահատվել է 650,000 AMD։",
+      "cited": [
+        {
+          "marker": "S6",
+          "title": "Cargo.pdf",
+          "location": "էջ 2, The Mediator's Decision:",
+          "document_id": "f96d83e5-534f-41a5-afe7-a2cd835290c9"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3591,
+      "prompt_tokens_local": 3591,
+      "completion_tokens": 142,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer states the damage to the customer's property was assessed at 650,000 AMD per the specialist's conclusion, which exactly matches the cited passage and the reference answer. The Armenian is fluent and the citation is accurate."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "case-study-12-ef343d-c3-hy",
+      "question": "Ի՞նչ է նշանակում ճանապարհատրանսպորտային պատահարի մասնակիցների կողմից համաձայնեցված հայտարարության ստորագրումը, և ո՞ր դեպքում են նրանք կարող վիճարկել իրենց մեղավորությունը։",
+      "document": "Case Study 12.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 3.02,
+      "status": "answered",
+      "answer": "Ճանապարհատրանսպորտային պատահարի մասնակիցների կողմից համաձայնեցված հայտարարության ստորագրումը նշանակում է, որ նրանք կորցնում են իրավունքը՝ հետագայում վիճարկելու պատահարի համար իրենց մեղավորությունը։\nԱյս իրավունքը վիճարկելու բացառիկ դեպքը տեղի է ունենում, եթե նախատեսված ժամկետի ընթացքում և երկու վարորդների ներկայությամբ՝ պատահարի վայրում, ճանապարհային տրանսպորտի անվտանգությունն ապահովող պետական մարմինը կազմում է Ճանապարհատրանսպորտային պատահարի մասին ձևաթղթեր No 1 և No 2։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Case Study 12.pdf",
+          "location": "էջ 2, Mediator's Decision",
+          "document_id": "95e3f95f-de70-4baf-acfa-94e3ee52bcae"
+        },
+        {
+          "marker": "S2",
+          "title": "Case Study 12.pdf",
+          "location": "էջեր 1–2, Mediator's Decision",
+          "document_id": "95e3f95f-de70-4baf-acfa-94e3ee52bcae"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3355,
+      "prompt_tokens_local": 3355,
+      "completion_tokens": 394,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The answer correctly states that signing the agreed statement forfeits the right to dispute liability, and that the exception applies when, within the prescribed period and with both drivers present, the competent state authority prepares Accident Report Forms No. 1 and No. 2. Both cited excerpts support these claims, and the Armenian is fluent, though the form name 'ձևաթղթեր' and 'Ճանապարհատրանսպորտային պատահարի մասին' are slightly varied phrasing."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "case-study-2-9df086-c4-hy",
+      "question": "Բանկը բողոքարկե՞լ է Միջնորդի որոշումը և ո՞ր փուլում է գործը այժմ:",
+      "document": "Case Study 2.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 4.48,
+      "status": "answered",
+      "answer": "Միջնորդի որոշումը բողոքարկել են բանկերը մի քանի գործերում, օրինակ՝ Դեպք 2-ում, Դեպք 15-ում և Դեպք 2-ի կրկնության մեջ նշված դեպքում, որտեղ բանկը բողոքարկել է որոշումը, և գործի քննությունը ներկայումս ընթացքի մեջ է։\nՄեկ այլ դեպքում (Դեպք 5), բանկը բողոքարկել է Միջնորդի որոշումը՝ դիմելով Երևանի առաջին ատյանի դատարան՝ որոշումը չեղարկելու համար, սակայն առաջին ատյանի դատարանը մերժել է բանկի դիմումը, և բանկը բողոք է ներկայացրել ատյանային դատարան, որտեղ քննությունը ներկայումս ընթացքի մեջ է։\nՄյուս դեպքերում (Դեպք 4, Դեպք 7, Դեպք 8), բանկերը չեն բողոքարկել Միջնորդի որոշումները, և դրանք դարձել են պարտադիր կողմերի համար։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Case Study 2.pdf",
+          "location": "էջ 2, Decision of the Mediator",
+          "document_id": "f67286a6-c027-4f63-8df3-46112a204545"
+        },
+        {
+          "marker": "S2",
+          "title": "Case study 15.pdf",
+          "location": "էջեր 3–4, Mediator's Decision",
+          "document_id": "9b9dc323-0e78-4e78-94e5-4e56dbad168b"
+        },
+        {
+          "marker": "S4",
+          "title": "Case study 7.pdf",
+          "location": "էջեր 1–2, Mediator's Decision",
+          "document_id": "eac25450-a160-4d1a-981c-51f5da93b133"
+        },
+        {
+          "marker": "S5",
+          "title": "Annual Report 2022.pdf",
+          "location": "էջեր 81–82, Conclusion",
+          "document_id": "07a573da-23c7-4cd5-9d61-58a7c2155f00"
+        },
+        {
+          "marker": "S6",
+          "title": "Case Study 2.pdf",
+          "location": "էջ 2, Decision of the Mediator",
+          "document_id": "f67286a6-c027-4f63-8df3-46112a204545"
+        },
+        {
+          "marker": "S7",
+          "title": "Case Study 9.pdf",
+          "location": "էջեր 2–3, Mediator's Decision",
+          "document_id": "71f7546d-cfe1-4b7d-8c70-51e072a70138"
+        },
+        {
+          "marker": "S8",
+          "title": "Case Study 11.pdf",
+          "location": "էջ 2, Mediator's Decision",
+          "document_id": "b039eafe-1c03-4ac9-9d0a-d76ff54de323"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3462,
+      "prompt_tokens_local": 3462,
+      "completion_tokens": 640,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "partially_correct",
+        "faithfulness": "partially_faithful",
+        "language": "good",
+        "missing_or_wrong": "The system's main answer correctly states the Bank challenged the decision and the examination is ongoing, but it broadens the answer to other cases (Case 15, Case 5, Case 2 repeat) not asked about; Case 5 says the first-instance court rejected the bank's application and the appeal is pending, which is supported by S5 but beyond the question's scope. The claim that Case 4, 7, 8 banks did not challenge is supported by excerpts but is extra. The core answer about the document's case is correct, though the response buries it and mislabels the case as 'Դեպք 2 repeat'.",
+        "rationale": "The core fact (Bank challenged, examination ongoing) is correct and supported by the cited source, but the answer adds many other-case details, some of which are mislabeled, making it only partially correct and partially faithful to the question's scope."
+      },
+      "outcome": "partially_correct",
+      "score": 0.5,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "case-study-9-dd73c0-c1-hy",
+      "question": "Ինչ գումար է հաճախորդը պահանջել, որ բանկը տրամադրի իր քարտային հաշվի միջոցներից, ըստ Case Study 9 փաստաթղթի պահանջի բաժնի;",
+      "document": "Case Study 9.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.48,
+      "status": "answered",
+      "answer": "Ըստ Case Study 9 փաստաթղթի պահանջի բաժնի՝ հաճախորդը պահանջել է, որ բանկը տրամադրի իր քարտային հաշվի միջոցներից AMD 260,000 գումարը։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Case Study 9.pdf",
+          "location": "էջ 1, Claim",
+          "document_id": "71f7546d-cfe1-4b7d-8c70-51e072a70138"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2876,
+      "prompt_tokens_local": 2876,
+      "completion_tokens": 151,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states the customer requested access to AMD 260,000 from the card account, matching the passage and reference. The Armenian is fluent and the claim is fully supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "case-study-13-65a9d7-c2-hy",
+      "question": "Մեղքի աստիճանը որոշել հնարավոր չլինելու դեպքում, ինչպե՞ս է բաշխվում համատեղ վնաս պատճառած անձանց պատասխանատվությունը՝ ըստ Միջնորդի որոշման (Case study 13)։",
+      "document": "Case study 13.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "procedure",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 3.21,
+      "status": "answered",
+      "answer": "Եթե հնարավոր չէ որոշել համատեղ վնաս պատճառած անձանց մեղքի աստիճանը, ապա նրանց պատասխանատվությունը համարվում է հավասար։\nՄիջնորդը նշել է, որ երբ հնարավոր չէ հստակ առանձնացնել յուրաքանչյուր բախումից առաջացած վնասները, համարվում է, որ յուրաքանչյուր բախումից առաջացել է հավասար վնաս։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Case study 13.pdf",
+          "location": "էջ 1, Mediator's Decision",
+          "document_id": "b672c642-3818-40a8-a118-c903968d61a7"
+        },
+        {
+          "marker": "S4",
+          "title": "Case study 13.pdf",
+          "location": "էջեր 1–2, Mediator's Decision",
+          "document_id": "b672c642-3818-40a8-a118-c903968d61a7"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3302,
+      "prompt_tokens_local": 3302,
+      "completion_tokens": 263,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "partially_correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "The system's first sentence correctly gives the equal-liability rule, but its second sentence drifts to the separate-collisions damage rule, which is a different provision; the answer also omits that liability is otherwise proportional to fault and that the persons bear joint and several liability to the injured party, though the question only asks about the equal split case.",
+        "rationale": "The core fact that liability is assumed equal when fault degree cannot be determined is correctly stated and supported by S1. However, the answer pads it with a second, unrelated point about equal damage from separate collisions, which dilutes focus though it is supported by the cited excerpts."
+      },
+      "outcome": "partially_correct",
+      "score": 0.5,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "case-study-14-5b3684-c7-hy",
+      "question": "Միջնորդը բավարարե՞լ է հաճախորդի պահանջը՝ վերադարձնել Երևան–Գյոթեբորգ–Երևան ավիատոմսի արժեքը՝ 375,000 ՀՀ դրամ, և ինչու՞:",
+      "document": "Case study 14.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.66,
+      "status": "answered",
+      "answer": "Ոչ, միջնորդը չի բավարարել հաճախորդի պահանջը՝ վերադարձնելու Երևան–Գյոթեբորգ–Երևան ավիատոմսի արժեքը (375,000 ՀՀ դրամ):\nՄիջնորդը եզրակացրել է, որ հաճախորդի այդ պահանջը հիմնավորված չէ և չի բավարարվի, քանի որ ընկերության անօրինական գործողությունների և այդ ծախսի միջև պատճառահետևանքային կապ չի եղել:",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Case study 14.pdf",
+          "location": "էջ 4, Mediator's Decision",
+          "document_id": "82096bdf-a1a3-4bd2-b000-9389695c61b4"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3409,
+      "prompt_tokens_local": 3409,
+      "completion_tokens": 299,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states the mediator rejected the AMD 375,000 air ticket claim because there was no causal link between the company's unlawful conduct and that expense, which matches the passage and reference. The Armenian is fluent and the answer is supported entirely by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "case-study-15-9d83c3-c1-hy",
+      "question": "Հաճախորդը որքա՞ն գումար էր պահանջում Բանկից վերադարձնել իր հաշվից debit արված գումարից՝ կրիպտավալյուտայի վաճառքի գործարքի կապակցությամբ:",
+      "document": "Case study 15.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 17
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.14,
+      "status": "answered",
+      "answer": "Հաճախորդը պահանջում էր Բանկին վերադարձնել իր հաշվից debit արված AMD 636,264.99 գումարը՝ կրիպտավալյուտայի վաճառքի գործարքի կապակցությամբ։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Case study 15.pdf",
+          "location": "էջ 1, Demand",
+          "document_id": "9b9dc323-0e78-4e78-94e5-4e56dbad168b"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3136,
+      "prompt_tokens_local": 3136,
+      "completion_tokens": 156,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states the customer demanded return of AMD 636,264.99 debited from the account in connection with the cryptocurrency sale, matching the passage and reference. The Armenian is fluent and the claim is fully supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "case-study-7-d98140-c0-hy",
+      "question": "Հաճախորդը իր վարկային հաշվետվության մեջ տեսել է, որ Բանկը իրեն համարել է իր մահացած մոր հետ affiliated անձ։ Ի՞նչ գործողություն է կատարել հաճախորդը և ինչ պատասխան է ստացել Բանկից։",
+      "document": "Case study 7.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "procedure",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 19,
+          "document_rank": 19
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.38,
+      "status": "answered",
+      "answer": "Հաճախորդը, իմանալով, որ Բանկը նրան համարել է իր մահացած մոր հետ affiliated անձ, դիմել է Բանկ՝ պահանջելով գրավոր նոտիֆիկացիա՝ այդ տեղեկատվությունը հեռացնել վարկային գրանցամատյանից։\nԲանկը, քննելով հաճախորդի դիմումը, մերժել է այդ պահանջը։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Case study 7.pdf",
+          "location": "էջ 1, Background",
+          "document_id": "eac25450-a160-4d1a-981c-51f5da93b133"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2692,
+      "prompt_tokens_local": 2692,
+      "completion_tokens": 245,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states the customer requested a written notice to remove the affiliated-person information from the credit bureau and that the Bank denied the request, matching the passage and reference. The Armenian is fluent, with 'affiliated' left in Latin script, a minor term choice."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "case-study-7-d98140-c3-hy",
+      "question": "Միջնորդը ո՞ր պայմանն է համարում էական՝ ընտանիքի անդամներին աֆիլացված անձ համարելու և նրանց մասին տեղեկատվությունը վարկառուի վարկային հաշվետվության մեջ ներառելու համար:",
+      "document": "Case study 7.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "definition",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 3,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 5,
+          "document_rank": 3
+        }
+      },
+      "seconds": 2.82,
+      "status": "answered",
+      "answer": "Միջնորդը համարում է, որ ընտանիքի անդամներին աֆիլացված անձ համարելու և նրանց մասին տեղեկատվությունը վարկառուի վարկային հաշվետվության մեջ ներառելու համար էական պայմանը ընդհանուր տնտեսություն վարելն է, այսինքն՝ համատեղ ապրելը և ընդհանուր տնտեսության կառավարումը։\nՄիջնորդը նշել է, որ ընդհանուր տնտեսություն վարելը համարվում է նյութական պայման, և եթե այդ հնարավորությունը դադարում է (օրինակ՝ ընտանիքի անդամի մահվան դեպքում), ապա աֆիլացված անձի կարգավիճակը դադարում է, և համապատասխան տվյալները պետք է հեռացվեն վարկային հաշվետվությունից։",
+      "cited": [
+        {
+          "marker": "S3",
+          "title": "Case study 7.pdf",
+          "location": "էջեր 1–2, Mediator's Decision",
+          "document_id": "eac25450-a160-4d1a-981c-51f5da93b133"
+        },
+        {
+          "marker": "S6",
+          "title": "Case study 7.pdf",
+          "location": "էջ 2, Mediator's Decision",
+          "document_id": "eac25450-a160-4d1a-981c-51f5da93b133"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4417,
+      "prompt_tokens_local": 4417,
+      "completion_tokens": 406,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "Minor: answer [2] cites S6, which does not mention the death example; that detail appears in S3. The term 'ընդհանուր տնտեսություն' is a slight variant of the reference's 'համատեղ տնային տնտեսություն', which is acceptable.",
+        "rationale": "The answer identifies conducting a common household as the essential condition, matching the passage and reference, and the supporting details about cohabitation and death are in the cited S3 excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "case-study-8-8ee5f1-c1-hy",
+      "question": "Ապահովագրության հաճախորդը ինչ գումարի վերադարձ է պահանջել ընկերությունից՝ BM դասի սխալ կիրառման պատճառով ավելցուկ ապահովագրավճարի համար;",
+      "document": "Case study 8.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 12,
+          "document_rank": 6
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.92,
+      "status": "answered",
+      "answer": "Ապահովագրության հաճախորդը պահանջել է վերադարձնել 12,000 AMD գումար՝ որպես BM դասի սխալ կիրառման հետևանքով վճարված ավելցուկ ապահովագրավճար։\nԸստ մեդիատորի որոշման՝ ընկերությունը սխալմամբ կիրառել է BM 10 դասը՝ փոխարենը BM 2 դասի, ինչի հետևանքով հաշվարկվել է 28,000 AMD վճար, մինչդեռ ճիշտ վճարը պետք է լիներ 18,200 AMD, և վերադարձի ենթակա գումարը կազմել է 9,800 AMD։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Case study 8.pdf",
+          "location": "էջ 1, Claim",
+          "document_id": "04746c37-2c05-4c18-a4ac-537ce8c87e14"
+        },
+        {
+          "marker": "S3",
+          "title": "Case study 8.pdf",
+          "location": "էջ 2, Mediator's Decision",
+          "document_id": "04746c37-2c05-4c18-a4ac-537ce8c87e14"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3256,
+      "prompt_tokens_local": 3256,
+      "completion_tokens": 459,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "The answer does not reconcile the customer's claimed AMD 12,000 with the mediator's AMD 9,800 refund figure, though both appear in the source passage.",
+        "rationale": "The system correctly states the customer requested a refund of AMD 12,000, matching the passage. The additional mediator calculation (AMD 9,800) is supported by the cited excerpt S3, and the Armenian is fluent."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "charter-212eb2-c7-hy",
+      "question": "Ինչ չափի տարեկան մանդատորային վճար է սահմանված ապահովագրական միջնորդների համար Հիմնադրամի կանոնադրության համաձայն։",
+      "document": "Charter.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": null,
+          "document_rank": null
+        }
+      },
+      "seconds": 2.53,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3832,
+      "prompt_tokens_local": 3832,
+      "completion_tokens": 327,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "customary-business-practice-of-banks-con-215dc8-c1-hy",
+      "question": "Բանկերի սովորութային գործելակերպի մասին փաստաթղթում, հաջորդական հիփոթեքի համաձայնություն տալու դիմաց բանկի վարչության սահմանած վճարի առավելագույն գումարը և տոկոսը որքա՞ն են:",
+      "document": "Customary business practice of banks concerning consecutive mortgage.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 12,
+          "document_rank": 4
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 12,
+          "document_rank": 6
+        }
+      },
+      "seconds": 2.3,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 5631,
+      "prompt_tokens_local": 5631,
+      "completion_tokens": 254,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "customary-business-practice-of-insurance-321ff8-c2-hy",
+      "question": "Ըստ ֆինանսական համակարգի միջնորդի ուսումնասիրության, արդյո՞ք վարորդական իրավունք ունեցող և փոխադրամիջոցի սեփականատեր անձը ավտոմատ կերպով ընդգրկվում է ապահովագրական պայմանագրում «լիազորված վարորդների» ցանկում։",
+      "document": "Customary business practice of insurance companies regarding the list of “licensed drivers” in the insurance contract.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 2,
+          "document_rank": 2
+        }
+      },
+      "seconds": 3.09,
+      "status": "answered",
+      "answer": "Ֆինանսական համակարգի միջնորդի ուսումնասիրության համաձայն՝ փոխադրամիջոցի սեփականատերն ունենալով վարորդական իրավունք և փոխադրամիջոցի սեփականատեր լինելը բավարար չէ՝ համարվելու «լիազորված վարորդների» ցանկում ներառված անձ։\nԱյդ անձը պետք է հատուկ նշված լինի «լիազորված վարորդների» ցանկում՝ ըստ ապահովագրական պայմանագրի պայմանների։\nԱյս եզրակացությունը կազմվել է Հայաստանի Հանրապետությունում գործող չորս ապահովագրական ընկերություններից ստացված բացատրությունների և աշխատանքային պրակտիկայի ուսումնասիրության հիման վրա։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "Customary business practice of insurance companies regarding the list of “licensed drivers” in the insurance contract.pdf",
+          "location": "էջեր 1–2, Customary business practice of insurance companies regarding the list of \" licensed drivers \" in the insurance contract",
+          "document_id": "dcde5fd9-90cc-4457-a4c8-1d74cc95c832"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4345,
+      "prompt_tokens_local": 4345,
+      "completion_tokens": 432,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states that holding a driving license and vehicle ownership is not enough; the person must be specifically listed as an authorized driver, matching the passage and reference. The claim about four companies is also supported by the cited excerpt, and the Armenian is fluent."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "customary-business-practice-regarding-in-a77ea4-c0-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի գրասենյակը ե՞րբ հարցում ուղարկեց Հայաստանում գործող բոլոր ապահովագրական ընկերություններին՝ ապահովագրական հատուցում վճարելու կամ չվճարելու որոշման ժամկետների մասին։",
+      "document": "Customary business practice regarding insurance companies setting a timeframe for clients to get documents required for insurance indemnification.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "date",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 1.93,
+      "status": "answered",
+      "answer": "Ֆինանսական համակարգի միջնորդի գրասենյակը հարցում է ուղարկել Հայաստանում գործող բոլոր ապահովագրական ընկերություններին 2024 թվականի մարտի 28-ին՝ պարզելու, թե որոշակի ժամկետներում ընկերությունները որոշում են կայացնում ապահովագրական հատուցում վճարելու կամ չվճարելու մասին։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "Customary business practice regarding insurance companies setting a timeframe for clients to get documents required for insurance indemnification.pdf",
+          "location": "էջ 1, Customary business practice regarding insurance companies setting a timeframe for clients to get documents required for ",
+          "document_id": "8e6aaf78-e2c9-455c-8523-c513a49a830d"
+        },
+        {
+          "marker": "S3",
+          "title": "Customary business practice regarding insurance companies setting a timeframe for clients to get documents required for insurance indemnification1.pdf",
+          "location": "էջ 1, Customary business practice regarding insurance companies setting a timeframe for clients to get documents required for ",
+          "document_id": "41684561-4aa7-4f17-828b-0748a5bd93d0"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4474,
+      "prompt_tokens_local": 4474,
+      "completion_tokens": 221,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "partially_faithful",
+        "language": "good",
+        "missing_or_wrong": "The system adds the year 2024, which does not appear in the passage; the passage only says 'March 28th of this year'. The date March 28 itself is correct.",
+        "rationale": "The answer correctly gives March 28 as the date of the inquiry, but the unsupported year 2024 is not in the cited excerpts, so the answer is only partly faithful."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "customary-business-practice-regarding-pa-d6ccdb-c1-hy",
+      "question": "Ինչ մեխանիզմ է նախատեսված գրավի առարկայի ուղղակի վաճառքի դեպքում, ըստ գրավատների դիրքորոշման՝ որը վերաբերում է Քաղաքացիական օրենսգրքի 249-րդ հոդվածի 2-րդ մասում նշված երկամսյա ժամկետին;",
+      "document": "Customary business practice regarding pawnshops notifying in writing the pledgor before sale of collateral.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 7,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 20,
+          "document_rank": 20
+        },
+        "hybrid": {
+          "evidence_rank": 3,
+          "document_rank": 3
+        }
+      },
+      "seconds": 4.22,
+      "status": "answered",
+      "answer": "Ըստ գրավատների դիրքորոշման՝ որոշ գրավատներ կարծում են, որ Քաղաքացիական օրենսգրքի 249-րդ հոդվածի 2-րդ մասում նշված երկամսյա ժամկետը չի կիրառվում գրավատների գրավի առարկաների վաճառքի դեպքում, և գրավատները պետք է իրականացնեն գույքի վաճառք՝ չհետևելով այդ կանոնին։\nԳրավատները պնդում են, որ իրենց կառավարումը կատարվում է Քաղաքացիական օրենսգրքի 255-րդ հոդվածի 7-րդ մասով սահմանված պահանջների համաձայն, երբ գրավի առարկան վաճառվում է։\nՍակայն, բանկերի և փաստաբանների բացատրությունների հիման վրա եզրակացվել է, որ գրավատների համար գործում է 255-րդ հոդվածի 7-րդ մասի հատուկ դրույթը, որը սահմանում է, որ եթե վարկը չի վերադարձվում նշված ժամկետում, գրավատը պետք է գրավի առարկան վաճառի միայն հանրային աճուրդի միջոցով, և այս կանոնը պարտադիր է՝ չի ենթարկվում փոփոխության։",
+      "cited": [
+        {
+          "marker": "S4",
+          "title": "Customary business practice regarding pawnshops notifying in writing the pledgor before sale of collateral.pdf",
+          "location": "էջեր 1–2, Customary business practice regarding pawnshops notifying in writing the pledgor before sale of collateral",
+          "document_id": "114c6721-49db-45be-bf0b-146174f96245"
+        },
+        {
+          "marker": "S5",
+          "title": "Customary business practice regarding pawnshops notifying in writing the pledgor before sale of collateral.pdf",
+          "location": "էջ 2, Customary business practice regarding pawnshops notifying in writing the pledgor before sale of collateral",
+          "document_id": "114c6721-49db-45be-bf0b-146174f96245"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4085,
+      "prompt_tokens_local": 4085,
+      "completion_tokens": 770,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "partially_correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "The answer omits that pawnshops base their position on customary business practice (սովորութային գործարար պրակտիկա), which is the core mechanism the reference answer identifies. It also presents the Office's later conclusion (that Article 255(7) requires public auction) alongside the pawnshops' view, which blurs the question's focus on the pawnshops' position.",
+        "rationale": "The answer correctly reports that some pawnshops reject the two-month rule of Article 249(2) and invoke Article 255(7), and the added conclusion is supported by excerpt S5. However, it leaves out the customary-practice basis that the question and reference answer centre on."
+      },
+      "outcome": "partially_correct",
+      "score": 0.5,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "december-2022-363481-c2-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի մոտ 2022 թվականի դեկտեմբերին քանի պահանջագիր է քննվել և կարգավորվել, և հաճախորդներին ընդամենը որքան գումար է փոխհատուցվել?",
+      "document": "December 2022.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": null,
+          "document_rank": 9
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": null,
+          "document_rank": 10
+        }
+      },
+      "seconds": 2.22,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4017,
+      "prompt_tokens_local": 4017,
+      "completion_tokens": 204,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "december-2025-50475e-c3-hy",
+      "question": "Ինչքան գումար փոխհատուցվեց հաճախորդներին 2025 թվականի դեկտեմբերին Ֆինանսական համակարգի միջնորդի կողմից քննված և կարգավորված հայտերի արդյունքում?",
+      "document": "December 2025.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": null,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 2
+        },
+        "hybrid": {
+          "evidence_rank": null,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.41,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2824,
+      "prompt_tokens_local": 2824,
+      "completion_tokens": 286,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "fsm-law-07-08-24-eng-50d59f-c13-hy",
+      "question": "Եթե հայցը ներկայացնում է հաճախորդի ներկայացուցիչը, ինչ փաստաթղթեր պետք է կցվեն հայցին ըստ Ֆինանսական համակարգի միջնորդավորման մասին օրենքի 9-րդ հոդվածի?",
+      "document": "FSM Law_07.08.24_eng.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "procedure",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 3,
+          "document_rank": 2
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 3,
+          "document_rank": 2
+        }
+      },
+      "seconds": 2.26,
+      "status": "answered",
+      "answer": "Եթե հայցը ներկայացնում է հաճախորդի ներկայացուցիչը, հայցին պետք է կցվի ներկայացուցչի լիազորությունները հաստատող լիազորագրի պատճենը։\nԸստ 2024 թվականի օգոստոսի 7-ի օրենքի տարբերակի, կցվում է նաև ներկայացուցչի ինքնությունը հաստատող անձնագրի պատճենը։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "Law on FSM (1).pdf",
+          "location": "էջ 3, Article 9. Claim Content",
+          "document_id": "d46f5475-5b14-4e83-a48f-0d171d4a7f48"
+        },
+        {
+          "marker": "S3",
+          "title": "FSM Law_07.08.24_eng.pdf",
+          "location": "էջ 5, Article 9. The Content of the Claim",
+          "document_id": "f61e2698-ee12-4b83-97c8-8819c64dd667"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3222,
+      "prompt_tokens_local": 3222,
+      "completion_tokens": 247,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "partially_correct",
+        "faithfulness": "partially_faithful",
+        "language": "good",
+        "missing_or_wrong": "The system omits that the procuration must be duly issued (in the prescribed manner) and says only 'copy of procuration' under S2; it also attributes the identity document requirement to a different version of the law ('2024 թվականի օգոստոսի 7-ի օրենքի տարբերակի') while the cited S2 excerpt (the version it cites first) lacks the identity document requirement, so the claim that the identity document copy must be attached is supported only by S3 and its version attribution is unverified against S2.",
+        "rationale": "The answer correctly identifies both required documents (procuration and representative's identity document copy) matching the reference, but its citations conflict: the S2 excerpt lacks the identity document requirement, and the version labelling is not clearly supported by the cited excerpts."
+      },
+      "outcome": "partially_correct",
+      "score": 0.5,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "february-2022-2671c4-c3-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի գրասենյակում 2022 թվականի փետրվարին, ֆինանսական կազմակերպությունների մասին հաճախորդների բողոքների հիման վրա, քանի՞ հայց է ներկայացվել:",
+      "document": "February 2022.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 8,
+          "document_rank": 8
+        }
+      },
+      "seconds": 2.28,
+      "status": "answered",
+      "answer": "2022 թվականի փետրվարին ֆինանսական համակարգի միջնորդի գրասենյակում ֆինանսական կազմակերպությունների մասին հաճախորդների բողոքների հիման վրա ներկայացվել է 546 հայց։",
+      "cited": [
+        {
+          "marker": "S8",
+          "title": "February 2022.pdf",
+          "location": "էջեր 1–2, FEBRUARY 2022",
+          "document_id": "00d73ea2-b7aa-4242-aee5-abcc304c297b"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4031,
+      "prompt_tokens_local": 4031,
+      "completion_tokens": 157,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The passage states that 546 claims were submitted to the Financial System Mediator in February based on customer complaints about financial services, and the system answer gives exactly 546 with the cited excerpt supporting it. The Armenian is fluent and natural."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "fraud-c18c90-c1-hy",
+      "question": "Ֆինանսական կազմակերպությունը ինչու՞ է մերժում հաճախորդի պահանջը մոբայլ բանկինգի խաբեության գործով և ինչ պայմանով է պատասխանատվությունը դնում հաճախորդի վրա՞:",
+      "document": "Fraud.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "procedure",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 5.75,
+      "status": "answered",
+      "answer": "Ֆինանսական կազմակերպությունը մերժում է հաճախորդի պահանջը, քանի որ հաճախորդի մուտքանունը և գաղտնաբառը (հաստատման տվյալները) հայտնվել են երրորդ անձի ձեռքում, ինչի հետևանքով կատարվել են թույլտվություն չունեցող գործարքներ։\nԸստ «Բանկային ծառայությունների մատուցման» պայմանագրի՝ հաճախորդը պարտավորվում է խստորեն պահպանել գաղտնաբառի և այլ հաստատման տվյալների գաղտնիությունը, իսկ եթե դրանք հայտնվեն երրորդ անձանց մոտ, բոլոր հետևանքները կրում է հաճախորդը։\nԲանկը պատասխանատվությունը դնում է հաճախորդի վրա այն պայմանով, որ հաստատման տվյալների հայտնելու դեպքում հաճախորդը կրում է բոլոր բացասական հետևանքները, և բանկը չի կրում պատասխանատվություն հաճախորդի կողմից պատճառված վնասների համար։\nՄեդիատորը հաստատել է, որ ապացույցները հաստատում են, որ հաճախորդը մուտք է գործել համակարգ՝ օգտագործելով իր անհատական հաստատման տվյալները, և այդ դեպքում բանկը չի կրում պատասխանատվություն հաճախորդի կողմից պատճառված վնասների համար։\nԲանկը նաև նշում է, որ չի կարող օբյեկտիվորեն կանխել խաբեության բոլոր դեպքերը, և հաճախորդները նախազգուշացվում են, որ իրենց գաղտնաբառերը երրորդ անձանց հայտնելու դեպքում բոլոր հետևանքները կրում է հաճախորդը։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Fraud.pdf",
+          "location": "էջ 1, The Financial Organization's Objection:",
+          "document_id": "984baf2e-d883-41af-afbe-c1f7d138df53"
+        },
+        {
+          "marker": "S2",
+          "title": "Fraud.pdf",
+          "location": "էջ 2, Conclusion",
+          "document_id": "984baf2e-d883-41af-afbe-c1f7d138df53"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3397,
+      "prompt_tokens_local": 3397,
+      "completion_tokens": 902,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The answer correctly states the bank rejects the claim because the username and password were disclosed to a third party, and that the customer bears all negative consequences of such disclosure, matching the reference and the cited S1 excerpt. The mediator claim in [4] is supported by S2, and the Armenian is fluent."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "health-insurance-3b956d-c3-hy",
+      "question": "Ինչ եզրակացության է եկել ականջ-քիթ-կոկորդաբան մասնագետը՝ կատարված վիրահատության նպատակի վերաբերյալ, որը վերաբերում էր քթի միջնապատի դեֆորմացիային։",
+      "document": "Health Insurance.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.06,
+      "status": "answered",
+      "answer": "Ականջ-քիթ-կոկորդաբան մասնագետը եզրակացրել է, որ կատարված վիրահատությունը ամբողջությամբ ուղղված էր քթի միջնապատի դեֆորմացիան ուղղելուն, դրան հարակից բոլոր պայմանները բուժելուն, քթի անցուղիների գերաճը վերացնելուն և քթային շնչառությունը վերականգնելուն։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Health Insurance.pdf",
+          "location": "էջ 2, The Mediator's Decision:",
+          "document_id": "e98d07a4-a122-43c9-9b65-711b2b6f79b6"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2967,
+      "prompt_tokens_local": 2967,
+      "completion_tokens": 216,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer correctly states that the otolaryngologist concluded the surgery was entirely aimed at correcting the septum deformity, related conditions, and restoring nasal breathing, matching the passage. It also adds 'overgrowth of nasal passages' which is supported by the passage's question text, and the Armenian is fluent."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "january-2025-b19c73-c2-hy",
+      "question": "2025 թվականի հունվարին Ֆինանսական համակարգի միջնորդի կողմից կարգավորված պահանջագրերի արդյունքում հաճախորդներին ընդամենը որքան գումար է փոխհատուցվել?",
+      "document": "January 2025.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 16
+        },
+        "hybrid": {
+          "evidence_rank": null,
+          "document_rank": null
+        }
+      },
+      "seconds": 2.36,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3588,
+      "prompt_tokens_local": 3588,
+      "completion_tokens": 242,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "january-2021-cdb174-c0-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի 2021 թվականի հունվարի ամփոփագրի համաձայն, քանի՞ բողոք է ստացվել ֆինանսական կազմակերպությունների դեմ։",
+      "document": "January_2021.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 7
+        },
+        "hybrid": {
+          "evidence_rank": 4,
+          "document_rank": 4
+        }
+      },
+      "seconds": 2.24,
+      "status": "answered",
+      "answer": "Ֆինանսական համակարգի միջնորդի 2021 թվականի հունվարի ամփոփագրի համաձայն՝ ֆինանսական կազմակերպությունների դեմ ստացվել է 858 բողոք։",
+      "cited": [
+        {
+          "marker": "S7",
+          "title": "January_2021.pdf",
+          "location": "էջ 1, Financial System Mediator's summary for January 2021",
+          "document_id": "9fa117b7-2a77-4b8d-801e-5237c5b7ffdc"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4180,
+      "prompt_tokens_local": 4180,
+      "completion_tokens": 138,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answers 858 complaints against financial organizations, which matches the passage exactly, and the Armenian is fluent and supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "january-2021-cdb174-c1-hy",
+      "question": "2021 թվականի հունվարին Ֆինանսական համակարգի միջնորդի ամփոփ տվյալներով, քանի՞ հայց է ներկայացվել ապահովագրական ընկերությունների դեմ՝ ՄՏՊԼԻ (ներառյալ Բյուրոն) ուղղությամբ։",
+      "document": "January_2021.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 2,
+          "document_rank": 2
+        },
+        "lexical": {
+          "evidence_rank": 7,
+          "document_rank": 7
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 3.13,
+      "status": "answered",
+      "answer": "2021 թվականի հունվար ամսվա ֆինանսական համակարգի միջնորդի ամփոփ տվյալների համաձայն՝ ապահովագրական ընկերությունների դեմ ներկայացված հայցերից 183-ը վերաբերում էր ՄՏՊԼԻ-ին (ներառյալ Բյուրոն)։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "January_2021.pdf",
+          "location": "էջեր 1–2, Financial System Mediator's summary for January 2021",
+          "document_id": "9fa117b7-2a77-4b8d-801e-5237c5b7ffdc"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3959,
+      "prompt_tokens_local": 3959,
+      "completion_tokens": 190,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The passage lists MTPLI (including Bureau) claims against insurance companies as 183, and the system answer correctly reports 183 in fluent Eastern Armenian, citing the supporting excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "july-2025-8c22e0-c2-hy",
+      "question": "2025 թվականի հուլիսին Ֆինանսական համակարգի միջնորդի միջոցով հաճախորդներին ընդամենը որքա՞ն գումար է փոխհատուցվել:",
+      "document": "July 2025.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": null,
+          "document_rank": 4
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 10
+        },
+        "hybrid": {
+          "evidence_rank": null,
+          "document_rank": 4
+        }
+      },
+      "seconds": 2.84,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4044,
+      "prompt_tokens_local": 4044,
+      "completion_tokens": 269,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "june-2021-16e63f-c1-hy",
+      "question": "2021 թվականի հունիսին Ֆինանսական համակարգի միջնորդի գրասենյակում քանի՞ պահանջ էր ուղղված ապահովագրական ընկերություններին:",
+      "document": "June 2021.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 12,
+          "document_rank": 2
+        },
+        "hybrid": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.41,
+      "status": "answered",
+      "answer": "2021 թվականի հունիսին Ֆինանսական համակարգի միջնորդի գրասենյակում ապահովագրական ընկերություններին ուղղված գրավոր դիմումների ընդունված դիմումների թիվը կազմել է 319։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "June 2021.pdf",
+          "location": "էջեր 1–2, Financial System Mediator's summary for June 2021",
+          "document_id": "cea26ff0-71d1-4a40-bd03-5cceec92f2a0"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3933,
+      "prompt_tokens_local": 3933,
+      "completion_tokens": 155,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The passage lists 319 claims against insurance companies under section 2.1.2, and the system answer correctly states 319 with the cited excerpt supporting it. The Armenian is fluent and understandable."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "june-2022-691430-c4-hy",
+      "question": "2022 թվականի հունիսին սպառողների բողոքների հիման վրա Ֆինանսական համակարգի միջնորդին քանի՞ հայց է ներկայացվել:",
+      "document": "June 2022.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 13,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 13,
+          "document_rank": 3
+        }
+      },
+      "seconds": 2.43,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3872,
+      "prompt_tokens_local": 3872,
+      "completion_tokens": 267,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "law-on-banks-and-banking-ab55b4-c24-hy",
+      "question": "Ո՞ր անձինք չեն կարող աշխատել որպես բանկի ղեկավար՝ ըստ «Բանկերի և բանկային գործունեության մասին» օրենքի 22-րդ հոդվածի, եթե ունեցել են դատարանի կողմից աշխատելու իրավունքի զրկում ֆինանսական, բանկային, հարկային, մաքսային, առևտրային, տնտեսական կամ իրավաբանական ոլորտներում։",
+      "document": "Law on Banks and Banking.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "definition",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.66,
+      "status": "answered",
+      "answer": "Ըստ «Բանկերի և բանկային գործունեության մասին» օրենքի 22-րդ հոդվածի՝ այն անձինք, ովքեր դատարանի կողմից զրկվել են ֆինանսական, բանկային, հարկային, մաքսային, առևտրային, տնտեսական կամ իրավաբանական ոլորտներում աշխատելու իրավունքից, չեն կարող զբաղեցնել բանկի ղեկավարի պաշտոն։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "Law on Banks and Banking.pdf",
+          "location": "էջ 8, Article 22. Standards for Governors",
+          "document_id": "fb00800f-2f8f-4c10-aec2-4ab36354459b"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3480,
+      "prompt_tokens_local": 3480,
+      "completion_tokens": 234,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer correctly states that persons denied by a court the right to work in financial, banking, tax, customs, trade, economic or legal sectors may not serve as bank managers, matching clause 2(b) of Article 22 in the cited excerpt. The Armenian is fluent and the answer is fully supported by S1."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "law-on-credit-organizations-08a2d0-c22-hy",
+      "question": "Ըստ Վարկային կազմակերպությունների մասին օրենքի 15-րդ հոդվածի, ինչ չափանիշներով պետք է վարեն վարկային կազմակերպությունները իրենց հաշվապահական uchet-ը:",
+      "document": "Law on Credit Organizations.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "procedure",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 3.57,
+      "status": "answered",
+      "answer": "Վարկային կազմակերպությունները պետք է վարեն իրենց հաշվապահությունը Հայաստանի Հանրապետության կենտրոնական բանկի և ՀՀ կառավարության լիազոր մարմնի հետ համաձայնեցված կարգով։\nՀաշվապահությունը պետք է իրականացվի Հայաստանի Հանրապետության հաշվապահական ստանդարտներին համապատասխան։\nՎարկային կազմակերպությունները պետք է պատրաստեն, հրապարակեն և ներկայացնեն ՀՀ օրենսդրությամբ և այլ իրավական ակտերով նախատեսված ֆինանսական հաշվետվությունները, ինչպես նաև՝ Կենտրոնական բանկի կողմից սահմանված կարգով և ժամկետներում՝ Կենտրոնական բանկի կողմից սահմանված այլ հաշվետվություններ։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "Law on Credit Organizations.pdf",
+          "location": "էջ 10, Article 15. Accounting and Financial Statements",
+          "document_id": "3d2a153d-a270-444f-a3a8-a0626d56db2a"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3293,
+      "prompt_tokens_local": 3293,
+      "completion_tokens": 434,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer correctly states that accounting must follow the Accounting Standards of Armenia and be maintained in a manner agreed with the Central Bank and the authorized government body, matching the Article 15(1) passage. The extra details about financial statements are supported by the cited excerpt and do not contradict it."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "law-on-currency-regulation-2425c1-c9-hy",
+      "question": "Արժութային օրենսդրության պահանջների առաջին խախտման դեպքում մասնագիտացված սուբյեկտի նկատմամբ Կենտրոնական բանկը ի՞նչ միջոցներ կարող է կիրառել և ո՞րն է տուգանքի չափը:",
+      "document": "Law on Currency Regulation.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 5,
+          "document_rank": 5
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 5,
+          "document_rank": 5
+        }
+      },
+      "seconds": 1.97,
+      "status": "answered",
+      "answer": "Արժութային օրենսդրության պահանջների առաջին խախտման դեպքում Կենտրոնական բանկը կարող է մասնագիտացված սուբյեկտին տալ նախազգուշացում՝ խախտումը վերացնելու հրահանգով, կամ կիրառել տուգանք՝ հավասարված նվազագույն աշխատավարձի 50 անգամին։",
+      "cited": [
+        {
+          "marker": "S5",
+          "title": "Law on Currency Regulation.pdf",
+          "location": "էջ 5, CHAPTER 5. LIABILITY FOR VIOLATIONS OF CURRENCY LAWS AND OTHER REGULATIONS",
+          "document_id": "4a196827-c9f3-43cc-a442-0d4d2e146e9a"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3417,
+      "prompt_tokens_local": 3417,
+      "completion_tokens": 210,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states that for a first violation the Central Bank may issue a warning with an instruction to eliminate the violation or impose a penalty of 50-fold the minimum salary, matching the passage and key facts. The Armenian is fluent and the claims are fully supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "law-on-fsm-1-d67066-c12-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի օրենքով, եթե Կազմակերպությունը պահանջի հիման վրա խնդրի, քանի աշխատանքային օր կարող է երկարաձգվել Կազմակերպության գրավոր պատասխանի ժամկետը?",
+      "document": "Law on FSM (1).pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 5,
+          "document_rank": 4
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 5,
+          "document_rank": 4
+        }
+      },
+      "seconds": 2.15,
+      "status": "answered",
+      "answer": "Եթե Կազմակերպությունը հիմնավոր խնդրանք է ներկայացնում, Ֆինանսական համակարգի միջնորդը կարող է 14 աշխատանքային օրվա ժամկետը երկարաձգել ևս 7 աշխատանքային օրով։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "FSM Law_07.08.24_eng.pdf",
+          "location": "էջ 6, Article 11. Examination of Claim",
+          "document_id": "f61e2698-ee12-4b83-97c8-8819c64dd667"
+        },
+        {
+          "marker": "S5",
+          "title": "Law on FSM (1).pdf",
+          "location": "էջեր 4–5, Article 11. Examination of Claim",
+          "document_id": "d46f5475-5b14-4e83-a48f-0d171d4a7f48"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3456,
+      "prompt_tokens_local": 3456,
+      "completion_tokens": 174,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer correctly states that upon the Organization's reasoned demand the 14-working-day deadline may be extended by 7 working days, matching the source passage in both documents. The Armenian is fluent and clear."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "law-on-funded-pensions-b03a91-c37-hy",
+      "question": "Ֆինանսավորվող կենսաթոշակների մասին օրենքի համաձայն, ում հաշվից է անձնակազմի ռեգիստրը փոխանցում պարտադիր ֆինանսավորված վճարումները ակտիվների կառավարչի հաշվին:",
+      "document": "Law on Funded Pensions.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 8,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 8,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.61,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3087,
+      "prompt_tokens_local": 3087,
+      "completion_tokens": 249,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "law-on-insurance-and-insurance-activitie-0b0d45-c60-hy",
+      "question": "Ապահովագրության մասին օրենքի 30-րդ հոդվածի համաձայն, խորհրդի նիստից հետո քանի օրվա ընթացքում պետք է կազմվի նիստի արձանագրությունը:",
+      "document": "Law on Insurance and Insurance Activities.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.18,
+      "status": "answered",
+      "answer": "Ըստ Ապահովագրության մասին օրենքի 30-րդ հոդվածի 8-րդ կետի՝ խորհրդի նիստի արձանագրությունը պետք է կազմվի նիստից հետո 10 օրվա ընթացքում։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "Law on Insurance and Insurance Activities.pdf",
+          "location": "էջ 20, Article 30. Meetings of the board",
+          "document_id": "6fde52a8-b5e6-41c0-8d90-be1ebd994a2a"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3959,
+      "prompt_tokens_local": 3959,
+      "completion_tokens": 151,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states that the board meeting minutes must be made within 10 days after the meeting, matching the passage's clause 8 of Article 30 and the reference answer. The Armenian is fluent and the claim is fully supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "law-on-payment-and-settlement-systems-5ff760-c13-hy",
+      "question": "Վճարային և հաշվարկային համակարգի ստեղծման թույլտվության դեպքում, քանի օր անց է թույլտվությունը համարվում տրված, եթե ԿԲ-ն փաստաթղթերը ստանալուց հետո չի ծանուցել անհամապատասխանության մասին:",
+      "document": "Law on Payment and Settlement Systems.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 5,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 5,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.56,
+      "status": "answered",
+      "answer": "Վճարային և հաշվարկային համակարգի (PSS) ստեղծման և գործունեության թույլտվությունը համարվում է տրված, եթե ԿԲ-ն փաստաթղթերը ստանալուց հետո 5 օրվա ընթացքում չի ծանուցել անհամապատասխանության կամ անավարտ տեղեկատվության մասին։",
+      "cited": [
+        {
+          "marker": "S5",
+          "title": "Law on Payment and Settlement Systems.pdf",
+          "location": "էջ 6, Article 8. Permission for creation and operation of overseas payment and settlement system",
+          "document_id": "e82e68a6-8c70-4449-9fe8-006264c08bfe"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3764,
+      "prompt_tokens_local": 3764,
+      "completion_tokens": 198,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "partially_faithful",
+        "language": "good",
+        "missing_or_wrong": "The cited excerpt S5 concerns participation in an overseas PSS (paragraph 5), not creation of a PSS; the creation provision (paragraph 4) is in the source passage but not cited. The answer's added 'or incomplete information' is supported by both, and the core fact of five days is correct and supported by the cited excerpt.",
+        "rationale": "The answer correctly states five days from receipt of documents, matching the reference and source passage. The cited excerpt is from the overseas participation article rather than the creation-permission article, so the citation only partially supports the wording about creation, though the five-day rule is the same."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "march-2023-cd8719-c2-hy",
+      "question": "2023 թվականի մարտին Ֆինանսական համակարգի միջնորդի գրասենյակ քանի՞ բնական անձանց դիմում է ստացել CMTPLI (ներառյալ Բյուրոն) ապահովագրական կազմակերպությունների դեմ ապահովագրության տեսակով։",
+      "document": "MARCH 2023.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 4
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 5.63,
+      "status": "answered",
+      "answer": "2023 թվականի մարտին Ֆինանսական համակարգի միջնորդի գրասենյակ CMTPLI (ներառյալ Բյուրոն) ապահովագրական կազմակերպությունների դեմ բնական անձանց կողմից ստացել է 459 դիմում։\nՄյուս աղբյուրի համաձայն՝ 2023 թվականի հունվար-մարտ ամիսների ընդհանուր ժամանակահատվածում նույն ապահովագրության տեսակի դեմ բնական անձանց կողմից ստացված դիմումների քանակը կազմել է 1315։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "MARCH 2023.pdf",
+          "location": "էջեր 1–2, Claims by type of product",
+          "document_id": "f1e090d1-37dc-461c-8ffa-86bacc61bfe5"
+        },
+        {
+          "marker": "S2",
+          "title": "JANUARY-MARCH 2023.pdf",
+          "location": "էջեր 1–2, Claims by type of product",
+          "document_id": "ea963d4d-e8d3-4cd1-8b09-eeed0bc001b1"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3972,
+      "prompt_tokens_local": 3972,
+      "completion_tokens": 459,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "partially_faithful",
+        "language": "good",
+        "missing_or_wrong": "The second bullet point (1315 for January-March 2023 from a different document) is not part of the March 2023 answer and is extra; the main answer 459 is correct and supported by S1. The S2 claim is supported by its excerpt but is an unrequested addition.",
+        "rationale": "The March 2023 document shows 459 natural-person claims against CMTPLI (including Bureau), matching the reference. The extra cumulative figure from another document is supported by its excerpt but goes beyond the question, so faithfulness is only partial."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "march-2023-cd8719-c3-hy",
+      "question": "2023 թվականի մարտին Ֆինանսական համակարգի միջնորդը հաճախորդներին ընդամենը որքա՞ն փոխհատուցում է վճարել:",
+      "document": "MARCH 2023.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 12,
+          "document_rank": 11
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 8
+        },
+        "hybrid": {
+          "evidence_rank": 12,
+          "document_rank": 11
+        }
+      },
+      "seconds": 4.4,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4306,
+      "prompt_tokens_local": 4306,
+      "completion_tokens": 278,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "mtpl-dispute-over-fault-and-damage-asses-3e9846-c0-hy",
+      "question": "MTPL-ի վեճում հաճախորդը ինչ գումար է պահանջել որպես ամբողջական փոխհատուցում իր մեքենայի վնասի համար, ըստ իր փորձագետների գնահատման?",
+      "document": "MTPL Dispute Over Fault and Damage Assessment.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 14
+        },
+        "hybrid": {
+          "evidence_rank": 4,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.37,
+      "status": "answered",
+      "answer": "Հաճախորդը պահանջել է 650,000 AMD գումար որպես ամբողջական փոխհատուցում իր մեքենայի վնասի համար, հիմնվելով մասնագետների կողմից կատարված գնահատման վրա, ըստ որի՝ մեքենայի իրական վնասը կազմել է 650,000 AMD [S4]:",
+      "cited": [
+        {
+          "marker": "S4",
+          "title": "MTPL Dispute Over Fault and Damage Assessment.pdf",
+          "location": "էջ 1, Content of the Customer's Claim",
+          "document_id": "c3458bee-1935-4396-b851-baba8a9c0f4d"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2986,
+      "prompt_tokens_local": 2986,
+      "completion_tokens": 194,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states the customer demanded 650,000 AMD as full compensation based on specialists' assessment, matching the passage and reference. The Armenian is fluent and the claim is fully supported by cited excerpt S4."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "march-2022-0d202e-c3-hy",
+      "question": "Ո՞րքան բողոք է ստացել Ֆինանսական համակարգի միջնորդի գրասենյակը 2022 թվականի մարտ ամսին:",
+      "document": "March 2022.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 3,
+          "document_rank": 3
+        },
+        "lexical": {
+          "evidence_rank": 6,
+          "document_rank": 6
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 1.79,
+      "status": "answered",
+      "answer": "2022 թվականի մարտ ամսին Ֆինանսական համակարգի միջնորդի գրասենյակը ստացել է 1,081 բողոք։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "March 2022.pdf",
+          "location": "էջեր 1–2, STATISTICAL DATA MARCH 2022",
+          "document_id": "761b15ab-61ae-40f8-9654-4958d301818d"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4005,
+      "prompt_tokens_local": 4005,
+      "completion_tokens": 115,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": false,
+      "judge": {
+        "correctness": "partially_correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "Պատասխանից բացակայում է, որ 1,081 բողոքից 1,037-ը ֆինանսական ծառայությունների մասին էր (key fact 1,037).",
+        "rationale": "The system correctly states the total of 1,081 complaints in March 2022, supported by the cited excerpt, but omits the essential 1,037 figure about financial services, which the reference answer includes."
+      },
+      "outcome": "partially_correct",
+      "score": 0.5,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "march-2024-cf06bf-c3-hy",
+      "question": "Ֆինանսական համակարգի mediatorն 2024 թվականի մարտ ամսում քանի հայտարարություն է քննել և կարգավորել, և որքան գումար է փոխհատուցվել սպառողներին?",
+      "document": "March 2024.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 3,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 16
+        },
+        "hybrid": {
+          "evidence_rank": 3,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.95,
+      "status": "answered",
+      "answer": "2024 թվականի մարտ ամսում Ֆինանսական համակարգի մեդիատորը քննել և կարգավորել է 668 հայտարարություն։\nԱյդ ընթացքում սպառողներին փոխհատուցվել է 31,189,003 AMD գումար։",
+      "cited": [
+        {
+          "marker": "S3",
+          "title": "March 2024.pdf",
+          "location": "էջեր 1–2, Claims by type of product",
+          "document_id": "18de26c5-332f-4daf-9494-fbee1b8f6dbe"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3450,
+      "prompt_tokens_local": 3450,
+      "completion_tokens": 191,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states that the Mediator reviewed and settled 668 claims in March 2024 and that 31,189,003 AMD was compensated to customers, matching the passage and key facts. The Armenian is fluent and the claims are fully supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "march-2026-25d83c-c2-hy",
+      "question": "2026 թվականի մարտին Ֆինանսական համակարգի միջնորդի գրասենյակի վարույթում լուծված դիմումների արդյունքում ընդամենը որքա՞ն փոխհատուցում է ստացել հաճախորդները:",
+      "document": "March 2026.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 4,
+          "document_rank": 4
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 2
+        },
+        "hybrid": {
+          "evidence_rank": 4,
+          "document_rank": 4
+        }
+      },
+      "seconds": 1.94,
+      "status": "answered",
+      "answer": "2026 թվականի մարտին Ֆինանսական համակարգի միջնորդի գրասենյակի վարույթում լուծված դիմումների արդյունքում հաճախորդները ստացել են 45,236,191 AMD փոխհատուցում:",
+      "cited": [
+        {
+          "marker": "S4",
+          "title": "March 2026.pdf",
+          "location": "էջեր 1–2, Claims by type of product",
+          "document_id": "eaa84e58-fab4-4ba7-8919-8e44154614db"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3822,
+      "prompt_tokens_local": 3822,
+      "completion_tokens": 157,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system's answer states the total compensation of 45,236,191 AMD, which matches the passage and reference answer, and it is directly supported by the cited excerpt. The Armenian is fluent and natural."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "may-2025-85c1e3-c2-hy",
+      "question": "2025 թվականի մայիսին ֆիզիկական անձանց կողմից առողջության ապահովագրության դեմ ներկայացված պահանջները քանի՞սն են եղել:",
+      "document": "May 2025.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 15,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 4
+        },
+        "hybrid": {
+          "evidence_rank": 15,
+          "document_rank": 1
+        }
+      },
+      "seconds": 1.57,
+      "status": "answered",
+      "answer": "2025 թվականի մայիսին ֆիզիկական անձանց կողմից առողջության ապահովագրության դեմ ներկայացված պահանջների քանակը կազմել է 11։",
+      "cited": [
+        {
+          "marker": "S6",
+          "title": "May 2025.pdf",
+          "location": "էջեր 1–2, Claims by type of product",
+          "document_id": "91d221a8-caf0-4ac2-88be-dc74568668f6"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2204,
+      "prompt_tokens_local": 2204,
+      "completion_tokens": 126,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The passage lists Health insurance under insurance organisations with 11 natural person claims, and the system answer correctly states 11 in fluent Eastern Armenian, supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "november-2022-cbcbf5-c4-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի 2022 թվականի նոյեմբերի statistic-ով քանի՞ հայտարարագիր է քննվել և որքա՞ն գումար է վճարվել հաճախորդներին:",
+      "document": "November 2022.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 5
+        },
+        "hybrid": {
+          "evidence_rank": 5,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.64,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3734,
+      "prompt_tokens_local": 3734,
+      "completion_tokens": 201,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "november-2024-e4c236-c3-hy",
+      "question": "2024 թվականի նոյեմբերին Ֆինանսական համակարգի միջնորդի կարգավորված պահանջներով ընդհանուր ինչ գումար է հատուցվել հաճախորդներին:",
+      "document": "November 2024.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 7,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 14
+        },
+        "hybrid": {
+          "evidence_rank": 7,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.69,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2828,
+      "prompt_tokens_local": 2828,
+      "completion_tokens": 265,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "october-2022-5d074e-c3-hy",
+      "question": "Ըստ 2022 թվականի հոկտեմբերի վիճակագրության, քանի՞ հայց է ներկայացվել ֆինանսական համակարգի միջնորդին ֆինանսական կազմակերպությունների կողմից մատուցվող ծառայությունների վերաբերյալ հաճախորդների բողոքների հիման վրա:",
+      "document": "October 2022.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 2,
+          "document_rank": 2
+        },
+        "lexical": {
+          "evidence_rank": 13,
+          "document_rank": 13
+        },
+        "hybrid": {
+          "evidence_rank": 2,
+          "document_rank": 2
+        }
+      },
+      "seconds": 3.26,
+      "status": "answered",
+      "answer": "2022 թվականի հոկտեմբերին ֆինանսական համակարգի միջնորդին ներկայացվել է 483 հայց՝ հիմնված ֆինանսական կազմակերպությունների կողմից մատուցվող ծառայությունների վերաբերյալ հաճախորդների բողոքների վրա։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "October 2022.pdf",
+          "location": "էջեր 1–2, STATISTICAL DATA OCTOBER 2022",
+          "document_id": "55f1311e-c80f-416a-9899-52ab5129c4b1"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4071,
+      "prompt_tokens_local": 4071,
+      "completion_tokens": 178,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer states 483 claims were submitted to the Financial System Mediator in October 2022 based on customer complaints about financial services, which matches the cited passage and the reference answer. The Armenian is fluent and clear."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "october-2023-62494a-c2-hy",
+      "question": "Ֆինանսական համակարգի միջնորդի 2023 թվականի հոկտեմբերի վիճակագրության համաձայն, սեպտեմբերին քանի՞ հայտարարություն է քննվել և կարգավորվել, և հաճախորդներին ընդամենը որքա՞ն գումար է հատուցվել:",
+      "document": "October 2023.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 11,
+          "document_rank": 10
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 11,
+          "document_rank": 10
+        }
+      },
+      "seconds": 2.13,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3611,
+      "prompt_tokens_local": 3611,
+      "completion_tokens": 211,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "october-2025-1-7a65a0-c2-hy",
+      "question": "2025 թվականի հոկտեմբերին Ֆինանսական համակարգի միջնորդի կողմից քննված և կարգավորված պահանջների արդյունքում հաճախորդներին ընդհանուր որքան գումար է փոխհատուցվել:",
+      "document": "October 2025 (1).pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 18,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": 2
+        },
+        "hybrid": {
+          "evidence_rank": 18,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.82,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 2932,
+      "prompt_tokens_local": 2932,
+      "completion_tokens": 330,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "regression-34fe55-c3-hy",
+      "question": "Ֆինանսական ombudsman-ի միջնորդի որոշմամբ, ընկերությանը պատահարի մասին ծանուցումը որքան ժամկետում պետք էր կատարվեր՞ և արդյո՞ք այն կատարվել էր նշված ժամկետում։",
+      "document": "Regression.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 12,
+          "document_rank": 3
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 12,
+          "document_rank": 3
+        }
+      },
+      "seconds": 4.57,
+      "status": "answered",
+      "answer": "Ֆինանսական միջնորդի որոշմամբ՝ ընկերությանը պատահարի մասին ծանուցումը պետք է կատարվեր 40 րոպեվա ընթացքում՝ պատահարի մասին տեղեկանալու պահից սկսած։\nԸստ S2 աղբյուրի՝ կոնկրետ դեպքում (պատահարը տեղի է ունեցել 17.03.2022-ին, բայց ծանուցումը կատարվել է 25.03.2022-ին) միջնորդը որոշել է, որ ծանուցման ժամկետը սկսել է հաշվարկվել 25.03.2022-ի ժամը 17:15-ին, երբ հաճախորդը տեղեկացել է պատահարի մասին, և հաճախորդը ծանուցումը կատարել է նշված 40 րոպեվա ընթացքում։\nՍակայն S3 աղբյուրում նշված է մեկ այլ դեպք, որտեղ պատահարը տեղի է ունեցել 2024 թ. հոկտեմբերի 11-ին ժամը 10:40-ին, իսկ ընկերությունը ծանուցվել է միայն ժամը 12:40-ին, ինչը խախտել է օրենքով սահմանված ժամկետները։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "case study 10.pdf",
+          "location": "էջ 1, Mediator's Decision",
+          "document_id": "1bb75062-810b-4169-ab08-0887adf31508"
+        },
+        {
+          "marker": "S2",
+          "title": "Annual Report 2022.pdf",
+          "location": "էջեր 83–84, C Examining the claim and making a decision",
+          "document_id": "07a573da-23c7-4cd5-9d61-58a7c2155f00"
+        },
+        {
+          "marker": "S3",
+          "title": "Regression.pdf",
+          "location": "էջ 1, The Financial Organization's Objection:",
+          "document_id": "6dd16341-4f2b-4c14-8c9d-28f9d668c9cc"
+        },
+        {
+          "marker": "S6",
+          "title": "Regression.pdf",
+          "location": "էջ 1, The Mediator's Decision:",
+          "document_id": "6dd16341-4f2b-4c14-8c9d-28f9d668c9cc"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3456,
+      "prompt_tokens_local": 3456,
+      "completion_tokens": 664,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": false,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "partially_correct",
+        "faithfulness": "partially_faithful",
+        "language": "good",
+        "missing_or_wrong": "The system correctly gives the 40-minute deadline but never clearly states that, in the case under review, notification was late. It wrongly presents the 2022 case from S2 (notified on time) as the main answer and treats the October 2024 incident in S3, which is the case the question concerns, as 'another case'.",
+        "rationale": "The 40-minute deadline is right and the late notification appears in S3, but the answer is muddled and misattributes the question's case, relying on S2 from an unrelated decision. The S3 'another case' framing is not supported by the cited excerpts."
+      },
+      "outcome": "partially_correct",
+      "score": 0.5,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "case-study-10-f055a4-c4-hy",
+      "question": "Միջնորդի որոշման համաձայն, ո՞ր ամսաթվին Հաճախորդն իմացել է ավտոմեքենայի վթարի մասին և ի՞նչ գումար է ենթակա վճարման իր պահանջով։",
+      "document": "case study 10.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "date",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 3.09,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3405,
+      "prompt_tokens_local": 3405,
+      "completion_tokens": 400,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-f8b320-c1-hy",
+      "question": "Հաճախորդը բանկի դեմ որքա՞ն գումարով հայց է ներկայացրել ավանդի վերաբերյալ, որը ներդրվել էր երրորդ անձի օգտին։",
+      "document": "claim lodged against a bank in connection with a deposit invested in favor of third party.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.83,
+      "status": "answered",
+      "answer": "Հաճախորդը բանկի դեմ ներկայացրել է 20,000 ԱՄՆ դոլարի չափով հայց՝ կապված ավանդի հետ, որը ներդրվել էր երրորդ անձի օգտին։\nՀաճախորդը նշել է, որ ավանդային պայմանագիրը ստորագրելիս իր անձնագիրը չի եղել իր մոտ, և գումարը հաշվին է փոխանցել իր ընկերը (քաղաքացի A), սակայն ավանդը վերցնելիս բանկը հայտարարել է, որ ավանդը պատկանում է պայմանագիրը ստորագրած քաղաքացի A-ին։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "claim lodged against a bank in connection with a deposit invested in favor of third party.pdf",
+          "location": "էջ 1, Reviewed claim filed against an insurance company operating in the Republic of Armenia Claim involves a deposit invested",
+          "document_id": "2ba73f31-bfd6-4e78-9dd8-a77c3c6f85ed"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3137,
+      "prompt_tokens_local": 3137,
+      "completion_tokens": 342,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states the USD 20,000 claim against the bank related to a deposit invested in favor of a third party, matching the passage. The second point about the passport and friend crediting the amount is supported by the cited excerpt S1 content."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-f8b320-c5-hy",
+      "question": "Ինչ հետևանք է նախատեսված բանկային դեպոզիտի պայմանագրի գրավոր ձևը չպահպանելու դեպքում՝ ըստ Քաղաքացիական օրենսգրքի 904-րդ հոդվածի 2-րդ մասի:",
+      "document": "claim lodged against a bank in connection with a deposit invested in favor of third party.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 17,
+          "document_rank": 17
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.59,
+      "status": "answered",
+      "answer": "Քաղաքացիական օրենսգրքի 904-րդ հոդվածի 2-րդ մասի համաձայն՝ բանկային դեպոզիտի պայմանագրի գրավոր ձևի չպահպանումը հանգեցնում է պայմանագրի չեղարկմանը, և նման պայմանագրը համարվում է ոչ ուժի մեջ մտած (ոչ գործող)։\nՆույն դրույթը կրկնվում է նաև այլ աղբյուրում, որտեղ նշվում է, որ գրավոր ձևի չպահպանումը հանգեցնում է պայմանագրի չեղարկմանը և դրա ոչ ուժի մեջ մտած լինելուն։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "claim lodged against a bank in connection with a deposit invested in favor of third party.pdf",
+          "location": "էջեր 1–2, Main conclusions",
+          "document_id": "2ba73f31-bfd6-4e78-9dd8-a77c3c6f85ed"
+        },
+        {
+          "marker": "S2",
+          "title": "claim lodged against a bank in connection with a deposit invested in favor of third party.pdf",
+          "location": "էջեր 1–2, Main conclusions",
+          "document_id": "2ba73f31-bfd6-4e78-9dd8-a77c3c6f85ed"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4598,
+      "prompt_tokens_local": 4598,
+      "completion_tokens": 342,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states that non-observance of written form leads to annulment and the contract is null and void, matching the passage and reference. Both cited excerpts support the claims, and the Armenian is fluent, though the second point is somewhat redundant."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-90623d-c2-hy",
+      "question": "Ինչ պատասխան ստացավ բանկը սպառողի հանձնարարագրի հիմամբ փոխանցումը չեղարկելու խնդրանքի վերաբերյալ 2010 թվականի սեպտեմբերի 9-ին Նյու Յորքի թղթակցող բանկից։",
+      "document": "claim lodged against a bank in connection with annulment of a payment order.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 5,
+          "document_rank": 5
+        },
+        "hybrid": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.58,
+      "status": "answered",
+      "answer": "2010 թվականի սեպտեմբերի 9-ին բանկը ստացավ պատասխան Նյու Յորքի թղթակցող բանկից (Standard Chartered Bank of New York), որտեղ նշված էր, որ օգտվողի բանկը 2010 թվականի սեպտեմբերի 1-ին կատարել է վճարումը, իսկ օգտվողը հրաժարվել է վերադարձնել գումարը։\nՊատասխանի մեջ բանկին խորհուրդ էր տրվում դիմել օգտվողին անձամբ՝ գումարը վերադարձնելու համար։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "claim lodged against a bank in connection with annulment of a payment order.pdf",
+          "location": "էջ 1, Reviewed claim filed against a Bank operating in the Republic of Armenia Claim involves annulment of a payment order",
+          "document_id": "7be30d93-dd06-4664-aafa-f1cd311a3008"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3827,
+      "prompt_tokens_local": 3827,
+      "completion_tokens": 298,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": false,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly states the correspondent bank's reply: the beneficiary's bank made the payment on 01/09/2010, the beneficiary refused to return the money, and the sender was advised to contact the beneficiary personally. The Armenian is fluent and all claims match the cited excerpt; the only minor point is that the system says 'the user's bank' for 'beneficiary's bank', which is a small wording issue, not a factual error about the outcome."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-90623d-c6-hy",
+      "question": "Ըստ վճարային հանձնարարականի մասին օրենքի 15-րդ հոդվածի, ո՞ր դեպքերում է ստացողի բանկը ընդունում վճարային հանձնարարականը՞:",
+      "document": "claim lodged against a bank in connection with annulment of a payment order.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "procedure",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        }
+      },
+      "seconds": 3.94,
+      "status": "answered",
+      "answer": "Ստացողի բանկը ընդունում է վճարային հանձնարարականը, երբ բանկը վճարում է ստացողին կամ տեղեկացնում է (բանավոր, էլեկտրոնային կամ գրավոր) ստացողին վճարային հանձնարարականի ընդունման կամ ստացողի հաշվին գումարի մուտքագրման մասին, եթե տեղեկացումը չի նշում, որ գումարը չի կարող օգտագործվել մինչև ուղարկողը վճարի հանձնարարականի գումարը, կամ եթե բանկը մերժում է հանձնարարականը։\nԲանկը ընդունում է հանձնարարականը նաև, երբ ուղարկողը վճարում է վճարային հանձնարարականի գումարը ստացողի բանկին։\nԲացի այդ, հանձնարարականը համարվում է ընդունված, եթե բանկի հաջորդ աշխատանքային օրվա բացման ժամանակ, եթե այդ ժամանակ ուղարկողը արդեն վճարել է հանձնարարականի գումարը կամ ուղարկողի հաշվին բավարար ավելցուկային մնացորդ կա, և եթե հանձնարարականը մերժված չէր այդ աշխատանքային օրվա բացման նախապես կամ մերժված չէր այդ օրվա ընթացքում։",
+      "cited": [
+        {
+          "marker": "S4",
+          "title": "claim lodged against a bank in connection with annulment of a payment order.pdf",
+          "location": "էջ 3, Main Conclusions",
+          "document_id": "7be30d93-dd06-4664-aafa-f1cd311a3008"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3669,
+      "prompt_tokens_local": 3669,
+      "completion_tokens": 619,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system lists all three cases from Article 15 (bank pays or notifies beneficiary, sender pays beneficiary's bank, next business day opening under conditions) matching the passage. The third point's wording about rejection timing is a reasonable rendering of the truncated passage text, with minor paraphrase but no material error."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-b323b2-c1-hy",
+      "question": "Ո՞ր գումարն է հաճախորդը պահանջել բանկից որպես փոխհատուցում՝ իր տան աճուրդից հանելու համար վճարված ծախսերի դիմաց, ըստ միջնորդի գրասենյակում ներկայացված դիմումի:",
+      "document": "claim lodged against a bank in connection with sale of collateral.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.17,
+      "status": "answered",
+      "answer": "Ըստ միջնորդի գրասենյակում ներկայացված դիմումի՝ հաճախորդը պահանջել է բանկից 100,000 դրամի փոխհատուցում՝ որպես վճարված ծախսերի փոխհատուցում տան աճուրդից հանելու համար։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "claim lodged against a bank in connection with sale of collateral.pdf",
+          "location": "էջ 1, Reviewed claim filed against a bank operating in the Republic of Armenia Claim involves sale of collateral",
+          "document_id": "95910145-e450-44bf-884e-a2742e515a45"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3368,
+      "prompt_tokens_local": 3368,
+      "completion_tokens": 171,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer correctly states the 100,000 AMD amount the client demanded from the bank for reimbursing the auction costs, matching the passage and reference. The Armenian is fluent and the claim is fully supported by excerpt S1."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "claim-lodged-against-a-bank-in-connectio-b323b2-c3-hy",
+      "question": "Բանկը որքան գումար է վճարել հաճախորդին որպես փոխհատուցում՝ collateral վաճառքի գործով վեճը հաշտեցման միջոցով լուծելիս;",
+      "document": "claim lodged against a bank in connection with sale of collateral.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": 19,
+          "document_rank": 7
+        },
+        "hybrid": {
+          "evidence_rank": 2,
+          "document_rank": 1
+        }
+      },
+      "seconds": 1.85,
+      "status": "answered",
+      "answer": "Բանկը հաճախորդին վճարել է 100,000 դրամ՝ որպես փոխհատուցում՝ collateral-ի վաճառքի վեճի լուծման համատեքստում, որը լուծվել է կողմերի հաշտեցմամբ։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "claim lodged against a bank in connection with sale of collateral.pdf",
+          "location": "էջեր 1–2, Reviewed claim filed against a bank operating in the Republic of Armenia Claim involves sale of collateral",
+          "document_id": "95910145-e450-44bf-884e-a2742e515a45"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3396,
+      "prompt_tokens_local": 3396,
+      "completion_tokens": 160,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer correctly states the bank compensated the client AMD 100,000 via reconciliation, matching the passage. The Armenian is fluent and the claim is fully supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-2e56e6-c10-hy",
+      "question": "Ըստ Միջնորդի որոշման, ապահովագրական հատուցման ինչ մասով պետք է փոխհատուցվեին մահացածի դին հայրենիք տեղափոխելու ծախսերը, եթե մահը կարող էր լինել և՛ հիվանդության, և՛ Ֆրանսիայում կատարված վիրահատության հետևանք:",
+      "document": "claim lodged against an insurance company in connection with assistance insurance.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.45,
+      "status": "answered",
+      "answer": "Միջնորդը որոշեց, որ մահացածի դին հայրենիք տեղափոխելու ծախսերը պետք է փոխհատուցվեն փոխհատուցման գումարի կեսով (50%), քանի որ հիվանդի մահը կարող էր լինել և՛ հիվանդության, և՛ Ֆրանսիայում կատարված վիրահատության հետևանք։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "claim lodged against an insurance company in connection with assistance insurance.pdf",
+          "location": "էջ 2, Main Conclusions",
+          "document_id": "4a85c535-e512-492e-895e-746cbbc05acf"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3429,
+      "prompt_tokens_local": 3429,
+      "completion_tokens": 195,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer states that repatriation costs would be reimbursed at half the sum of indemnification (50%), which matches the passage and reference answer. The Armenian is fluent and the claim is fully supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-37c5ae-c1-hy",
+      "question": "Ո՞ր կառավարության որոշմամբ է սահմանված ուղևորափոխադրումներ տաքսիով կազմակերպելու լիցենզավորման կարգը, որը ապահովագրական ընկերությունը նշել է իր մերժման հիմնավորման մեջ:",
+      "document": "claim lodged against an insurance company in connection with insurance indemnification.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 13,
+          "document_rank": 3
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 13,
+          "document_rank": 3
+        }
+      },
+      "seconds": 2.54,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 4022,
+      "prompt_tokens_local": 4022,
+      "completion_tokens": 249,
+      "judge": null,
+      "outcome": "false_abstention",
+      "score": 0.0,
+      "failure_stage": "retrieval"
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-37c5ae-c5-hy",
+      "question": "Ըստ Քաղաքացիական օրենսգրքի 1003.1 հոդվածի 1-ին մասի 3-րդ կետի, ի՞նչ իրավունք ունի ապահովագրական ընկերությունը, եթե ապահովագրվածը երրորդ անձից փոխհատուցում է ստացել:",
+      "document": "claim lodged against an insurance company in connection with insurance indemnification.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "fact",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 3,
+          "document_rank": 13
+        },
+        "lexical": {
+          "evidence_rank": 11,
+          "document_rank": 11
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 2
+        }
+      },
+      "seconds": 2.44,
+      "status": "answered",
+      "answer": "Քաղաքացիական օրենսգրքի 1003.1 հոդվածի 1-ին մասի 3-րդ կետի համաձայն՝ ապահովագրական ընկերությունն իրավունք ունի նվազեցնել կամ մերժել ապահովագրական փոխհատուցման վճարումը, եթե ապահովագրվածը արդեն ստացել է փոխհատուցում երրորդ անձից, ով պատասխանատու է պատճառած վնասի համար, այնքանով, որքանով այդ գումարը համապատասխանում է այն գումարին, որը ստացվել է վնաս պատճառած անձից։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "claim lodged against an insurance company in connection with insurance indemnification.pdf",
+          "location": "էջ 2, Reviewed claim filed against an insurance company operating in the Republic of Armenia Claim involves insurance indemnif",
+          "document_id": "1a746957-db01-4bf0-be1c-16cb5230cea1"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3585,
+      "prompt_tokens_local": 3585,
+      "completion_tokens": 303,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The system answer states the insurer may diminish or decline the indemnity payment when the policyholder received compensation from a third party responsible for the damage, matching the passage and reference. The Armenian is fluent and the extra detail about the amount matching is supported by the cited excerpt."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-565400-c2-hy",
+      "question": "Ապահովագրական ընկերությունը պայմանագիր կնքելուց առաջ ի՞նչ ստուգումներ է կատարում հաճախորդի նկատմամբ, համաձայն Միջնորդի գրասենյակի հետ գրագրության մեկ գործի։",
+      "document": "claim lodged against an insurance company in connection with motor vehicle insurance.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "procedure",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 1,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.74,
+      "status": "answered",
+      "answer": "Համաձայն Միջնորդի գրասենյակի և ապահովագրական ընկերության միջև գրագրության, ընկերությունը պայմանագիր կնքելուց առաջ ստուգում է հաճախորդի անձնականությունը, օրինականությունը, ընդունակությունը և պայմանագիր կնքելու համար նրա իրավասությունը։\nՄիջնորդի որոշման համաձայն՝ ընկերության աշխատակիցները պարտավոր են կնքելուց առաջ կատարել այդ ստուգումները, քանի որ դա կարգավորվում է ընկերության ներքին կանոնակարգերով, ընթացակարգերով և քաղաքականությամբ։",
+      "cited": [
+        {
+          "marker": "S1",
+          "title": "claim lodged against an insurance company in connection with motor vehicle insurance.pdf",
+          "location": "էջ 2, Reviewed claim filed against an insurance company operating in the Republic of Armenia Claim involves vehicle insurance",
+          "document_id": "f105bf4f-f907-48d3-9136-242251ec60cb"
+        },
+        {
+          "marker": "S4",
+          "title": "claim lodged against an insurance company in connection with motor vehicle insurance.pdf",
+          "location": "էջ 2, Reviewed claim filed against an insurance company operating in the Republic of Armenia Claim involves vehicle insurance",
+          "document_id": "f105bf4f-f907-48d3-9136-242251ec60cb"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3722,
+      "prompt_tokens_local": 3722,
+      "completion_tokens": 349,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": null,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "acceptable",
+        "missing_or_wrong": "",
+        "rationale": "The system correctly lists authenticity, legitimacy, capacity and competence to enter into contract, matching the passage and reference. The second claim about staff obligations is supported by S4, though it adds a reason (internal rules) that is a reasonable reading. Armenian is understandable with minor word-choice issues such as 'անձնականությունը' for authenticity and 'ընդունակությունը' for capacity, and the citation of 'Միջնորդի որոշման' is slightly off in phrasing."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "claim-lodged-against-an-insurance-compan-5add3e-c5-hy",
+      "question": "Ապահովագրական հատուցման չափի վերաբերյալ բողոքում հաճախորդի ներկայացրած երկու ընկերությունների փորձագիտական եզրակացությունների միջև ինչքա՞ն տարբերություն է եղել:",
+      "document": "claim lodged against an insurance company in connection with the amount of insurance compensation.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 5,
+          "document_rank": 1
+        },
+        "lexical": {
+          "evidence_rank": null,
+          "document_rank": null
+        },
+        "hybrid": {
+          "evidence_rank": 5,
+          "document_rank": 1
+        }
+      },
+      "seconds": 2.87,
+      "status": "answered",
+      "answer": "Կլիենտի ներկայացրած երկու ընկերությունների փորձագիտական եզրակացությունների միջև տարբերությունը կազմել է 444,300 AMD:\nԱյս տարբերությունը պայմանավորված էր հիմնականում երկու գործոնով. առաջին ընկերության մասնագետները գնահատել են, որ անհրաժեշտ է փոխարինել բամպերը, ձախ առջևի թևը և անիվի կենտրոնը, մինչդեռ երկրորդ ընկերության մասնագետները վնասը գնահատել են աննշան և սահմանափակվել վերանորոգմամբ:\nԵրկրորդ, առաջին ընկերության մեջ մետաղական և պլաստիկ դիսկի կրկնակի կառուցվածքի գինը 18,000 AMD-ով ավել է եղել, իսկ վերանորոգման աշխատանքների արժեքը՝ 143,000 AMD-ով:",
+      "cited": [
+        {
+          "marker": "S5",
+          "title": "claim lodged against an insurance company in connection with the amount of insurance compensation.pdf",
+          "location": "էջ 3, Reviewed claim filed against an insurance company operating in the Republic of Armenia",
+          "document_id": "62c0f106-b45d-4bab-91fc-1fcead4ff358"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3917,
+      "prompt_tokens_local": 3917,
+      "completion_tokens": 455,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": true,
+      "judge": {
+        "correctness": "correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "",
+        "rationale": "The answer correctly states the 444,300 AMD variance between the two expert conclusions, matching the source passage and reference. The supporting details (bumper/fender/wheel centre replacement dispute, 18,000 and 143,000 differences) are all in the cited excerpt; the Armenian is fluent, with only a minor awkward phrase about the 'double structure' of the disc."
+      },
+      "outcome": "correct",
+      "score": 1.0
+    },
+    {
+      "id": "september-2022-062dd6-c3-hy",
+      "question": "2022 թվականի սեպտեմբերին Ֆինանսական համակարգի միջնորդի գրասենյակը քանի բողոք է ստացել։",
+      "document": "september-2022.pdf",
+      "knowledge_bases": [
+        "FSM-docs"
+      ],
+      "language": "hy",
+      "category": "number",
+      "split": "heldout",
+      "expect_abstention": false,
+      "retrieval": {
+        "dense": {
+          "evidence_rank": 3,
+          "document_rank": 3
+        },
+        "lexical": {
+          "evidence_rank": 15,
+          "document_rank": 15
+        },
+        "hybrid": {
+          "evidence_rank": 2,
+          "document_rank": 2
+        }
+      },
+      "seconds": 1.86,
+      "status": "answered",
+      "answer": "2022 թվականի սեպտեմբերին Ֆինանսական համակարգի միջնորդի գրասենյակը ստացել է 1,427 բողոք։",
+      "cited": [
+        {
+          "marker": "S2",
+          "title": "september-2022.pdf",
+          "location": "էջեր 1–2, STATISTICAL DATA SEPTEMBER 2022",
+          "document_id": "e74765ef-c071-4f96-b291-65bcc00bd75b"
+        }
+      ],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 3868,
+      "prompt_tokens_local": 3868,
+      "completion_tokens": 117,
+      "armenian_answer": true,
+      "cites_source_document": true,
+      "cites_evidence": true,
+      "numeric_facts_present": false,
+      "judge": {
+        "correctness": "partially_correct",
+        "faithfulness": "faithful",
+        "language": "good",
+        "missing_or_wrong": "Answer gives only the total 1,427 complaints; it omits that 1,228 of them concerned financial services provided by financial organisations, which the reference answer includes.",
+        "rationale": "The total of 1,427 is correct and supported by the cited excerpt, but the answer is incomplete relative to the reference's breakdown of 1,228 financial-service complaints."
+      },
+      "outcome": "partially_correct",
+      "score": 0.5,
+      "failure_stage": "generation"
+    },
+    {
+      "id": "out-of-scope-3-hy",
+      "question": "Որքա՞ն է Արարատ լեռան բարձրությունը։",
+      "document": null,
+      "knowledge_bases": [
+        "FSM-docs",
+        "Օրենքներ"
+      ],
+      "language": "hy",
+      "category": "abstention",
+      "split": "heldout",
+      "expect_abstention": true,
+      "seconds": 1.64,
+      "status": "insufficient_evidence",
+      "answer": "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։",
+      "cited": [],
+      "degraded": [],
+      "repair_attempted": false,
+      "prompt_tokens": 1835,
+      "prompt_tokens_local": 1835,
+      "completion_tokens": 179,
+      "judge": null,
+      "outcome": "correct_abstention",
+      "score": 1.0
+    }
+  ]
+}

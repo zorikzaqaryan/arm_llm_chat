@@ -1,0 +1,45 @@
+%%{init: {"theme": "neutral", "flowchart": {"htmlLabels": true}} }%%
+flowchart TB
+  subgraph ingest["1. Ingest documents"]
+    pdf["Armenian / English<br/>PDF or DOCX"]
+    blobs[("Blob store<br/>original files")]
+    extract["Extract text<br/>Docling + OCR"]
+    pages["PostgreSQL<br/>document_pages"]
+    chunk["Chunk text<br/>structure + sentence split<br/>ATE-2 token limit"]
+    chunks[("PostgreSQL chunks<br/>raw + retrieval + lexical text")]
+    emb_p["ATE-2-large<br/>passage embeddings"]
+    qd_d[("Qdrant<br/>dense vectors")]
+    sparse["Armenian BM25-style<br/>sparse encoder"]
+    qd_s[("Qdrant<br/>sparse keyword index")]
+
+    pdf --> blobs
+    pdf --> extract --> pages
+    extract --> chunk --> chunks
+    chunks --> emb_p --> qd_d
+    chunks --> sparse --> qd_s
+  end
+
+  subgraph chat["2. Answer a question"]
+    q["User question"]
+    emb_q["ATE-2-large<br/>query embedding"]
+    dense["Dense search<br/>Qdrant"]
+    kw["Keyword search<br/>Qdrant sparse<br/>+ Postgres exact refs"]
+    fuse["RRF fusion<br/>dense + keyword"]
+    acl["ACL re-check<br/>load text from PostgreSQL"]
+    prompt["Prompt construction<br/>question + allowed passages"]
+    tok["Generator tokenizer<br/>Ayb or Qwen3.5"]
+    llm["Generator<br/>Ayb-0.5-9B / OpenRouter Qwen3.5"]
+    ans["Armenian answer<br/>with S1..Sn citations"]
+
+    q --> emb_q --> dense
+    q --> kw
+    dense --> fuse
+    kw --> fuse
+    fuse --> acl
+    chunks -.->|"text by chunk id"| acl
+    q --> prompt
+    acl --> prompt --> tok --> llm --> ans
+  end
+
+  qd_d -.-> dense
+  qd_s -.-> kw

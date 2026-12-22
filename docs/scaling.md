@@ -12,7 +12,8 @@ The phased work plan built from this analysis, with status, effort and exit crit
 | PDF bytes per chunk | 18 KB (50.9 MB of published PDFs → 2,801 chunks, 1,060 pages) |
 | PostgreSQL per chunk (heap + TOAST + indexes) | 6.4 KB. Text is stored three times: raw, retrieval and lexical, 2,731 chars against 861 raw. The trigram index is the largest index |
 | Qdrant per point (1024-d float32 + HNSW + payload) | ~4.8 KB (computed); vectors in RAM, no quantization, `m=16` |
-| Keyword search (PostgreSQL FTS) | a typical question matches 71% of chunks (OR of terms and prefixes); ranking costs ~53 µs per matched row; 85 ms today |
+| Keyword search (PostgreSQL FTS, before 2026-12-07) | a typical question matches 71% of chunks (OR of terms and prefixes); ranking costs ~53 µs per matched row; 68–85 ms |
+| Keyword search (Qdrant sparse + PostgreSQL references, current) | p50 6 ms, p95 15 ms (sparse 3 ms, reference `ILIKE` 3 ms) |
 | Dense search (Qdrant) | 3–6 ms today |
 | Query embedding | ~0.2 s (CPU) |
 | Passage embedding | **0.8 passages/s** (CPU, 4 threads, ATE-2-large, ~360 tokens) |
@@ -39,15 +40,17 @@ The phased work plan built from this analysis, with status, effort and exit crit
 |---|---|---|---|
 | Query embedding | 0.2 s | 0.2 s | 0.2 s (0.02 s on GPU) |
 | Dense search | 5 ms | Qdrant hits OOM at its 1 GiB limit (~140k points ≈ 2.5 GB of PDFs). With enough RAM, 10–50 ms | 10–30 ms (int8 + rescoring) |
-| Keyword search | 85 ms | ~10 min per question → 30 s statement timeout → chat fails with `search_unavailable` | 10–50 ms |
+| Keyword search | 6 ms (was 68–85 ms with FTS) | FTS: ~10 min per question → 30 s statement timeout → chat fails with `search_unavailable`. Qdrant sparse: inverted-index search, grows with the postings of the query terms, not with the corpus | 10–50 ms |
 | ACL re-check, neighbours | 5 ms | ~10 ms (primary-key/unique-index lookups) | same |
 | LLM | 2–5 s | unchanged (prompt size is fixed by the token budget) | same |
 
 Projected break points, extrapolating linearly:
 
-- Keyword search exceeds 1 s at ~25k chunks (~0.5 GB of PDFs). It hits the 30 s statement timeout at ~800k
-  chunks (~15 GB of PDFs). This breaks first.
-- Qdrant runs out of memory at ~140k points (~2.5 GB of PDFs) with the current 1 GiB container limit.
+- PostgreSQL FTS keyword search exceeds 1 s at ~25k chunks (~0.5 GB of PDFs). It hits the 30 s statement
+  timeout at ~800k chunks (~15 GB of PDFs). It broke first; since 2026-12-07 it is replaced by Qdrant sparse
+  search (`LEXICAL_PROVIDER=qdrant`, recommendation 1) — **done**; see [ROADMAP.md](../ROADMAP.md).
+- **Next break:** Qdrant runs out of memory at ~140k points (~2.5 GB of PDFs) with the current 1 GiB
+  container limit and float32-in-RAM (roadmap item 2.1 quantization).
 - Ingestion and re-embedding on CPU become impractical beyond a few GB.
 
 Dense vector search itself scales well. HNSW cost grows roughly logarithmically, and the `workspace_id` tenant
@@ -55,12 +58,22 @@ index plus the `knowledge_base_id` payload index keep filtered search fast.
 
 ## Recommendations, in order
 
-1. **Take keyword ranking out of PostgreSQL** (required before ~0.5 GB of PDFs). Store BM25-style sparse vectors
-   in the same Qdrant collection, computed with the project's Armenian-aware tokenizer (`domain.text.words`).
-   Run dense and sparse search in one Query API call (`prefetch` both, server-side RRF fusion), with the same
-   filters. PostgreSQL keeps canonical text, the ACL re-check and an exact-reference branch: selective `ILIKE`
-   on article and law numbers using the trigram index. The documented alternative is OpenSearch with its
-   Armenian analyzer. Stopgap: AND semantics and a candidate cap in the FTS query.
+1. **Take keyword ranking out of PostgreSQL. Done 2026-12-07** ([improvements.md](improvements.md), section 0,
+   E). BM25-style sparse vectors are computed with the project's Armenian-aware tokenizer
+   (`domain.text.words`) and searched with the same scope filters. PostgreSQL keeps canonical text, the ACL
+   re-check and an exact-reference branch: selective `ILIKE` on article and law numbers using the trigram
+   index. Measured: hybrid R@10 0.786 → 0.803, keyword p50 68 → 6 ms. Two deviations from the original plan:
+   - The sparse vectors live in a dedicated collection, not in the dense collection, so they are rebuilt
+     from PostgreSQL text without re-embedding and survive embedding-model switches.
+   - Fusion stays client-side weighted RRF (lexical 0.3, references ×2), as measured, instead of
+     server-side RRF.
+
+   Remaining at scale:
+   - Very common references (e.g. a year) make the `ILIKE` branch scan many rows. Cap it, or move references
+     to keyword payload fields.
+   - Drop the FTS `tsv` column and its GIN index once the postgres provider is retired.
+
+   The documented alternative remains OpenSearch with its Armenian analyzer.
 2. **Configure Qdrant for size.** Use int8 scalar quantization with `always_ram`, original vectors `on_disk`,
    and rescoring with oversampling 2. Raise the memory limit to ~24 GB for ~16M points. For ~60M points, use
    binary quantization (1024-d) with oversampling 3–4, or a 2–3 node cluster sharded by workspace. Re-check

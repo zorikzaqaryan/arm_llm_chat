@@ -1,0 +1,22 @@
+# One-shot evaluation against a native (Mac) Ollama generator while the judge still uses OpenRouter.
+# Usage (via scripts/eval-qa.sh when EVAL_LOCAL_GENERATOR=1):
+#   EVAL_LOCAL_GENERATOR=1 ./scripts/eval-qa.sh evaluate ...
+#
+# Requires: native Ollama on the host with LLM_MODEL loaded; OPENROUTER_API_KEY for the judge.
+services:
+  api:
+    environment:
+      LLM_PROVIDER: ollama
+      LLM_BASE_URL: ${MAC_OLLAMA_URL:-http://host.docker.internal:11434}
+      LLM_MODEL: ${LLM_MODEL:-armenian-chat-v1}
+      LLM_MODEL_BASE: ${LLM_MODEL_BASE:-ayb-0.5-9b}
+      LLM_API_KEY: ""
+      LLM_OPENAI_SUPPORTS_JSON_SCHEMA: "false"
+      LLM_MAX_CONCURRENCY: "1"
+      LLM_OPENAI_EXTRA_BODY: "{}"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    # backend = DB/Qdrant/Redis; hostaccess = native Ollama; egress = OpenRouter judge
+    networks: [backend, hostaccess, egress]
+
+networks:
+  hostaccess: {}

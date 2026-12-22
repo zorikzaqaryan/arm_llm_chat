@@ -1,5 +1,8 @@
 #!/bin/sh
-# Q&A accuracy harness against the running stack (OpenRouter generator + OpenRouter evaluator model).
+# Q&A accuracy harness against the running stack.
+# Default: OpenRouter generator + OpenRouter judge (compose.openrouter.yaml).
+# Local Mac Ollama generator (judge still on OpenRouter):
+#   EVAL_LOCAL_GENERATOR=1 ./scripts/eval-qa.sh evaluate ...
 #   ./scripts/eval-qa.sh generate --out evaluation/datasets/generated/qa_v1.jsonl [--per-doc 2] [--kb FSM-docs]
 #   ./scripts/eval-qa.sh evaluate --dataset evaluation/datasets/generated/qa_v1.jsonl \
 #       --out evaluation/results/local/qa_v1.json [--limit 20] [--resume]
@@ -28,7 +31,17 @@ if ! grep -qE '^OPENROUTER_API_KEY=.+' .env 2>/dev/null; then
 fi
 mkdir -p evaluation/datasets/generated evaluation/results/local
 
-exec docker compose -f compose.yaml -f compose.openrouter.yaml run --rm -T \
+if [ "${EVAL_AYB_MLX:-}" = "1" ]; then
+  # Host MLX OpenAI server for Ayb (Mac stand-in for vLLM); OpenRouter judge. See compose.ayb-mlx.yaml.
+  COMPOSE="docker compose -f compose.yaml -f compose.mac-external.yaml -f compose.ayb-mlx.yaml"
+elif [ "${EVAL_LOCAL_GENERATOR:-}" = "1" ]; then
+  # Native Ollama on the host for answers; OpenRouter only for the judge/author.
+  COMPOSE="docker compose -f compose.yaml -f compose.mac-external.yaml -f compose.eval-local.yaml"
+else
+  COMPOSE="docker compose -f compose.yaml -f compose.openrouter.yaml"
+fi
+
+exec $COMPOSE run --rm -T \
   -v "$PWD/evaluation:/app/evaluation" \
   -e PYTHONPATH=/app \
   api python -m "$module" --username "${EVAL_USERNAME:-manager}" "$@"

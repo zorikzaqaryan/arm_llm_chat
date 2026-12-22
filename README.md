@@ -5,7 +5,7 @@ grounded only in authorized uploaded documents, and every answer paragraph cites
 (document, physical page or DOCX paragraph, excerpt, page preview, authenticated download).
 
 All application code is Python: FastAPI API, Celery workers, Streamlit UI, a separate embedding
-service, PostgreSQL (canonical state + lexical search), Qdrant (rebuildable vector index), Redis
+service, PostgreSQL (canonical state + exact-reference search), Qdrant (rebuildable vector and keyword index), Redis
 (transport and limits) and local Ollama inference. No cloud model or OCR API is ever called.
 
 - Architecture and decisions: [docs/architecture.md](docs/architecture.md); diagrams: [docs/architecture-diagrams.md](docs/architecture-diagrams.md)

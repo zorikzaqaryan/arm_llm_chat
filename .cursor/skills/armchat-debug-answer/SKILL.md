@@ -17,8 +17,10 @@ Work top-down; stop at the first step that explains it.
 - `error_code` set: `inference_*` = LLM provider, `search_unavailable` = Qdrant/PostgreSQL (check for statement
   timeouts), `scope_changed` = access or version changed during the run.
 - `diagnostics.packing_notes` with `dropped:`/`reduced:` = evidence cut by the token budget.
-- Slow: look at stage `ms`; `llm_generate` is normally 80–90%. `lexical_search` over 1 s means the trigram branch
-  is on (`LEXICAL_TRIGRAM_ENABLED`).
+- Slow: look at stage `ms`; `llm_generate` is normally 80–90%. `lexical_search` is ~6 ms with
+  `LEXICAL_PROVIDER=qdrant`; over 1 s means the trigram branch is on (`LEXICAL_TRIGRAM_ENABLED`) or the
+  `postgres` provider runs on a large corpus.
+- `search_unavailable` with readiness `lexical_index=lexical_index_missing`: run `api.cli rebuild-lexical`.
 
 ## 2. Is the document searchable?
 

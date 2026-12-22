@@ -7,7 +7,7 @@
 - Managers read all **active** knowledge bases in their own workspace (explicit policy). Clients
   read only explicitly granted KBs. There is no global superuser that searches every workspace.
 - Authorization is computed from PostgreSQL on every request and never by the LLM. Qdrant filters
-  are built only inside the vector adapter from an immutable `AuthorizedScope`; a missing scope is
+  are built only inside the Qdrant adapters (dense and keyword) from an immutable `AuthorizedScope`; a missing scope is
   a typed error, an empty scope returns nothing. Every candidate is re-checked in PostgreSQL
   before its text is loaded, and again (documents + versions) before an answer is released.
 - Every ACL change (grant, revoke, user disable/role change, KB archive, document delete)
@@ -80,6 +80,8 @@
   existing backups. Answers or files already delivered or downloaded cannot be recalled.
 - Audit metadata (who/what/when, no content) is kept under its own retention.
 - Vectors are not anonymization: treat Qdrant volumes and snapshots as sensitive as the documents.
+  The keyword collection holds hashed term frequencies of every chunk, which can be matched against
+  guessed words.
 - Use full-disk encryption on the host and protect backup storage separately from secrets.
 
 ## Known limitations
@@ -87,4 +89,9 @@
 - Single host; no high availability.
 - Redis has no password (internal network only); add an ACL secret if the network is shared.
 - Superseded versions' chunk text is retained for historic citations until the document is deleted.
+- Keyword ranking uses one Qdrant collection for all workspaces, and IDF (term rarity) is computed across
+  it. Filters still limit results to the caller's scope. But the ranking order of a user's own results
+  shifts slightly with how often a term occurs in other workspaces, a minor statistics side channel.
+  Deployments that need strict tenant isolation should use one collection per workspace, or
+  `LEXICAL_PROVIDER=postgres`.
 - Citation existence is validated; semantic support is measured by evaluation, not guaranteed.

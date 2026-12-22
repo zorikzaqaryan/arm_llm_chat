@@ -23,8 +23,10 @@ All commands run in the api container; prefix long runs with `caffeinate -i -s` 
 |---|---|---|
 | Quick check after a change | `./scripts/eval-qa.sh evaluate --dataset evaluation/datasets/generated/qa_fsm_laws_v1.jsonl --split heldout --language hy --out evaluation/results/local/check.json` | ~2 min, <$0.10 |
 | Full baseline | same without `--split/--language`, `--concurrency 6` | ~10 min, ~$0.40 |
-| Compare a generator | add `--generator-model qwen/<model>` (Qwen3.5 family only) | as above |
-| Retrieval only | `./scripts/eval-qa.sh sweep --dataset ... --out evaluation/results/local/sweep.json` | ~20 min, $0 |
+| Compare a generator (OpenRouter) | add `--generator-model qwen/<model>` (Qwen3.5 family only) | as above |
+| Compare a local Ollama generator | `EVAL_LOCAL_GENERATOR=1` + Mac Ollama model (skill `armchat-local-generator`) | slower; concurrency 1 |
+| Retrieval only | `./scripts/eval-qa.sh sweep --dataset ... --out evaluation/results/local/sweep.json` | ~3 min, $0 (`--with-trigram`: ~20 min) |
+| Keyword encoder configs | `./scripts/eval-qa.sh tune-sparse --dataset ... --out ... --config '{"b": 0.3}'` | ~2.5 min, $0 |
 | New dataset after corpus changes | `./scripts/eval-qa.sh generate --out evaluation/datasets/generated/qa_<name>.jsonl --per-doc 2 --languages hy,en` | ~3 min, ~$0.10 |
 | Retry failed rows | rerun the same command with `--resume` | |
 

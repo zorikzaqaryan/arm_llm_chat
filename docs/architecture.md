@@ -8,10 +8,10 @@ More diagrams (deployment, sequences, job state machine, data model, evaluation 
 ```mermaid
 flowchart TD
     U["Streamlit UI (ui)"] -->|bearer token, NDJSON stream| A["FastAPI + access policy (api)"]
-    A --> P["PostgreSQL: canonical state + lexical index"]
+    A --> P["PostgreSQL: canonical state + exact-reference search"]
     A --> R["RagEngine (Haystack pipelines, in-process)"]
     R --> E["Embedding service (ATE-2-large)"]
-    R --> Q["Qdrant (scoped dense search)"]
+    R --> Q["Qdrant (scoped dense + sparse keyword search)"]
     R --> P
     R --> L["Ollama: armenian-chat-v1 (qwen3.5:9b)"]
     P --> D["Outbox dispatcher"]
@@ -42,7 +42,8 @@ cases against those ports only. Vendor SDKs are imported only in `packages/adapt
 | `TokenCounter` | `HFChatTemplateCounter` (pinned Qwen3.5 tokenizer + chat template, thinking disabled) | provider counter |
 | `EmbeddingClient` | `HttpEmbeddingClient` → `apps/embedding` | other model service (new profile) |
 | `VectorIndex` | `QdrantVectorIndex` | pgvector |
-| `LexicalIndex` | `PostgresLexicalIndex` (`simple` FTS + prefix terms, exact-reference ILIKE, pg_trgm) | OpenSearch Armenian analyzer |
+| `LexicalIndex` | `ReferenceAndSparseIndex` (default, `LEXICAL_PROVIDER=qdrant`): `QdrantLexicalIndex` BM25 sparse vectors (`application/sparse.py`) + `PostgresLexicalIndex` exact references only. `PostgresLexicalIndex` alone (`postgres`): `simple` FTS + prefix terms, exact-reference ILIKE, optional pg_trgm | OpenSearch Armenian analyzer |
+| `LexicalStore` | `QdrantLexicalIndex` (writes, kept in sync by `JobRunner`; rebuilt by `api.cli rebuild-lexical`) | same as above |
 | `Reranker` | `NoopReranker` (default), `HttpReranker` → `apps/reranker` | other cross-encoder |
 | `Extractor` | `RoutingExtractor` → `PdfExtractor` (Docling/pdfium + Tesseract) / `DocxExtractor` | remote parser |
 | `Chunker` | `ArmenianChunker` | other policy (new processing revision) |
@@ -61,7 +62,8 @@ cases against those ports only. Vendor SDKs are imported only in `packages/adapt
    the model again.
 5. Deployment-wide generation slot (Redis semaphore with expiring leases + per-user cap).
 6. Retrieval pipeline: query embedding → Qdrant search with filter built from `AuthorizedScope`
-   inside the adapter → PostgreSQL lexical branches with the same scope → RRF `1/(60+rank)` →
+   inside the adapter → keyword search with the same scope (Qdrant sparse + PostgreSQL exact references) →
+   RRF `1/(60+rank)` →
    **PostgreSQL re-check of every candidate** (ACL, active published version, processing revision,
    tombstones) before any text is loaded → optional rerank → selection with per-document cap →
    same-section neighbour expansion. Underfilled results retry with 80 then 160 candidates; never
@@ -81,9 +83,9 @@ zip-bomb checks run on the staged bytes; the blob is committed by atomic rename 
 content-addressed key; document/version/job/outbox rows are created in one transaction. The
 dispatcher publishes outbox events to Celery (at-least-once). Workers claim jobs with leases and
 fencing tokens, persist progress per stage, and publish by atomically switching
-`documents.current_version_id` after verifying chunk and vector counts. Reconciliation recovers
+`documents.current_version_id` after verifying chunk, vector and keyword-index counts. Reconciliation recovers
 expired leases, re-queues messages Redis may have lost, fails stale chat runs, removes orphan
-vectors/blobs and purges expired tombstones.
+vectors, keyword points and blobs, and purges expired tombstones.
 
 PDF pages are routed individually: pdfium inspects the text layer (density, replacement
 characters, legacy-font mojibake, character plausibility, ink coverage); usable pages go through
@@ -105,6 +107,7 @@ confidence marks the version `needs_review`; nothing is published until a manage
 | Reranker | Implemented, disabled | Enable only after evaluation shows benefit. |
 | Metrics | JSON logs + `api.cli metrics` aggregate (no exporter) | No mandatory hosted tracing; exporter interface left for later. |
 | Superseded versions | Vectors removed; chunk rows kept for historic citations | History shows "previous version" sources; retrieval never sees them. |
+| Keyword search | Qdrant sparse BM25 (own tokenizer, prefix tokens for inflection) in a dedicated collection named by the encoder fingerprint, plus PostgreSQL exact-reference `ILIKE`; FTS kept as `LEXICAL_PROVIDER=postgres` | FTS cost grew with the corpus (~71% of chunks matched per question). Measured: hybrid R@10 0.786 → 0.803, keyword p50 68 → 6 ms. A separate collection is rebuilt from PostgreSQL text without re-embedding ([improvements.md](improvements.md), 0 E). |
 
 ## Primary references
 

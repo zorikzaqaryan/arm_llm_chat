@@ -4,6 +4,8 @@ Companion to [architecture.md](architecture.md) (decisions and invariants). Thes
 code as of 2026-12-06 and the stack as it runs in OpenRouter mode (`./scripts/up-openrouter.sh`).
 Latencies quoted are measured on this deployment (M1 Max, Docker Desktop), not targets.
 
+**Downloadable PNG/SVG flows** (ingest + hybrid chat): [diagrams/](diagrams/).
+
 1. [System context](#1-system-context)
 2. [Containers, networks and volumes](#2-containers-networks-and-volumes)
 3. [Code layering (hexagonal)](#3-code-layering-hexagonal)
@@ -52,8 +54,8 @@ flowchart TB
     subgraph backend["network: backend (internal, no internet)"]
         api["api<br/>FastAPI + RagEngine (Haystack)<br/>1.5 GB"]
         emb["embedding<br/>ATE-2-large, 1024-d<br/>3 GB, 4 CPU"]
-        pg[("postgres 17<br/>canonical state + FTS/trigram<br/>1 GB")]
-        qd[("qdrant 1.20<br/>vectors, rebuildable<br/>1 GB")]
+        pg[("postgres 17<br/>canonical state + exact-reference search<br/>1 GB")]
+        qd[("qdrant 1.20<br/>dense vectors + sparse keyword index, rebuildable<br/>1 GB")]
         rd[("redis 8<br/>Celery broker, limits<br/>256 MB")]
         disp["dispatcher<br/>outbox to Celery, schedules reconcile<br/>256 MB"]
         wi["worker (ingest queue, autoscale 1,0)<br/>Docling + Tesseract hye/eng<br/>idle 70 MB, busy up to 6 GB"]
@@ -136,7 +138,8 @@ sequenceDiagram
     API->>RL: acquire generation slot (deployment + per user)
     API->>EMB: embed query (~200 ms)
     API->>QD: dense search, filter from AuthorizedScope (~5 ms)
-    API->>PG: lexical search: FTS + refs (~85 ms, was 2.4 s with trigram, sequential after dense)
+    API->>QD: keyword search: sparse BM25, same filter (~3 ms)
+    API->>PG: exact references (ILIKE, ~3 ms; FTS was 68-85 ms, trigram 2.4 s)
     API->>PG: re-check ACL / active version for every candidate (~3 ms)
     API->>PG: neighbour expansion for short hits
     Note over API: pack evidence with the Qwen tokenizer (~40 ms, ~8k prompt tokens)
@@ -154,7 +157,7 @@ sequenceDiagram
 flowchart LR
     q["question<br/>(+ rewritten query if enabled)"] --> qe["QueryEmbedder"]
     qe --> dense["DenseRetriever<br/>Qdrant top 40"]
-    q --> lex["LexicalRetriever<br/>FTS + refs (trigram off), top 40"]
+    q --> lex["LexicalRetriever<br/>Qdrant sparse + PostgreSQL refs, top 40"]
     dense --> fuse["RankFuser<br/>weighted RRF: dense 1.0, lexical 0.3"]
     lex --> fuse
     fuse --> acl["AuthorizedPassageLoader<br/>PostgreSQL ACL re-check, near-dup drop"]
@@ -284,7 +287,8 @@ erDiagram
         int ordinal
         text raw_text "shown and quoted"
         text retrieval_text "embedded, title + section header"
-        tsvector tsv "simple FTS"
+        text lexical_text "keyword index source (Qdrant sparse, refs ILIKE)"
+        tsvector tsv "simple FTS (postgres provider)"
         jsonb pages
     }
     chat_runs {

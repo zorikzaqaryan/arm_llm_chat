@@ -1,11 +1,32 @@
-# OPTIONAL local debugging: expose the Qdrant HTTP API and web dashboard on the host loopback
-# (http://localhost:6333/dashboard). Qdrant has no API key here, so never bind beyond 127.0.0.1.
-# Ports cannot be published from the internal backend network; this extra network exists only for that.
-# Usage: docker compose -f compose.yaml [-f compose.mac-external.yaml] -f compose.debug.yaml up -d qdrant
+# OPTIONAL local debugging: expose Qdrant and a Postgres browser (Adminer) on the host loopback only.
+# Never bind beyond 127.0.0.1. Ports cannot be published from the internal backend network alone;
+# the extra `debug` network exists only for that.
+#
+# Usage:
+#   docker compose -f compose.yaml [-f compose.openrouter.yaml|-f compose.mac-external.yaml] \
+#     -f compose.debug.yaml up -d qdrant adminer
+#
+# Adminer: http://127.0.0.1:8081
+#   System: PostgreSQL | Server: postgres | Database: armchat
+#   User: armchat_app (read/write app data) or postgres (superuser)
+#   Password: contents of secrets/postgres_app_password.txt or secrets/postgres_superuser_password.txt
 services:
   qdrant:
     ports: ["127.0.0.1:6333:6333"]
     networks: [backend, debug]
+
+  adminer:
+    image: adminer:5.4.1-standalone
+    ports: ["127.0.0.1:8081:8080"]
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: pepa-linha-dark
+    networks: [backend, debug]
+    depends_on:
+      postgres: {condition: service_healthy}
+    deploy:
+      resources:
+        limits: {memory: 128m}
 
 networks:
   debug: {}

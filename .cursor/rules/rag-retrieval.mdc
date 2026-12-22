@@ -1,6 +1,6 @@
 ---
 description: Retrieval and generation pipeline invariants and measured defaults
-globs: packages/application/rag.py,packages/adapters/haystack_rag.py,packages/adapters/db/lexical.py,packages/adapters/qdrant_index.py,packages/adapters/reranker.py,packages/adapters/llm.py
+globs: packages/application/rag.py,packages/application/sparse.py,packages/adapters/haystack_rag.py,packages/adapters/db/lexical.py,packages/adapters/qdrant_index.py,packages/adapters/qdrant_lexical.py,packages/adapters/reranker.py,packages/adapters/llm.py
 alwaysApply: false
 ---
 
@@ -14,6 +14,9 @@ Security (never weaken):
 Measured defaults (docs/improvements.md, section 0). Do not change without measuring:
 - `RRF_LEXICAL_WEIGHT=0.3`, `LEXICAL_TRIGRAM_ENABLED=false`. The trigram branch is a sequential scan
   (~2.5 s per query on 2.8k chunks).
+- `LEXICAL_PROVIDER=qdrant`: sparse BM25 (`application/sparse.py`, `b=0.5`, prefix 5) + PostgreSQL exact
+  references (weight 2, refs of 3+ chars). Changing document-side encoder fields changes the collection
+  name; run `api.cli rebuild-lexical` before restarting (docs/operations.md, "Keyword index").
 - Prompt budget is counted with the Qwen3.5 tokenizer; keep the generator in the Qwen3.5 family and
   `LLM_PROMPT_SAFETY_TOKENS >= 256` (some providers add a fixed 180 tokens).
 

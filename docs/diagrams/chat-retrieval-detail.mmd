@@ -1,0 +1,26 @@
+%%{init: {"theme": "neutral", "flowchart": {"htmlLabels": true}} }%%
+flowchart LR
+  q["User question"]
+
+  subgraph vector["Meaning search"]
+    eq["Embed query<br/>ATE-2-large"]
+    d["Qdrant dense<br/>top K similar vectors"]
+  end
+
+  subgraph keyword["Keyword ranking"]
+    sp["Sparse encode query<br/>Armenian tokens + prefixes"]
+    qs["Qdrant sparse BM25/IDF"]
+    ref["PostgreSQL exact refs<br/>article / law numbers"]
+    kr["Merge keyword hits<br/>refs weigh more"]
+  end
+
+  fuse["Weighted RRF<br/>dense weight 1.0<br/>lexical weight 0.3"]
+  ids["Candidate chunk ids"]
+  pg[("PostgreSQL<br/>re-check access<br/>load retrieval_text")]
+  ev["Evidence passages<br/>for the prompt"]
+
+  q --> eq --> d --> fuse
+  q --> sp --> qs --> kr
+  q --> ref --> kr
+  kr --> fuse
+  fuse --> ids --> pg --> ev

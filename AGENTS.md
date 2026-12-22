@@ -27,7 +27,7 @@ Private RAG chat over Armenian/English PDF and DOCX documents. Answers are in Ea
 | Task | Files |
 |---|---|
 | Retrieval, fusion, prompt packing, answer validation | `packages/application/rag.py` (pure logic), `packages/adapters/haystack_rag.py` (pipeline) |
-| Keyword / vector search | `packages/adapters/db/lexical.py`, `packages/adapters/qdrant_index.py` |
+| Keyword / vector search | `packages/application/sparse.py` (BM25 encoder), `packages/adapters/qdrant_lexical.py`, `packages/adapters/db/lexical.py` (references, FTS fallback), `packages/adapters/qdrant_index.py` |
 | Chat flow, idempotency, release checks | `packages/application/chat.py`, `apps/api/routes_chat.py` |
 | Access control | `packages/application/authorization.py`, `packages/domain/permissions.py` |
 | Ingestion, jobs, reconciliation, retention | `packages/application/jobs.py`, `apps/worker/*`, `packages/adapters/celery_queue.py` |
@@ -37,6 +37,7 @@ Private RAG chat over Armenian/English PDF and DOCX documents. Answers are in Ea
 | Prompts (Armenian) | `prompts/*.v2.md`; version constant `PROMPT_VERSION` in `application/rag.py` |
 | API contracts / UI | `packages/contracts/v1.py`; `apps/ui/app.py`, `apps/ui/client.py` |
 | Evaluation | `evaluation/qa_generate.py`, `qa_evaluate.py`, `retrieval_sweep.py`; `scripts/eval-qa.sh` |
+| Local HF → Ollama generator | `scripts/import-hf-ollama.sh`, `compose.eval-local.yaml`, `docs/operations.md` (Local Hugging Face generators); skill `armchat-local-generator` |
 
 ## Invariants (do not break)
 
@@ -45,8 +46,9 @@ Private RAG chat over Armenian/English PDF and DOCX documents. Answers are in Ea
   loaded; there is no unfiltered fallback. Answers are released only after the final scope/version check.
 - Model output must match the JSON schema; cited ids must be in the supplied `S1..Sn` allowlist.
 - PostgreSQL is the source of truth; Qdrant is rebuildable. Jobs are lease-fenced and idempotent.
-- Generator must be a **Qwen3.5-family** model while `LLM_TOKENIZER_REPO=Qwen/Qwen3.5-9B` (prompt budgets are
-  counted with that tokenizer). Current: `qwen/qwen3.5-35b-a3b` on OpenRouter.
+- Generator must be a **Qwen3.5-family** model, and `LLM_TOKENIZER_REPO` must match that checkpoint (prompt
+  budgets use it). Default OpenRouter: `qwen/qwen3.5-35b-a3b` with `Qwen/Qwen3.5-9B`. Ayb needs
+  `Metric-AI/Ayb-0.5-9B` as the tokenizer (extra Armenian tokens); see `docs/operations.md`.
 - User-facing text is Armenian. Never log or print secrets, `.env` values or document text.
 - Never `git commit` or `git push`; the owner commits.
 

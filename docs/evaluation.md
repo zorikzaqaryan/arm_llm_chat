@@ -27,7 +27,25 @@ by the model that wrote them.
 ./scripts/eval-qa.sh evaluate --dataset evaluation/datasets/generated/qa_fsm_laws_v1.jsonl \
     --language hy --split heldout --generator-model qwen/qwen3.6-flash \
     --out evaluation/results/local/qa_hy_heldout_qwen36flash.json
+
+# Local Ayb-0.5-9B via host MLX (judge still on OpenRouter). See operations.md "Local Hugging Face generators".
+EVAL_AYB_MLX=1 caffeinate -i -s ./scripts/eval-qa.sh evaluate \
+    --dataset evaluation/datasets/generated/qa_fsm_laws_v1.jsonl \
+    --split heldout --language hy --concurrency 1 \
+    --out evaluation/results/local/qa_hy_heldout_ayb.json
+
+# Retrieval only, no LLM cost: dense, PostgreSQL FTS and Qdrant sparse (+ references), alone and fused
+./scripts/eval-qa.sh sweep --dataset evaluation/datasets/generated/qa_fsm_laws_v1.jsonl \
+    --out evaluation/results/local/retrieval_sweep.json          # --with-trigram adds the slow pg_trgm variants
+
+# Keyword encoder configurations (one temporary Qdrant collection per document-side configuration)
+./scripts/eval-qa.sh tune-sparse --dataset evaluation/datasets/generated/qa_fsm_laws_v1.jsonl \
+    --out evaluation/results/local/sparse_tuning.json --config '{}' --config '{"b": 0.3}'
 ```
+
+The sweep and tuning scripts run the installed `packages/` of the api image. To try an encoder change before
+rebuilding, add `-v "$PWD/packages:/app/packages" -e PYTHONPATH=/app/packages:/app` to the
+`docker compose run` line in `scripts/eval-qa.sh`.
 
 Outputs, next to `--out`:
 

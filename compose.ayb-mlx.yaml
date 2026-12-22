@@ -1,0 +1,38 @@
+# OPTIONAL: chat generator = Metric-AI/Ayb-0.5-9B via host MLX OpenAI server (Mac).
+# Official upstream serve path is vLLM ≥0.20 on NVIDIA; Apple Silicon cannot run vLLM, so MLX is the
+# local stand-in with the same OpenAI-compatible API the app already uses.
+#
+# 1. Start the host server (thinking off; Ayb was trained without thinking):
+#      .venv/bin/python -m mlx_lm server --model .cache/ayb-0.5-9b --host 127.0.0.1 --port 8080 \
+#          --chat-template-args '{"enable_thinking":false}' --max-tokens 2048
+# 2. Pin the Ayb tokenizer (2,558 extra Armenian tokens — do NOT keep Qwen/Qwen3.5-9B):
+#      LLM_TOKENIZER_REPO=Metric-AI/Ayb-0.5-9B
+#      LLM_TOKENIZER_REVISION=7e12f5c81a21173d8721b1bf46db2cd2409338ac
+#    then `docker compose ... run --rm model-init` (needs HF access for the gated repo).
+# 3. Start the stack:
+#      docker compose -f compose.yaml -f compose.mac-external.yaml -f compose.ayb-mlx.yaml up -d api ...
+# 4. Evaluate: EVAL_LOCAL_GENERATOR is not used; this override already points the API at Ayb.
+#      ./scripts/eval-qa.sh with compose files including compose.ayb-mlx.yaml, or restart api and run
+#      a one-shot: docker compose -f compose.yaml -f compose.mac-external.yaml -f compose.ayb-mlx.yaml \
+#          -f compose.eval-local.yaml  # prefer a dedicated eval override below
+#
+# License: CC BY-NC 4.0 (evaluation only).
+services:
+  api:
+    environment:
+      LLM_PROVIDER: openai_compatible
+      LLM_BASE_URL: ${AYB_MLX_URL:-http://host.docker.internal:8080}
+      # mlx_lm.server reports the filesystem path as the model id
+      LLM_MODEL: ${AYB_MLX_MODEL:-/Users/zorikzakaryan/Documents/PROJECTS/ARMENIAN_LLM_CHAT/.cache/ayb-0.5-9b}
+      LLM_API_KEY: ${AYB_MLX_API_KEY:-EMPTY}
+      LLM_OPENAI_SUPPORTS_JSON_SCHEMA: "true"
+      LLM_OPENAI_EXTRA_BODY: '{"chat_template_kwargs": {"enable_thinking": false}}'
+      LLM_TOKENIZER_REPO: Metric-AI/Ayb-0.5-9B
+      LLM_TOKENIZER_REVISION: 7e12f5c81a21173d8721b1bf46db2cd2409338ac
+      LLM_MODEL_BASE: ayb-0.5-9b
+      LLM_MAX_CONCURRENCY: "1"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks: [backend, hostaccess, egress]
+
+networks:
+  hostaccess: {}

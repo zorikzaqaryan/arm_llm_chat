@@ -1,6 +1,6 @@
 ---
 name: armchat-retrieval-change
-description: Safe workflow for changing retrieval, fusion, chunking, reranking, prompts or the generator in the Armenian document chat, with before/after measurement. Use when modifying rag.py, haystack_rag.py, lexical.py, qdrant_index.py, chunking.py, prompts, RRF or evidence settings, or when asked to improve answer quality.
+description: Safe workflow for changing retrieval, fusion, chunking, reranking, prompts or the generator in the Armenian document chat, with before/after measurement. Use when modifying rag.py, haystack_rag.py, lexical.py, sparse.py, qdrant_lexical.py, qdrant_index.py, chunking.py, prompts, RRF or evidence settings, or when asked to improve answer quality.
 ---
 
 # Change retrieval or generation safely
@@ -26,4 +26,5 @@ description: Safe workflow for changing retrieval, fusion, chunking, reranking, 
 
 Accept a change only if held-out accuracy does not drop and latency p50 does not rise noticeably. Keep the
 measured defaults unless new data beats them: `RRF_LEXICAL_WEIGHT=0.3`, trigram off,
+`LEXICAL_PROVIDER=qdrant` with the `SparseEncoder` defaults (tune with `./scripts/eval-qa.sh tune-sparse`),
 `qwen/qwen3.5-35b-a3b`.

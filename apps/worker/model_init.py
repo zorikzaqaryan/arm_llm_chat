@@ -60,15 +60,24 @@ def provision_hf(settings: Any) -> dict[str, Any]:
         settings.embedding_model_revision,
         ["*.json", "*.safetensors", "sentencepiece.bpe.model", "1_Pooling/*", "README.md"],
     )
-    log.info("generator tokenizer %s@%s", settings.llm_tokenizer_repo, settings.llm_tokenizer_revision)
+    subfolder = settings.llm_tokenizer_subfolder or None
+    log.info("generator tokenizer %s@%s (%s)", settings.llm_tokenizer_repo, settings.llm_tokenizer_revision, subfolder)
     tok: dict[str, Any] = {
         "repo": settings.llm_tokenizer_repo,
         "revision": settings.llm_tokenizer_revision,
+        "subfolder": subfolder,
         "files": {},
     }
     for name in ("tokenizer.json", "tokenizer_config.json", "chat_template.jinja", "LICENSE"):
         try:
-            p = Path(hf_hub_download(settings.llm_tokenizer_repo, name, revision=settings.llm_tokenizer_revision))
+            p = Path(
+                hf_hub_download(
+                    settings.llm_tokenizer_repo,
+                    name,
+                    subfolder=None if name == "LICENSE" else subfolder,
+                    revision=settings.llm_tokenizer_revision,
+                )
+            )
             tok["files"][name] = _sha(p)
         except Exception as exc:
             if name in ("tokenizer.json",):

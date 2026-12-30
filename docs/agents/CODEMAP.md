@@ -445,11 +445,12 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `HaystackRagEngine` L366-525  
   methods: answer 456
 
-### `packages/adapters/hf_tokenizers.py` (118 lines): Pinned Hugging Face tokenizers (tokenizers + jinja2, no PyTorch).
-- class `HFEmbeddingTokenizer` L35-67  
-  methods: fingerprint 55, max_tokens 59, count 62
-- class `HFChatTemplateCounter` L74-117  
-  methods: fingerprint 106, render 109, count_messages 113, count_text 116
+### `packages/adapters/hf_tokenizers.py` (145 lines): Pinned Hugging Face tokenizers (tokenizers + jinja2, no PyTorch).
+- class `HFEmbeddingTokenizer` L38-70  
+  methods: fingerprint 58, max_tokens 62, count 65
+- def `compile_chat_template` L89-94
+- class `HFChatTemplateCounter` L97-144  
+  methods: fingerprint 133, render 136, count_messages 140, count_text 143
 
 ### `packages/adapters/llm.py` (220 lines): Generator adapters: native Ollama (default) and generic OpenAI-compatible.
 - class `OllamaChatModel` L31-131  
@@ -490,16 +491,16 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `HttpReranker` L21-39  
   methods: rank 27
 
-### `packages/adapters/settings.py` (254 lines): Validated runtime configuration (Pydantic Settings).
-- class `Settings` L33-247  
-  methods: available_input_tokens 209, max_upload_bytes 213, database_url 216, safe_summary 225
-- def `get_settings` L251-253
+### `packages/adapters/settings.py` (262 lines): Validated runtime configuration (Pydantic Settings).
+- class `Settings` L35-255  
+  methods: available_input_tokens 214, max_upload_bytes 218, database_url 221, safe_summary 230
+- def `get_settings` L259-261
 
-### `packages/adapters/wiring.py` (388 lines): Dependency wiring shared by the API, worker, dispatcher and CLI. Components are built lazily.
+### `packages/adapters/wiring.py` (393 lines): Dependency wiring shared by the API, worker, dispatcher and CLI. Components are built lazily.
 - def `prompts_dir` L17-25
-- class `Container` L28-375  
-  methods: engine 35, uow 41, redis 47, rate_limiter 53, generation_limiter 59, hasher 71, blobs 77, celery 83, job_queue 89, embedder 95, vectors 107, sparse_encoder 115, qdrant_lexical 121, lexical_store 130, lexical 135, processing 146, auth 162, authz 176, admin 182, documents 188, profiles 207, generator_counter 213, chat_model 220, reranker 238, prompts 247, rag 253, chat 287, extractor 312, embedding_tokenizer 330, chunker 343, job_runner 351
-- def `container` L382-387
+- class `Container` L28-380  
+  methods: engine 35, uow 41, redis 47, rate_limiter 53, generation_limiter 59, hasher 71, blobs 77, celery 83, job_queue 89, embedder 95, vectors 107, sparse_encoder 115, qdrant_lexical 121, lexical_store 130, lexical 135, processing 146, auth 162, authz 176, admin 182, documents 188, profiles 207, generator_counter 213, chat_model 225, reranker 243, prompts 252, rag 258, chat 292, extractor 317, embedding_tokenizer 335, chunker 348, job_runner 356
+- def `container` L387-392
 
 ## apps: Entrypoints: FastAPI, CLI, Celery worker, dispatcher, embedding/reranker services, Streamlit UI
 
@@ -626,11 +627,11 @@ Private names (`_x`) are omitted; tests are listed at the end.
 ### `apps/worker/dispatcher.py` (57 lines): Outbox dispatcher: publishes pending job events and schedules reconciliation.
 - def `main` L25-52
 
-### `apps/worker/model_init.py` (189 lines): One-shot model provisioning (`docker compose run --rm model-init`). Idempotent.
-- def `provision_hf` L55-84
-- def `provision_docling` L87-113
-- def `provision_ollama` L116-166
-- def `main` L169-184
+### `apps/worker/model_init.py` (198 lines): One-shot model provisioning (`docker compose run --rm model-init`). Idempotent.
+- def `provision_hf` L55-93
+- def `provision_docling` L96-122
+- def `provision_ollama` L125-175
+- def `main` L178-193
 
 ## evaluation: Evaluation harness (runner, Q&A generate/evaluate, retrieval sweep)
 
@@ -697,6 +698,7 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - `tests/security/test_access.py`: 23 tests
 - `tests/unit/test_agent_docs.py`: 4 tests
 - `tests/unit/test_blobstore.py`: 4 tests
+- `tests/unit/test_chat_template.py`: 1 tests
 - `tests/unit/test_chunking.py`: 8 tests
 - `tests/unit/test_extraction_and_lexical.py`: 6 tests
 - `tests/unit/test_import_boundaries.py`: 2 tests

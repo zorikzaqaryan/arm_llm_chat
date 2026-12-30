@@ -16,6 +16,8 @@ from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _CLOUD_TAG_MARKERS = (":cloud", "-cloud")
+# Relative path of plain segments; no leading "/", "." or "..".
+_REPO_SUBFOLDER = r"^([A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*)?$"
 
 
 def _load_file_env() -> None:
@@ -104,6 +106,9 @@ class Settings(BaseSettings):
     llm_openai_extra_body: dict[str, Any] = Field(default_factory=dict)
     llm_tokenizer_repo: str = "Qwen/Qwen3.5-9B"
     llm_tokenizer_revision: str = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    # Folder inside the tokenizer repo holding tokenizer.json + chat template ("" = repo root).
+    # Qwen4 keeps its Hugging Face-compatible tokenizer in "tokenizer-compat".
+    llm_tokenizer_subfolder: str = Field(default="", pattern=_REPO_SUBFOLDER)
     ollama_no_cloud: bool = True
     chat_max_concurrency_per_user: int = Field(default=1, ge=1, le=16)
     chat_queue_wait_seconds: float = Field(default=30, ge=0, le=600)
@@ -231,6 +236,9 @@ class Settings(BaseSettings):
             "llm_context_tokens": self.llm_context_tokens,
             "llm_max_output_tokens": self.llm_max_output_tokens,
             "llm_temperature": self.llm_temperature,
+            "llm_tokenizer_repo": self.llm_tokenizer_repo,
+            "llm_tokenizer_revision": self.llm_tokenizer_revision,
+            "llm_tokenizer_subfolder": self.llm_tokenizer_subfolder,
             "embedding_model": self.embedding_model,
             "embedding_model_revision": self.embedding_model_revision,
             "dense_top_k": self.dense_top_k,

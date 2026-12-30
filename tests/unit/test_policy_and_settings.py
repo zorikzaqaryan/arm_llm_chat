@@ -52,6 +52,8 @@ def test_empty_scope_means_no_documents():
         ("llm_max_output_tokens", 8000),
         ("rrf_lexical_weight", 1.5),
         ("lexical_provider", "opensearch"),
+        ("llm_tokenizer_subfolder", "../secrets"),
+        ("llm_tokenizer_subfolder", "/etc"),
     ],
 )
 def test_invalid_settings_fail_at_startup(field, value):
@@ -65,6 +67,8 @@ def test_default_settings_are_valid_and_budget_is_positive():
     assert "password" not in str(s.safe_summary()).lower()
     assert s.rrf_lexical_weight == 0.3 and s.lexical_trigram_enabled is False
     assert s.lexical_provider == "qdrant" and s.safe_summary()["lexical_provider"] == "qdrant"
+    assert s.llm_tokenizer_subfolder == "" and s.safe_summary()["llm_tokenizer_repo"] == "Qwen/Qwen3.5-9B"
+    assert Settings(llm_tokenizer_subfolder="tokenizer-compat").llm_tokenizer_subfolder == "tokenizer-compat"
 
 
 def test_secrets_are_not_in_repr():

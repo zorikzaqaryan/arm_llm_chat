@@ -214,7 +214,12 @@ class Container:
         from adapters.hf_tokenizers import HFChatTemplateCounter
 
         s = self.settings
-        return HFChatTemplateCounter(s.llm_tokenizer_repo, s.llm_tokenizer_revision, local_files_only=True)
+        return HFChatTemplateCounter(
+            s.llm_tokenizer_repo,
+            s.llm_tokenizer_revision,
+            subfolder=s.llm_tokenizer_subfolder,
+            local_files_only=True,
+        )
 
     @cached_property
     def chat_model(self) -> Any:

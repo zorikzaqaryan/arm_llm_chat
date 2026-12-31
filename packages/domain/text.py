@@ -9,8 +9,10 @@ Three representations are kept apart:
 
 from __future__ import annotations
 
+import hashlib
 import re
 import unicodedata
+from collections.abc import Iterable
 
 ARMENIAN_FULL_STOP = "\u0589"  # ։
 ARMENIAN_QUESTION = "\u055e"  # ՞ (placed on the stressed vowel, inside the word)
@@ -52,6 +54,13 @@ def lexical_text(text: str) -> str:
     text = retrieval_text(text).translate(_INTONATION).lower()
     text = text.replace(ECH_YIWN, "եվ").replace("եւ", "եվ")
     return text
+
+
+def text_sha256(parts: Iterable[str]) -> str | None:
+    """Content identity of a document: SHA-256 of its text without case, ligature, invisible-character and
+    whitespace differences. Punctuation and digits count. None when there is no text to compare."""
+    normalized = " ".join(lexical_text("\n".join(parts)).split())
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest() if normalized else None
 
 
 # Sentence boundary: Armenian full stop, or ASCII ':' / '?' / '!' / '…' followed by whitespace

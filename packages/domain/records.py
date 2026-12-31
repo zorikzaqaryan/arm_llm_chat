@@ -102,6 +102,8 @@ class VersionRecord:
     error_message: str | None
     created_at: datetime
     published_at: datetime | None
+    normalized_text_sha256: str | None = None
+    duplicate_of_document_id: UUID | None = None
 
 
 @dataclass(frozen=True, slots=True)

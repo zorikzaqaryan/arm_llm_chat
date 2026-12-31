@@ -1,0 +1,40 @@
+# OPTIONAL on Apple Silicon: embeddings run natively on the Mac GPU, ~27x faster than in Docker (measured
+# 2026-12-30: 32 passages in 1.2 s instead of 32.5 s; vectors and fingerprint identical). Meant for imports.
+# The `embedding` container becomes a plain TCP forwarder, so no other service changes.
+#   ./scripts/embed-host.sh start | stop       (used by: ./scripts/reimport-docs.sh --gpu)
+services:
+  embedding:
+    environment:
+      FORWARD_TO: ${EMBED_HOST_ADDR:-host.docker.internal}
+      FORWARD_PORT: ${EMBED_HOST_PORT:-8001}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks: [backend, hostaccess]
+    command:
+      - python
+      - -c
+      - |
+        import asyncio, os
+        HOST, PORT = os.environ["FORWARD_TO"], int(os.environ["FORWARD_PORT"])
+        async def pump(reader, writer):
+            try:
+                while data := await reader.read(65536):
+                    writer.write(data)
+                    await writer.drain()
+            except OSError:
+                pass
+            finally:
+                writer.close()
+        async def serve(reader, writer):
+            try:
+                up_reader, up_writer = await asyncio.open_connection(HOST, PORT)
+            except OSError:
+                writer.close()
+                return
+            await asyncio.gather(pump(reader, up_writer), pump(up_reader, writer))
+        async def main():
+            async with await asyncio.start_server(serve, "0.0.0.0", 8001) as server:
+                await server.serve_forever()
+        asyncio.run(main())
+
+networks:
+  hostaccess: {}

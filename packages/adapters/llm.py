@@ -202,6 +202,9 @@ class OpenAICompatibleChatModel:
         except httpx.HTTPError as exc:
             raise _unavailable("inference_unavailable") from exc
         if resp.status_code >= 400:
+            # 402 = no credit, 429 = rate limit; the body may echo the prompt, so it is not logged.
+            retry_after = resp.headers.get("retry-after")
+            log.warning("llm provider error status=%s retry_after=%s", resp.status_code, retry_after)
             raise _unavailable("inference_error")
         data = resp.json()
         choice = (data.get("choices") or [{}])[0]

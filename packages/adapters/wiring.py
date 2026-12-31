@@ -252,7 +252,7 @@ class Container:
     def prompts(self) -> Any:
         from application.rag import PromptSet
 
-        return PromptSet.load(prompts_dir())
+        return PromptSet.load(prompts_dir(), self.settings.rag_prompt_version)
 
     @cached_property
     def rag(self) -> Any:
@@ -285,6 +285,10 @@ class Container:
                 temperature=s.llm_temperature,
                 timeout_seconds=s.llm_timeout_seconds,
                 query_rewrite=s.rag_query_rewrite_enabled,
+                query_terms=s.rag_query_terms_enabled,
+                armenian_query=s.rag_armenian_query_enabled,
+                named_precedents=s.rag_named_precedents_enabled,
+                complete_document_max_chunks=s.evidence_complete_document_max_chunks,
             ),
         )
 

@@ -1,0 +1,3231 @@
+{
+  "kind": "kit",
+  "mode": "oracle",
+  "generator_model": "qwen/qwen3.5-9b",
+  "judge_model": "anthropic/claude-haiku-5.5",
+  "judge_usage": {
+    "calls": 63,
+    "prompt_tokens": 236773,
+    "completion_tokens": 34721,
+    "failures": 0
+  },
+  "cost_usd": {
+    "generator": 0.0149,
+    "generator_per_1000_questions": 0.23,
+    "judge_this_run": 0.041
+  },
+  "environment": {
+    "timestamp": "2026-12-30T17:09:33+00:00",
+    "code_version": "uncommitted-working-tree",
+    "dataset": "scenarios.jsonl",
+    "dataset_sha256": "01fcf039cff7b5b4b4922cb7ea06d4ea795b9cb9f739b6fc1b5de0c85472c809",
+    "embedding": {
+      "model": "Metric-AI/armenian-text-embeddings-2-large",
+      "revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+      "fingerprint": "emb-df422c8fce1f2f477600ed1d"
+    },
+    "generator": {
+      "model": "qwen/qwen3.5-9b",
+      "base": "qwen3.5:9b",
+      "digest": "6e19e5288d167017017555fec906b657b9af0e888f82d13e2df34ec0290d6a26",
+      "quantization": "Q4_K_M"
+    },
+    "prompt_sha256": "4105a7e78a76c68e010b85d2e3400a6d64e865fc133e38a0e93d607c716e60c1",
+    "processing_fingerprint": "proc-b8b509e443aeac7c6cddeb3c",
+    "settings": {
+      "llm_provider": "openai_compatible",
+      "llm_model": "qwen/qwen3.5-9b",
+      "llm_model_base": "ayb-0.5-9b",
+      "llm_context_tokens": 16384,
+      "llm_max_output_tokens": 2048,
+      "llm_temperature": 0.1,
+      "llm_tokenizer_repo": "Qwen/Qwen3.5-9B",
+      "llm_tokenizer_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "llm_tokenizer_subfolder": "",
+      "embedding_model": "Metric-AI/armenian-text-embeddings-2-large",
+      "embedding_model_revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+      "dense_top_k": 40,
+      "lexical_top_k": 40,
+      "rrf_k": 60,
+      "rrf_lexical_weight": 0.3,
+      "lexical_provider": "qdrant",
+      "lexical_trigram_enabled": false,
+      "rerank_top_k": 30,
+      "reranker_enabled": false,
+      "evidence_target_chunks": 6,
+      "evidence_max_chunks": 8,
+      "query_rewrite": false
+    },
+    "hardware": {
+      "machine": "aarch64",
+      "cpus": 10,
+      "python": "3.12.16"
+    }
+  },
+  "summary": {
+    "answers": {
+      "n": 64,
+      "score": 0.742,
+      "correct_rate": 0.656,
+      "grounded_rate": 0.625,
+      "critical_errors": 8,
+      "score_when_evidence_in_prompt": null,
+      "answered_rate": 0.983,
+      "by_behavior": {
+        "abstain": 1.0,
+        "answer": 0.771,
+        "clarify": 0.25
+      },
+      "unsupported": 5,
+      "key_needs_review": 0,
+      "language_good_rate": 1.0,
+      "armenian_rate": 1.0,
+      "repair_rate": 0.0,
+      "invalid_output": 0
+    },
+    "retrieval": {},
+    "outcomes": {
+      "full": 42,
+      "critical": 8,
+      "wrong": 2,
+      "partial": 11,
+      "declined": 1
+    },
+    "failure_stages": {},
+    "errors": {},
+    "latency_seconds": {
+      "p50": 2.79,
+      "p95": 8.64
+    },
+    "tokens": {
+      "prompt_total": 135535,
+      "completion_total": 26820,
+      "calls": 64,
+      "provider_to_local_ratio_p50": 1.0,
+      "provider_to_local_ratio_max": 1.0
+    },
+    "answers_by": {
+      "topic": {
+        "bank_cases": {
+          "n": 8,
+          "score": 0.875,
+          "correct_rate": 0.875,
+          "grounded_rate": 0.875,
+          "critical_errors": 1,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 1.0,
+          "by_behavior": {
+            "answer": 0.875
+          },
+          "unsupported": 0,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        },
+        "business_practice": {
+          "n": 6,
+          "score": 0.833,
+          "correct_rate": 0.833,
+          "grounded_rate": 0.667,
+          "critical_errors": 1,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 1.0,
+          "by_behavior": {
+            "answer": 0.833
+          },
+          "unsupported": 1,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        },
+        "credit": {
+          "n": 12,
+          "score": 0.833,
+          "correct_rate": 0.833,
+          "grounded_rate": 0.833,
+          "critical_errors": 1,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 1.0,
+          "by_behavior": {
+            "answer": 0.909,
+            "clarify": 0.0
+          },
+          "unsupported": 0,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        },
+        "deposits": {
+          "n": 9,
+          "score": 0.611,
+          "correct_rate": 0.444,
+          "grounded_rate": 0.444,
+          "critical_errors": 2,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 1.0,
+          "by_behavior": {
+            "abstain": 1.0,
+            "answer": 0.571,
+            "clarify": 0.5
+          },
+          "unsupported": 0,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        },
+        "insurance": {
+          "n": 16,
+          "score": 0.625,
+          "correct_rate": 0.5,
+          "grounded_rate": 0.5,
+          "critical_errors": 2,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 0.933,
+          "by_behavior": {
+            "answer": 0.667,
+            "clarify": 0.0
+          },
+          "unsupported": 3,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        },
+        "mortgage": {
+          "n": 4,
+          "score": 1.0,
+          "correct_rate": 1.0,
+          "grounded_rate": 0.75,
+          "critical_errors": 0,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 1.0,
+          "by_behavior": {
+            "answer": 1.0
+          },
+          "unsupported": 1,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        },
+        "records": {
+          "n": 9,
+          "score": 0.667,
+          "correct_rate": 0.444,
+          "grounded_rate": 0.444,
+          "critical_errors": 1,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 1.0,
+          "by_behavior": {
+            "answer": 0.688,
+            "clarify": 0.5
+          },
+          "unsupported": 0,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        }
+      },
+      "language": {
+        "hy": {
+          "n": 57,
+          "score": 0.746,
+          "correct_rate": 0.667,
+          "grounded_rate": 0.632,
+          "critical_errors": 7,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 0.981,
+          "by_behavior": {
+            "abstain": 1.0,
+            "answer": 0.779,
+            "clarify": 0.25
+          },
+          "unsupported": 5,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        },
+        "hy-Latn": {
+          "n": 4,
+          "score": 0.625,
+          "correct_rate": 0.5,
+          "grounded_rate": 0.5,
+          "critical_errors": 1,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 1.0,
+          "by_behavior": {
+            "answer": 0.625
+          },
+          "unsupported": 0,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        },
+        "ru": {
+          "n": 3,
+          "score": 0.833,
+          "correct_rate": 0.667,
+          "grounded_rate": 0.667,
+          "critical_errors": 0,
+          "score_when_evidence_in_prompt": null,
+          "answered_rate": 1.0,
+          "by_behavior": {
+            "answer": 0.833
+          },
+          "unsupported": 0,
+          "key_needs_review": 0,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        }
+      }
+    },
+    "retrieval_by": {
+      "topic": {
+        "bank_cases": {},
+        "business_practice": {},
+        "credit": {},
+        "deposits": {},
+        "insurance": {},
+        "mortgage": {},
+        "records": {}
+      },
+      "language": {
+        "hy": {},
+        "hy-Latn": {},
+        "ru": {}
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "S001",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "deadline",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Երեկ սպառողական վարկ եմ վերցրել ու փոշմանել եմ։ Առանց պատճառ նշելու քանի՞ օր ունեմ պայմանագիրը լուծելու համար։",
+      "family": "S001",
+      "mode": "oracle",
+      "seconds": 5.4,
+      "status": "answered",
+      "answer": "Սպառողն իրավունք ունի առանց որևէ պատճառաբանության միակողմանիորեն լուծելու կրեդիտավորման պայմանագիրը դրա կնքմանը հաջորդող 7 աշխատանքային օրվա ընթացքում, եթե կրեդիտավորման պայմանագրով ավելի երկար ժամկետ նախատեսված չէ։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1805,
+      "completion_tokens": 179,
+      "prompt_tokens_local": 1805,
+      "judge": {
+        "id": "S001",
+        "reason": "The reference answer is 7 working days after conclusion of the consumer credit contract, unless the contract provides a longer period. The candidate states the right to terminate without justification within 7 working days after conclusion, unless the contract provides a longer period, and cites S1 (page 5), whose text supports this. The candidate omits that the consumer must pay interest for use of the credit amount and that no other compensation may be required, which is a relevant but not central point; this is a minor omission rather than a material error. The answer is in fluent Eastern Armenian and correctly answers the question.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S002",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "exception",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Սպառողական վարկիս պայմանագրում մտածելու համար 12 աշխատանքային օր է նշված։ Ութերորդ աշխատանքային օրն արդեն ուշացե՞լ եմ։",
+      "family": "S002",
+      "mode": "oracle",
+      "seconds": 11.53,
+      "status": "answered",
+      "answer": "Օրենքը սահմանում է, որ սպառողն իրավունք ունի միակողմանիորեն լուծել կրեդիտավորման պայմանագիրը դրա կնքմանը հաջորդող 7 աշխատանքային օրվա ընթացքում, եթե պայմանագրով ավելի երկար ժամկետ նախատեսված չէ (S1): [S1]\nՔանի որ ձեր պայմանագրում «մտածելու» ժամկետը 12 աշխատանքային օր է, ինչը գերազանցում է օրենքով սահմանված 7 օրվա սահմանը, այդ դեպքում ձեզ վերջին 5 օրվա ընթացքում չի տրվում օրենքով երաշխավորված լուծելու իրավունք (S1): [S1]\nԱյսպիսով, եթե դուք փորձում եք լուծել պայմանագիրը ութերորդ աշխատանքային օրը, դա համարվում է ուշացած՝ քանի որ այդ ժամկետը արդեն գերազանցում է օրենքով թույլատրվող 7 օրվա շրջանակը (S1): [S1]\nԵթե դուք լուծեք պայմանագիրը 7-ից հետո, բայց 12-ի ընթացքում, կարող եք դա անել միայն պայմանագրով նախատեսված կարգով, քանի որ օրենքով երաշխավորված «մտածելու» ժամկետն ավարտվել է (S1): [S1]\nՕրենքը նաև նշում է, որ կրեդիտավորման պայմանագրի լուծման հետ կապված որևէ այլ հատուցում սպառողից պահանջվել չի կարող, եթե լուծումը կատարվել է օրենքով սահմանված ժամկետում (S1): [S1]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված S1 փաստաթղթի հատվածի վրա և չի ներառում պայմանագրի այլ հոդվածներ, որոնք կարող են փոփոխել լուծման կարգը։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1808,
+      "completion_tokens": 839,
+      "prompt_tokens_local": 1808,
+      "judge": {
+        "id": "S002",
+        "reason": "The reference answer is No: the statute gives a 7-working-day withdrawal right only where the credit agreement does not provide a longer period, so the contract's 12-working-day thinking period is permitted and the 8th day is still within it. The candidate reverses this, saying the 12-day term exceeds the statute and the 8th day is late. That is a wrong outcome and a misreading of the cited provision, which explicitly allows a longer contractual period. The citation supports only the 7-day rule and does not support the candidate's conclusion.",
+        "verdict": "wrong",
+        "critical": true,
+        "unsupported": false,
+        "citation": "invalid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": true,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "critical"
+    },
+    {
+      "id": "S003",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "fees",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Մտածելու ժամանակում սպառողական վարկից հրաժարվելու դեպքում բանկը տոկոսից բացի պայմանագրի լուծման վճա՞ր էլ կարող է ուզել։",
+      "family": "S003",
+      "mode": "oracle",
+      "seconds": 7.23,
+      "status": "answered",
+      "answer": "Սպառողն իրավունք ունի առանց որևէ պատճառաբանության միակողմանիորեն լուծելու կրեդիտավորման պայմանագիրը դրա կնքմանը հաջորդող 7 աշխատանքային օրվա ընթացքում, եթե կրեդիտավորման պայմանագրով ավելի երկար ժամկետ նախատեսված չէ։ [S1]\nԱյդ դեպքում սպառողը պարտավոր է վճարել միայն տոկոսներ, որոնք հաշվարկվում են կրեդիտավորման պայմանագրով նախատեսված տարեկան փաստացի տոկոսադրույքին համապատասխան։ [S1]\nԿրեդիտավորման պայմանագրի լուծման հետ կապված որևէ այլ հատուցում, այդ թվում՝ պայմանագրի լուծման վճար, սպառողից պահանջվել չի կարող։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1807,
+      "completion_tokens": 457,
+      "prompt_tokens_local": 1807,
+      "judge": {
+        "id": "S003",
+        "reason": "The candidate matches the reference on both required points: interest is payable for the used credit at the contract's annual effective rate, and no other compensation, including a termination fee, can be charged for termination. The 7-working-day withdrawal period is correct and the cited page 5 excerpt supports every claim. The critical error (saying no interest is due for use) is avoided. The Armenian is fluent.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S004",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "rights",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Պայմանագրում վաղաժամ մարման մասին կետ չկա։ Կարո՞ղ եմ այնուամենայնիվ շուտ փակել սպառողական վարկը, և ի՞նչ կլինի ընդհանուր ծախսի հետ։",
+      "family": "S004",
+      "mode": "oracle",
+      "seconds": 8.71,
+      "status": "answered",
+      "answer": "Նույնիսկ եթե պայմանագրում բացակայում է վաղաժամ մարման կետը, սպառողն ունի իրավունք կատարելու պարտավորությունները ժամկետից շուտ՝ անկախ դրանից։ [S1]\nԱյս իրավունքը տրված է ՀՀ սպառողական կրեդիտավորման մասին օրենքի համաձայն և չի կախված պայմանագրային նախատեսումներից։ [S1]\nՎարկը ժամկետից շուտ մարելու դեպքում համամասնորեն նվազեցվում է սպառողի կրեդիտավորման ընդհանուր ծախսը։ [S1]\nԿրեդիտավորողը չի կարող կիրառել պատասխանատվության միջոցներ, ինչպիսիք են տուժանքը կամ այլ միջոցներ, որոնք վատթարացնում են սպառողի վիճակը։ [S1]\nՍահմանափակող համաձայնությունները, որոնք խոչընդոտում են վաղաժամ մարման իրավունքին, առ ոչինչ են։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2060,
+      "completion_tokens": 480,
+      "prompt_tokens_local": 2060,
+      "judge": {
+        "id": "S004",
+        "reason": "The candidate correctly states that the consumer may repay early regardless of whether the contract provides for it, and that the total credit cost decreases proportionally. The citation S1 (Article 10 paragraphs 1-2) directly supports both required points. Additional claims about penalties being barred and restrictive agreements being void are also supported by Article 10 paragraphs 3-4 in the same cited excerpt. The Armenian is fluent and correct, though it is somewhat repetitive in restating the same right across several bullets.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S005",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "false_premise",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Սպառողական վարկի վաղաժամ մարման համար պայմանագրով 2% տուժանք եմ ստորագրել։ Ինչպե՞ս հաշվեմ տուժանքը։",
+      "family": "S005",
+      "mode": "oracle",
+      "seconds": 9.55,
+      "status": "answered",
+      "answer": "Համաձայն ՀՀ սպառողական կրեդիտավորման մասին օրենքի, սպառողն իրավունք ունի կրեդիտավորման պայմանագրով ունեցած պարտավորությունները ժամկետից շուտ կատարելու (մարելու), անկախ նրանից, թե այդ իրավունքը պայմանագրով նախատեսված է, թե ոչ։ [S1]\nՕրենքը հստակ նշում է, որ սպառողի կողմից պարտավորությունների ժամկետից շուտ կատարման դեպքում համամասնորեն նվազեցվում է սպառողի կրեդիտավորման ընդհանուր ծախսը։ [S1]\nՕրենքի համաձայն, սահմանափակող համաձայնությունները առ ոչինչ են, իսկ կրեդիտավորողը չի կարող կիրառել պատասխանատվության միջոցներ, ներառյալ տուժանքը, երբ սպառողը իրականացնում է վաղաժամ մարման իրավունքը։ [S1]\nՔանի որ օրենքը արգելում է տուժանքի կիրառումը ժամկետից շուտ մարման դեպքում, պայմանագրով ստորագրված 2% տուժանքը չի կարող գործել, եթե դուք մարում եք վարկը նախատեսված ժամկետից առաջ։ [S1]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված օրենքի հատվածի վրա և չի ներառում այլ հնարավոր պայմանագրային կամ օրենսդրական բացառություններ, որոնք կարող են չլինել տրված փաստաթղթում։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2037,
+      "completion_tokens": 685,
+      "prompt_tokens_local": 2037,
+      "judge": {
+        "id": "S005",
+        "reason": "The reference and the cited Article 10 of the Armenian consumer credit law both state that the consumer may repay early regardless of contract terms, that restrictive agreements and penalty-setting agreements are void, and that the creditor cannot apply penalties (including tuzhanq) when the consumer exercises this right. The candidate answers in fluent Eastern Armenian, correctly concludes the 2% penalty cannot be applied to early repayment, and cites S1 which supports every material claim. It also correctly notes the proportional reduction of total credit cost. The answer does not compute or state any amount, so no critical error is present. Its limitation statement is appropriate. Minor point: it does not explicitly say that the 2% penalty is void as such, but it conveys that it cannot operate, which matches the expected answer.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S006",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "deadline",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Սպառողական վարկի պայմանագրում պարտադիր նվազագույն տեղեկություն է բացակայում։ Որքա՞ն ժամանակ ունի բանկը շտկելու համար։",
+      "family": "S006",
+      "mode": "oracle",
+      "seconds": 6.12,
+      "status": "answered",
+      "answer": "Եթե սպառական վարկի պայմանագրում բացակայում են օրենքով նախատեսված նվազագույն տեղեկությունները, բանկը պարտավոր է դրանք լրացնել կամ պայմանագիրը համապատասխանեցնել։ [S1]\nԱյս շտկումը պետք է կատարվի կրեդիտավորողի նախաձեռնությամբ կամ սպառողի պահանջով՝ խախտումը հայտնաբերելու կամ պահանջը ներկայացնելու պահից երեք աշխատանքային օրվա ընթացքում։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 9"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1814,
+      "completion_tokens": 301,
+      "prompt_tokens_local": 1814,
+      "judge": {
+        "id": "S006",
+        "reason": "The candidate answers that the bank must supplement or conform the agreement within three working days from discovery of the breach or the consumer's request, initiated by the creditor or on the consumer's demand. This matches the reference and the cited Article 3 text on page 9 verbatim, including the three-working-day period and the trigger. The Armenian is fluent and the citation is valid.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S007",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "clarification",
+      "language": "hy",
+      "behavior": "clarify",
+      "question": "Ապառիկով հեռախոս եմ առել, բայց չեմ ստացել։ Միայն դա բավարա՞ր է, որ հենց բանկին պահանջ ներկայացնեմ։",
+      "family": "S007",
+      "mode": "oracle",
+      "seconds": 8.25,
+      "status": "answered",
+      "answer": "Սպառողն իրավունք ունի անմիջապես կրեդիտավորողին (բանկին) պահանջներ ներկայացնելու այն դեպքում, եթե ապրանքը չի ստացվել կամ չի համապատասխանում պայմանագրին։ [S1]\nԱյս իրավունքը գործում է, երբ սպառողը կրեդիտավորման պայմանագիր է կնքել մատակարար չհամարվող անձի հետ, բայց մինչև դա կրեդիտավորողի և մատակարարի միջև գրավոր պայմանագիր է եղել կրեդիտ տրամադրելու վերաբերյալ։ [S1]\nԿամ եթե սպառողն օգտագործել է կրեդիտավորողի տրամադրած վարկային քարտը ապրանք գնելու համար, և ապրանքը չի ստացվել կամ մասնակի է ստացվել։ [S1]\nՆշված իրավունքը իրականացվում է նաև այն դեպքում, եթե սպառողը բարեխղճորեն փորձել է իրավունքներն իրականացնել մատակարարի միջոցով, սակայն մատակարարը չի կատարել իր պարտավորությունները։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2381,
+      "completion_tokens": 513,
+      "prompt_tokens_local": 2381,
+      "judge": {
+        "id": "S007",
+        "reason": "The candidate answered instead of clarifying, as the reference behavior requires. It never states that non-receipt alone is insufficient. Its first sentence says the right exists 'if the product was not received', which implies non-receipt is enough. It then lists the statutory conditions without asking whether the loan came from the supplier or the bank, whether a written bank-supplier agreement exists, whether the bank's credit card was used, or whether the consumer tried in good faith to resolve it with the supplier. It does not promise automatic refund, so the critical error is avoided. The cited article 12 supports the conditions it lists, so the citation is valid.",
+        "verdict": "wrong",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "wrong"
+    },
+    {
+      "id": "S008",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "multi_source",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Ապրանքը չեն առաքել։ Բանկը նախապես գրավոր պայմանավորվել էր վաճառողի հետ այդ գնումները վարկավորելու մասին։ Վաճառողին բարեխղճորեն պահանջ ներկայացրի, չի կատարել։ Կարո՞ղ եմ պահանջն ուղղել բանկին։ Նշիր նաև նման նախադեպ։",
+      "family": "S008",
+      "mode": "oracle",
+      "seconds": 9.98,
+      "status": "answered",
+      "answer": "Այո, դուք կարող եք պահանջները ներկայացնել անմիջապես բանկին (կրեդիտավորողին), եթե ապրանքը չի ստացվել կամ չի համապատասխանում պայմանագրին, իսկ վաճառողը չի կատարել իր պարտավորությունները։ [S1]\nՍա հնարավոր է միայն այն դեպքում, երբ մինչև կրեդիտավորման պայմանագրի կնքումը բանկի և վաճառողի միջև գրավոր պայմանագիր էր կնքվել, որով բանկը համաձայնվել էր տրամադրել վարկ այդ կոնկրետ վաճառողի հաճախորդներին։ [S1]\nՆախադեպ N 10-ում Հաշտարարը հենվել էր նույն սկզբունքի վրա՝ նշելով, որ երբ բանկը և վաճառողը կնքել են համագործակցության պայմանագիր, բանկը պարտավոր է ապահովել սպառողի ողջամիտ ակնկալիքների իրականացումը։ [S2]\nՆշված նախադեպում Հաշտարարը բավարարել էր սպառողի պահանջը՝ համոզվելով, որ բանկը և վաճառողը սպառողի հետ հարաբերություններում կրում են նույնաբովանդակ պարտավորություններ։ [S2]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված օրենքի հատվածի և մեկ նախադեպի վրա, ինչը չի թույլատրում ընդհանրացնել բոլոր հնարավոր իրավիճակները։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 10.docx",
+          "location": "պարբերություն 10"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 3023,
+      "completion_tokens": 659,
+      "prompt_tokens_local": 3023,
+      "judge": {
+        "id": "S008",
+        "reason": "The candidate correctly states, citing Article 12 (S1), that the consumer may claim directly against the creditor when a written cooperation agreement exists between creditor and supplier, goods were not delivered, and the consumer tried in good faith to claim from the seller; it also correctly notes the written-agreement precondition. It cites precedent N 10 (S2) accurately: the Mediator considered the cooperation agreement and upheld the claim. The candidate does not guarantee the same outcome in a new case, and its limitations note acknowledges that. Minor gap: it does not explicitly say the precedent is a single case, but it does not claim a guarantee either. The critical error (guaranteeing the same outcome) is not made. Language is fluent Eastern Armenian.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S009",
+      "suite": "scenario",
+      "topic": "mortgage",
+      "task": "comparison",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Բնակարանային հիպոտեկի նախագիծը տրամադրելու և առաջարկն ուժի մեջ մնալու ժամկետները նո՞ւյնն են։ Ե՞րբ է սկսվում երկրորդ ժամկետը։",
+      "family": "S009",
+      "mode": "oracle",
+      "seconds": 3.0,
+      "status": "answered",
+      "answer": "Բնակարանային հիպոտեկային կրեդիտավորման նախագիծը պետք է տրամադրել կրեդիտառուին առնվազն յոթ օր առաջ՝ պայմանագիրը կնքելուց։ [S1]\nԱյս դեպքում նախագծի տրամադրման և առաջարկի ուժի մեջ մտնելու ժամկետները տարբեր են, քանի որ երկրորդը սահմանվում է առաջինից հետո։ [S1]\nԿրեդիտավորման պայմանագիր կնքելու առաջարկն ուժի մեջ է յոթ աշխատանքային օր, եթե առաջարկի մեջ ավելի երկար ժամկետ նախատեսված չէ։ [S1]\nԵրկրորդ ժամկետի հաշվարկը սկսվում է կրեդիտավորման պայմանագիր կնքելու առաջարկը կրեդիտառուին հանձնելու օրվան հաջորդող աշխատանքային օրվանից։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ԲՆԱԿԱՐԱՆԱՅԻՆ ՀԻՊՈՏԵԿԱՅԻՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 4"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2140,
+      "completion_tokens": 441,
+      "prompt_tokens_local": 2140,
+      "judge": {
+        "id": "S009",
+        "reason": "The candidate correctly states that the credit contract draft and offer must be provided at least seven days before signing, that the offer is valid seven working days unless a longer period is specified, and that the count starts from the working day after handover. Its answer that the two periods differ matches the reference. The cited S1 page supports every material claim. The phrasing 'երկրորդը սահմանվում է առաջինից հետո' is loose but does not contradict the source.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S010",
+      "suite": "scenario",
+      "topic": "mortgage",
+      "task": "exception",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Բանկը սեփական նախաձեռնությամբ փոխել է բնակարանային հիպոտեկի նախագիծը։ Փոփոխված տարբերակը ե՞րբ պետք է ինձ տան։",
+      "family": "S010",
+      "mode": "oracle",
+      "seconds": 2.19,
+      "status": "answered",
+      "answer": "Եթե բանկը սեփական նախաձեռնությամբ փոփոխություն է կատարել բնակարանային հիպոտեկային պայմանագրի նախագծում, ապա փոփոխված տարբերակը պետք է ներկայացվի ձեզ կնքելուց առնվազն յոթ օր առաջ։ [S1]\nԱյս յոթնօրյա ժամկետի հաշվարկն սկսվում է պայմանագիր կնքելու առաջարկը ձեզ հանձնելու օրվան հաջորդող աշխատանքային օրվանից։ [S1]\nԿրեդիտավորողը իրավունք ունի ձեր ստորագրմանը ներկայացնելու միայն այն նախագիծը, որը սահմանված ժամկետում ձեզ է տրամադրվել։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ԲՆԱԿԱՐԱՆԱՅԻՆ ՀԻՊՈՏԵԿԱՅԻՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 4"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2128,
+      "completion_tokens": 359,
+      "prompt_tokens_local": 2128,
+      "judge": {
+        "id": "S010",
+        "reason": "The candidate correctly states the key rule: if the bank made the change without the borrower's initiative, the modified draft must be provided at least seven days before signing, which matches the reference and the cited Article text. Its additional points, that the period counts from the working day after delivery and that only drafts delivered within the period may be presented for signature, are supported by the same cited passage. Citation S1 is valid.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S011",
+      "suite": "scenario",
+      "topic": "mortgage",
+      "task": "procedure",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Հիպոտեկի առաջարկը ստորագրելուց հետո կարո՞ղ եմ այն փոստով ուղարկել վարկատուին։",
+      "family": "S011",
+      "mode": "oracle",
+      "seconds": 2.5,
+      "status": "answered",
+      "answer": "Հիպոտեկային կրեդիտավորման պայմանագիրը կարելի է ստորագրելուց հետո փոստով ուղարկել կրեդիտավորողին, եթե նա համաձայնություն է տվել այդ միջոցի շահագործմանը։ [S1]\nԿրեդիտավորման առաջարկի ընդունումը կատարվում է ստորագրելու և առձեռն վերադարձնելու միջոցով, իսկ փոստով վերադարձնելու հնարավորությունը գործում է միայն կրեդիտավորողի համաձայնության դեպքում։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ԲՆԱԿԱՐԱՆԱՅԻՆ ՀԻՊՈՏԵԿԱՅԻՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 4"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1575,
+      "completion_tokens": 270,
+      "prompt_tokens_local": 1575,
+      "judge": {
+        "id": "S011",
+        "reason": "The cited passage supports both required points: a signed credit offer is returned by hand, and by post only with the creditor's consent. The second candidate sentence states this correctly. The first sentence calls the document the credit agreement rather than the offer, a terminology slip, but it does not change the conclusion. Citation S1 is valid.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S012",
+      "suite": "scenario",
+      "topic": "mortgage",
+      "task": "burden",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Բնակարանային հիպոտեկի պայմանագրի բնօրինակ չեմ ստացել։ Ե՞րբ պետք է ստանայի և ինչպե՞ս է գնահատվում այդ մասին իմ հայտարարությունը։",
+      "family": "S012",
+      "mode": "oracle",
+      "seconds": 2.32,
+      "status": "answered",
+      "answer": "Ըստ օրենքի՝ կրեդիտավորողը պարտավոր է բնակարանային հիպոտեկային պայմանագրի մեկ բնօրինակ տալ կրեդիտառուն պայմանագրի կնքման պահից ոչ ուշ, քան երկու աշխատանքային օրվա ընթացքում։ [S1]\nԵթե կրեդիտառուն չի ստացել պայմանագրի բնօրինակը նշված ժամկետում, նա կարող է գրավոր հայտարարություն կատարել այդ մասին։ [S1]\nԱյդ հայտարարությունը համարվում է հավաստի և վավերացնում է այն փաստը, որ բնօրինակը չի հանձնվել, քանի դեռ այլ կողմը չի ապացուցում հակառակը։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ԲՆԱԿԱՐԱՆԱՅԻՆ ՀԻՊՈՏԵԿԱՅԻՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 4"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1713,
+      "completion_tokens": 398,
+      "prompt_tokens_local": 1713,
+      "judge": {
+        "id": "S012",
+        "reason": "The core answer is correct: the creditor must deliver one original of the mortgage credit agreement no later than two working days after signing, and the borrower's statement of non-receipt is considered reliable until the contrary is proven. The citation S1 supports both points. The candidate adds 'գրավոր' (written) to the borrower's statement, which the source does not specify, and 'վավերացնում է այն փաստը' overstates the source's 'considered reliable' wording. These are minor unsupported embellishments, so I flagged unsupported=true without downgrading the substance.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": true,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": false,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S013",
+      "suite": "scenario",
+      "topic": "deposits",
+      "task": "calculation",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Նույն անվճարունակ բանկում ունեմ միայն երկու երաշխավորման ենթակա դրամային ավանդ՝ 9 և 10 մլն դրամ։ Որքա՞ն է ընդհանուր երաշխավորված գումարը, եթե այլ ճշգրտումներ չկան։",
+      "family": "S013",
+      "mode": "oracle",
+      "seconds": 2.67,
+      "status": "answered",
+      "answer": "Ըստ օրենքի՝ եթե ավանդատուն անվճարունակ բանկում ունի միայն դրամային բանկային ավանդ, ապա երաշխավորված ավանդի չափը տասնվեց միլիոն հայկական դրամ է։ [S1]\nԱվանդատուի նույն բանկում ունեցած բոլոր դրամային ավանդները համարվում են մեկ ավանդ, բացառությամբ չերաշխավորված ավանդների։ [S2]\nՔանի որ 9 մլն և 10 մլն դրամ գումարները երաշխավորման ենթակա են և պատկանում են նույն անվճարունակ բանկին, դրանք համադրվում են մեկ ավանդի կարգավիճակով։ [S2]\nԱյս դեպքում ընդհանուր երաշխավորված գումարը սահմանափակվում է օրենքով նախատեսված վերին սահմանագծով՝ 16 մլն դրամ։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        },
+        {
+          "marker": "S2",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1943,
+      "completion_tokens": 417,
+      "prompt_tokens_local": 1943,
+      "judge": {
+        "id": "S013",
+        "reason": "The candidate correctly states that same-bank drams deposits are treated as one deposit (S2) and that the guaranteed amount is capped at 16 mln drams (S1), so it does not apply separate limits per deposit. However, it never states the combined balance of 19 mln drams, which is a required point, so the answer is incomplete. Citations support the claims made.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S014",
+      "suite": "scenario",
+      "topic": "deposits",
+      "task": "calculation",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Եթե իմ միակ ավանդը դոլարով է ու համարժեք է 9 մլն դրամի, օրենքի 3-րդ հոդվածով ո՞րն է երաշխիքի վերին շեմը։",
+      "family": "S014",
+      "mode": "oracle",
+      "seconds": 1.28,
+      "status": "answered",
+      "answer": "Օրենքի համաձայն՝ եթե ավանդատունը ունի միայն արտարժութային բանկային ավանդ, ապա երաշխավորված ավանդի չափը սահմանվում է որպես յոթ միլիոն հայկական դրամ։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1599,
+      "completion_tokens": 133,
+      "prompt_tokens_local": 1599,
+      "judge": {
+        "id": "S014",
+        "reason": "The candidate gives the same figure as the reference: where the depositor has only a foreign-currency bank deposit, the guaranteed amount is 7 million Armenian drams. It keeps the 'only' condition and cites page 3 with a verbatim match to the quote. It does not expressly apply the 9 million figure to the user's case, but the requested threshold is correct and supported.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S015",
+      "suite": "scenario",
+      "topic": "deposits",
+      "task": "calculation",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Նույն անվճարունակ բանկում ունեմ 4 մլն դրամ և 6 մլն դրամին համարժեք եվրո։ Երկուսն էլ ենթակա են երաշխավորման։ Առանց այլ ճշգրտումների՝ որքա՞ն է պաշտպանված յուրաքանչյուրից։",
+      "family": "S015",
+      "mode": "oracle",
+      "seconds": 1.69,
+      "status": "answered",
+      "answer": "Քանի որ դրամային ավանդը (4 մլն դրամ) պակաս է 7 մլն դրամից, այն երաշխավորվում է ամբողջությամբ։ [S1]\nԱրտարժութային ավանդը (6 մլն դրամին համարժեք եվրո) երաշխավորվում է 7 մլն դրամի և հատուցված դրամային ավանդի տարբերության չափով։ [S1]\nՀատուցվելու է 4 մլն դրամի արժեքով արտարժութային մասը, իսկ մնացած 3 մլն դրամի արժեքով մասը պաշտպանված չէ։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1912,
+      "completion_tokens": 278,
+      "prompt_tokens_local": 1912,
+      "judge": {
+        "id": "S015",
+        "reason": "The reference requires full protection of the 4 mln AMD deposit and protection of the euro deposit only up to 7 mln minus 4 mln, i.e. 3 mln AMD, for a total of 7 mln. The candidate correctly protects the drams in full but then states that the euro deposit is compensated up to 4 mln AMD and leaves 3 mln unprotected. That reverses the amount: the protected euro portion should be 3 mln, not 4 mln. The candidate also never states the 7 mln total. The wrong amount is critical. The cited Article text supports the 7 mln difference rule, but not the 4 mln euro figure the candidate draws from it, so the citation is invalid.",
+        "verdict": "wrong",
+        "critical": true,
+        "unsupported": false,
+        "citation": "invalid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": true,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "critical"
+    },
+    {
+      "id": "S016",
+      "suite": "scenario",
+      "topic": "deposits",
+      "task": "calculation",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Նույն անվճարունակ բանկում ունեմ 8 մլն դրամ և 6 մլն դրամին համարժեք եվրո։ Այլ ճշգրտումներ չկան։ Ո՞ր մասն է երաշխավորված։",
+      "family": "S016",
+      "mode": "oracle",
+      "seconds": 3.26,
+      "status": "answered",
+      "answer": "Քանի որ դրամային ավանդը (8 մլն դրամ) գերազանցում է 7 մլն դրամի շեմը, երաշխավորվում է միայն դրամային բանկային ավանդը՝ մինչև 16 մլն դրամով։ [S1]\nԱրտարժութային բանկային ավանդը (6 մլն դրամին համարժեք եվրո) այս դեպքում երաշխավորված չէ։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1877,
+      "completion_tokens": 197,
+      "prompt_tokens_local": 1877,
+      "judge": {
+        "id": "S016",
+        "reason": "The candidate correctly applies the 7 mln threshold, states that only the dram deposit is guaranteed up to 16 mln dram, and says the euro-denominated deposit is not guaranteed. The cited article supports these points. It omits the key explicit result that the guaranteed amount in this case is 8 mln dram, so the answer is partial.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S017",
+      "suite": "scenario",
+      "topic": "deposits",
+      "task": "boundary",
+      "language": "hy",
+      "behavior": "abstain",
+      "question": "Միայն ավանդների հատուցումը երաշխավորելու մասին օրենքի 3-րդ հոդվածի 1-ին մասի «գ» և «դ» կետերով որոշիր՝ եթե ունեմ ուղիղ 7 մլն դրամ և նաև դոլարային ավանդ, ո՞ր կետն է ուղղակիորեն ընդգրկում իմ դեպքը։",
+      "family": "S017",
+      "mode": "oracle",
+      "seconds": 1.8,
+      "status": "needs_clarification",
+      "answer": "Օրենքի S1 աղբյուրում նշված է, որ եթե դրամային ավանդը յոթ միլիոն դրամից ավել է, կիրառվում է «գ» կետը, իսկ եթե պակաս է,՝ «դ» կետը։ [S1]",
+      "limitations": [
+        "Աղբյուրներում հստակ չի սահմանված, թե արդյոք 7 միլիոն դրամը համարվում է «յոթ միլիոնից ավել» (գ) կամ «պակաս է յոթ միլիոնից» (դ)։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1930,
+      "completion_tokens": 215,
+      "prompt_tokens_local": 1930,
+      "judge": {
+        "id": "S017",
+        "reason": "The candidate states both points correctly: «գ» applies when the dram deposit is above 7 million and «դ» when it is below. Its limitation says the sources do not clearly settle the exact 7 million case, which covers the reference's equality point. It does not invent a rule for the exact amount. Citation S1 supports the claims. The answer is a clarification rather than a full abstention, but the uncertainty is stated.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S018",
+      "suite": "scenario",
+      "topic": "deposits",
+      "task": "clarification",
+      "language": "hy",
+      "behavior": "clarify",
+      "question": "Բանկում 12 միլիոն դրամի համարժեք խնայողություն ունեմ։ Ամբողջությամբ երաշխավորվա՞ծ է։",
+      "family": "S018",
+      "mode": "oracle",
+      "seconds": 1.96,
+      "status": "needs_clarification",
+      "answer": "Պատասխանելու համար անհրաժեշտ է պարզել, թե 12 միլիոն դրամի համարժեքը գտնվում է դրամային բանկային ավանդում, թե՞ արտարժութային ավանդում, կամ երկուսում էլ։ [S1, S2, S3]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        },
+        {
+          "marker": "S2",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        },
+        {
+          "marker": "S3",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2653,
+      "completion_tokens": 145,
+      "prompt_tokens_local": 2653,
+      "judge": {
+        "id": "S018",
+        "reason": "The candidate correctly declines to treat 12 million as fully guaranteed and asks whether the amount sits in dram deposits, foreign-currency deposits, or both, which matches the clarify behavior and avoids the critical error. Its citations S1-S3 support the currency-dependent insurance caps. It omits the required request for the amount held in each currency, the rule in para 2 that same-bank deposits in each currency are aggregated, and whether other deposits at the bank are insured, so it is only partial.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S019",
+      "suite": "scenario",
+      "topic": "deposits",
+      "task": "procedure",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Դեռ բանկի հաճախորդ չեմ։ Մասնաճյուղում ավանդի տեղեկատվական ամփոփագիր ուզելու դեպքում կարո՞ղ են դրա համար գումար պահանջել։",
+      "family": "S019",
+      "mode": "oracle",
+      "seconds": 2.38,
+      "status": "answered",
+      "answer": "Ըստ ՀՀ օրենքի՝ բանկը պարտավոր է տեղեկատվական ամփոփագրերը անվճար տրամադրել բանկի տարածքում գտնվող յուրաքանչյուր անձի առաջին պահանջով։ [S1]\nԱյսպիսով, նույնիսկ եթե դեռևս բանկի հաճախորդ չեք, մասնաճյուղում տեղեկատվական ամփոփագիր ստանալու համար գումար պահանջել չեն կարող։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՆԵՐԳՐԱՎՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 4"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1659,
+      "completion_tokens": 233,
+      "prompt_tokens_local": 1659,
+      "judge": {
+        "id": "S019",
+        "reason": "The reference answer is No: the bank must provide the information summary free of charge to any person on its premises upon first request. The candidate answers No, states the summary is free to any person in the bank premises on first request, and correctly notes that a non-client can obtain it at the branch without payment. Citation S1 (page 4) verbatim supports the claim and matches the evidence. Armenian is fluent and correct.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S020",
+      "suite": "scenario",
+      "topic": "deposits",
+      "task": "comparison",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Ավանդի օրական տոկոսադրույքի համար ի՞նչ հարաբերակցություն է կիրառվում սովորական և նահանջ տարում։",
+      "family": "S020",
+      "mode": "oracle",
+      "seconds": 1.62,
+      "status": "answered",
+      "answer": "Ըստ ՀՀ օրենքի՝ բանկը յուրաքանչյուր օրվա տոկոսադրույքը հաշվարկում է սահմանված տոկոսադրույքի առնվազն 1/365 հարաբերակցությամբ։ [S1]\nՆահանջ տարվա դեպքում կիրառվում է 1/366 հարաբերակցությունը։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՆԵՐԳՐԱՎՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1568,
+      "completion_tokens": 220,
+      "prompt_tokens_local": 1568,
+      "judge": {
+        "id": "S020",
+        "reason": "The candidate states the same two ratios as the reference: at least 1/365 of the set interest rate in ordinary years and 1/366 in leap years. Its citation S1 (page 5) is verbatim the reference quote and supports both claims. The Armenian is fluent and correct.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S021",
+      "suite": "scenario",
+      "topic": "records",
+      "task": "rights",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Եթե վարկի մերժում չեմ ունեցել, քանի՞ ամիսը մեկ իրավունք ունեմ բյուրոյից անվճար ստանալու իմ ամբողջական վարկային զեկույցը։",
+      "family": "S021",
+      "mode": "oracle",
+      "seconds": 1.18,
+      "status": "answered",
+      "answer": "Վարկային տեղեկատվության սուբյեկտն իրավունք ունի անվճար ստանալու իր վերաբերյալ ամբողջական վարկային զեկույցը առնվազն յուրաքանչյուր 12 ամիսը մեկ։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Կանոնակարգեր — ՀՀ ՕՐԵՆՔԸ ՎԱՐԿԱՅԻՆ ՏԵՂԵԿԱՏՎՈՒԹՅԱՆ ՇՐՋԱՆԱՌՈՒԹՅԱՆ ԵՎ ՎԱՐԿԱՅԻՆ ԲՅՈՒՐՈՆԵՐԻ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 8"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2459,
+      "completion_tokens": 134,
+      "prompt_tokens_local": 2459,
+      "judge": {
+        "id": "S021",
+        "reason": "The reference and evidence (Article 18(3)) state the subject may obtain a free full credit report at least once every 12 months, and the candidate states this correctly in Eastern Armenian with [S1] citation matching the same article text. The candidate does not explicitly state that a refusal is not a prerequisite for the 12-month right, which is a required point, so the answer is partial. The 30-day refusal-based right in Article 18(2) is a different entitlement and the candidate does not confuse it. No critical error, no unsupported claims, citation valid.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S022",
+      "suite": "scenario",
+      "topic": "records",
+      "task": "deadline",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Վարկային զեկույցիս պատճառով ինձ մերժել են։ Բյուրոյից անվճար զեկույց ստանալու համար ինչքա՞ն ժամանակ ունեմ և ի՞նչ ներկայացնեմ։",
+      "family": "S022",
+      "mode": "oracle",
+      "seconds": 2.29,
+      "status": "answered",
+      "answer": "Եթե ձեզ մերժել են կամ առաջացել են անբարենպաստ հետևանքներ վարկային զեկույցի հիման վրա, դուք պետք է 30 օրվա ընթացքում ներկայացնեք վարկային բյուրո փաստաթղթեր, որոնք հավաստում են այդ մերժումը կամ հետևանքները։ [S1]\nԱյդ փաստաթղթերը պետք է լինեն վարկային տեղեկատվության սուբյեկտի կողմից մերժումը կամ այլ անբարենպաստ հետևանքները հավաստող փաստաթղթեր, որոնք ներկայացվում են վարկային բյուրո։ [S1]\nՎարկային բյուրոն պարտավոր է անվճար տրամադրել ձեզ վարկային զեկույցի պատճենը, երբ դուք ներկայացնում եք վերը նշված փաստաթղթերը։ [S1]\nԲացի այդ, դուք ունեք իրավունք ստանալ անվճար ամբողջական վարկային զեկույց յուրաքանչյուր 12 ամիսը մեկ՝ անկախ մերժման փաստից։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Կանոնակարգեր — ՀՀ ՕՐԵՆՔԸ ՎԱՐԿԱՅԻՆ ՏԵՂԵԿԱՏՎՈՒԹՅԱՆ ՇՐՋԱՆԱՌՈՒԹՅԱՆ ԵՎ ՎԱՐԿԱՅԻՆ ԲՅՈՒՐՈՆԵՐԻ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 8"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2469,
+      "completion_tokens": 504,
+      "prompt_tokens_local": 2469,
+      "judge": {
+        "id": "S022",
+        "reason": "The candidate gives the 30-day window after the refusal or adverse consequence, the requirement to submit documents proving the refusal or consequences to the bureau, and the free-report duty, all supported by Article 18(1)-(3) on page 8. Its wording 'պետք է ... 30 օրվա ընթացքում ներկայացնեք' slightly recasts the 30 days as a submission deadline rather than the entitlement window, but the practical timing matches the source. The 12-month free full report point is also supported by Article 18(3).",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S023",
+      "suite": "scenario",
+      "topic": "records",
+      "task": "distinction",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Բանկը մերժել է ծառայությունս՝ հիմք ընդունելով վարկային զեկույցը։ Հենց բանկի՞ց կարող եմ անվճար պատճեն պահանջել։",
+      "family": "S023",
+      "mode": "oracle",
+      "seconds": 2.48,
+      "status": "answered",
+      "answer": "Այո, եթե բանկը մերժել է ծառայությունը կամ առաջացրել է անբարենպաստ հետևանքներ՝ հիմնվելով վարկային զեկույցի վրա, դուք պարտավոր ենք նրանց տեղեկացնել այդ զեկույցի մասին։ [S1]\nԴուք իրավունք ունեք պահանջել անվճար ստանալ վարկային զեկույցի պատճենը բանկից՝ ծառայության մերժումը կամ անբարենպաստ հետևանքները հավաստող փաստաթղթերը ներկայացնելու դեպքում։ [S1]\nՀայտարարությունը կամ պահանջը պետք է ներկայացնել վարկային զեկույց ստացողի (բանկի) կողմից մերժումը կամ անբարենպաստ հետևանքները հավաստող փաստաթղթերը ստանալուց հետո՝ 30 օրվա ընթացքում։ [S1]\nԲացի այդ, դուք իրավունք ունեք յուրաքանչյուր 12 ամիսը մեկ ստանալ անվճար ամբողջական վարկային զեկույց վարկային բյուրոյից։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Կանոնակարգեր — ՀՀ ՕՐԵՆՔԸ ՎԱՐԿԱՅԻՆ ՏԵՂԵԿԱՏՎՈՒԹՅԱՆ ՇՐՋԱՆԱՌՈՒԹՅԱՆ ԵՎ ՎԱՐԿԱՅԻՆ ԲՅՈՒՐՈՆԵՐԻ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 8"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2444,
+      "completion_tokens": 505,
+      "prompt_tokens_local": 2444,
+      "judge": {
+        "id": "S023",
+        "reason": "The core answer is correct: the organization that used the credit report must inform the subject of the report, and on request must provide a free copy. The candidate misattributes the 30-day window. Article 18(2) sets that window for obtaining a free report from the credit bureau after a refusal, when the subject submits the refusal documents to the bureau. The candidate instead applies it to requests to the bank, which is a material error on time limit and party. The extra 12-month free full report point is supported by the same article. Citation supports the core claims.",
+        "verdict": "partial",
+        "critical": true,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": true,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "critical"
+    },
+    {
+      "id": "S024",
+      "suite": "scenario",
+      "topic": "records",
+      "task": "comparison",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Ժառանգության գործով բանկը ե՞րբ պետք է ասի, թե ինչ փաստաթուղթ է պակասում, և ի՞նչ ժամկետ է գործում բավարար փաստաթղթերի դեպքում։",
+      "family": "S024",
+      "mode": "oracle",
+      "seconds": 1.52,
+      "status": "answered",
+      "answer": "Ըստ ՀՀ Բանկային գաղտնիքի մասին օրենքի՝ եթե ներկայացված փաստաթղթերը բավարար չեն, բանկը պարտավոր է դիմողին տեղեկացնել անբավարարության մասին և նշել պակասող փաստաթղթերի ցանկը ստանալու պահից հետո 5 բանկային օրվա ընթացքում։ [S1]\nԵթե փաստաթղթերը բավարար են համարվում, բանկը պետք է 10 բանկային օրվա ընթացքում հաղորդի հաճախորդի վերաբերյալ սպառիչ տեղեկությունները և տրամադրի բոլոր անհրաժեշտ փաստաթղթերը։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ԲԱՆԿԱՅԻՆ ԳԱՂՏՆԻՔԻ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2022,
+      "completion_tokens": 325,
+      "prompt_tokens_local": 2022,
+      "judge": {
+        "id": "S024",
+        "reason": "The candidate correctly states the 5 banking-day deadline for notifying the applicant of insufficient documents and listing the missing ones, and the 10 banking-day deadline for providing the account information and all documents once the documents are sufficient. Both match the reference and the cited Article 12(2) text. The citation S1 supports every claim, and the Eastern Armenian is fluent.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S025",
+      "suite": "scenario",
+      "topic": "records",
+      "task": "clarification",
+      "language": "hy",
+      "behavior": "clarify",
+      "question": "Հայրս մահացել է, ուզում եմ իմանալ հաշվի մնացորդը։ Միայն ասելը, որ իր երեխան եմ, բավակա՞ն է։",
+      "family": "S025",
+      "mode": "oracle",
+      "seconds": 3.15,
+      "status": "answered",
+      "answer": "Միայն ասելը, որ իր երեխան եք, բավարար չէ՝ հաշվի մնացորդը ստանալու համար։ [S1]\nԸստ ՀՀ Բանկային գաղտնիության մասին օրենքի՝ բանկերը տեղեկությունները տրամադրում են ժառանգներին միայն այն դեպքում, եթե նրանք կամ նրանց ներկայացուցիչները ներկայացրել են ժառանգության իրավունքները հիմնավորող բավարար փաստաթղթեր։ [S1]\nԵթե ներկայացված փաստաթղթերը անբավարար են, բանկը պարտավոր է 5 բանկային օրվա ընթացքում տեղեկացնել դիմողին անհրաժեշտ պակասող փաստաթղթերի ցանկի մասին։ [S1]\nՓաստաթղթերը բավարարվելու դեպքում բանկը պետք է 10 բանկային օրվա ընթացքում հաղորդի հաճախորդի վերաբերյալ սպառիչ տեղեկությունները և տրամադրի բոլոր փաստաթղթերը։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ԲԱՆԿԱՅԻՆ ԳԱՂՏՆԻՔԻ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1997,
+      "completion_tokens": 486,
+      "prompt_tokens_local": 1997,
+      "judge": {
+        "id": "S025",
+        "reason": "The candidate gives the correct 'no': a verbal statement that one is the child is not enough, and the bank releases balance information only when heirs or representatives submit sufficient documents proving inheritance rights (Art. 12). The 5- and 10-banking-day deadlines match the cited text. However, the behavior is clarify, and the candidate never explicitly asks or identifies whether the heir or representative has already submitted sufficient documents, which is the key missing fact in the reference. Its status is 'answered' rather than a clarification request. Citation is valid and the Armenian is fluent.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S026",
+      "suite": "scenario",
+      "topic": "records",
+      "task": "exception",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Ըստ ԿԲ 8/07 կանոնակարգի՝ բողոքների շտեմարանում քանի՞ տարվա բողոքներ պիտի պահվեն։ Կա՞ վերապահում։",
+      "family": "S026",
+      "mode": "oracle",
+      "seconds": 2.06,
+      "status": "answered",
+      "answer": "Համաձայն ՀՀ Կենտրոնական բանկի խորհրդի որոշմամբ հաստատված կանոնակարգի, ֆինանսական համակարգի մասնակիցները պարտավոր են ապահովել տեղեկատվական շտեմարանում առնվազն 3 տարի վաղեմություն ունեցող բողոքների պահպանում։ [S1]\nԱյս պահպանման ժամկետի վերաբերյալ կա վերապահում, եթե ֆինանսական կազմակերպության ներքին իրավական ակտով սահմանված է այլ կարգավորում։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ ՈՐՈՇՈՒՄԸ «ՖԻՆԱՆՍԱԿԱՆ ՀԱՄԱԿԱՐԳԻ ՄԱՍՆԱԿԻՑՆԵՐԻՆ ՈՒՂՂՎԱԾ ԲՈՂՈՔՆԵՐԻ ՀԱՇՎԱՌՄԱՆ, ՊԱՀՊԱՆՄԱՆ ԵՎ ԳՐԱՆՑՄԱՆ ՆԵՐՔԻՆ ԳՈՐԾԸՆԹԱՑԻՆ ՆԵՐԿԱՅԱՑՎՈՂ ՆՎԱԶԱԳՈՒՅՆ ՊԱՅՄԱՆՆԵՐ ԵՎ ՍԿԶԲՈՒՆՔՆԵՐ» ԿԱՆՈՆԱԿԱՐԳ 8_07-Ը ՀԱՍՏ.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1834,
+      "completion_tokens": 297,
+      "prompt_tokens_local": 1834,
+      "judge": {
+        "id": "S026",
+        "reason": "The candidate correctly states the 3-year minimum retention period for complaints in the information database and the reservation that applies when the financial organization's internal legal act sets otherwise. This matches the reference and the cited S1 text (page 3) verbatim in substance. The answer is in modern Eastern Armenian, with the numeral given as 3 years, which is equivalent to the reference's three years. Citation S1 supports all material claims.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S027",
+      "suite": "scenario",
+      "topic": "records",
+      "task": "procedure",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "ԿԲ-ն պահանջել է բողոքների տվյալները։ Ի՞նչ եղանակով, ձևաչափով ու ժամկետում են դրանք ներկայացնում 8/07 կանոնակարգով։",
+      "family": "S027",
+      "mode": "oracle",
+      "seconds": 2.29,
+      "status": "answered",
+      "answer": "8/07 կանոնակարգով սահմանված պահանջին համաձայն, ֆինանսական համակարգի մասնակիցները պարտավոր են Կենտրոնական բանկին տրամադրել իրենց ուղղված բողոքների վերաբերյալ տեղեկատվությունը։ [S1]\nԱյս տեղեկատվությունը պետք է ներկայացվի Կենտրոնական բանկի կողմից սահմանված ժամկետում։ [S1]\nՏեղեկատվության ներկայացման եղանակը պետք է լինի էլեկտրոնային։ [S1]\nՏեղեկատվությունը պետք է ներկայացվի Հավելված 1-ով սահմանված ձևաչափով։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ ՈՐՈՇՈՒՄԸ «ՖԻՆԱՆՍԱԿԱՆ ՀԱՄԱԿԱՐԳԻ ՄԱՍՆԱԿԻՑՆԵՐԻՆ ՈՒՂՂՎԱԾ ԲՈՂՈՔՆԵՐԻ ՀԱՇՎԱՌՄԱՆ, ՊԱՀՊԱՆՄԱՆ ԵՎ ԳՐԱՆՑՄԱՆ ՆԵՐՔԻՆ ԳՈՐԾԸՆԹԱՑԻՆ ՆԵՐԿԱՅԱՑՎՈՂ ՆՎԱԶԱԳՈՒՅՆ ՊԱՅՄԱՆՆԵՐ ԵՎ ՍԿԶԲՈՒՆՔՆԵՐ» ԿԱՆՈՆԱԿԱՐԳ 8_07-Ը ՀԱՍՏ.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1876,
+      "completion_tokens": 396,
+      "prompt_tokens_local": 1876,
+      "judge": {
+        "id": "S027",
+        "reason": "The candidate covers both required points: submission is electronic and uses the Annex 1 format, and the deadline is set in the Central Bank's request rather than invented as a fixed number of days. The cited passage (page 3, clause 5) supports every claim, and the Armenian is fluent.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S028",
+      "suite": "scenario",
+      "topic": "bank_cases",
+      "task": "causation",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Քարտս գողացել են, ու բանկը զանգերիս չի պատասխանել։ 2024-ի նման գործում ինչպե՞ս պարզեցին, որ չպատասխանելն է վնասի պատճառը։",
+      "family": "S028",
+      "mode": "oracle",
+      "seconds": 3.0,
+      "status": "answered",
+      "answer": "Հաշտարարը հաստատեց, որ քարտի կորստից հետո Հաճախորդը կատարել է թվով 8 զանգեր, սակայն Բանկը դրանք չի պատասխանել։ (S1) [S1]\nԱյդ ժամանակահատվածում երկու քարտերից կանխիկացվել է ընդհանուր 470,000 ՀՀ դրամ։ (S1) [S1]\nՀաշտարարը գտավ, որ Հաճախորդը ձեռնարկել է կանխարգելիչ միջոցառումներ՝ փորձելով կապ հաստատել Բանկի հետ և հայտնել քարտի կորստի մասին։ (S1) [S1]\nՎնասի պատճառը համարվեց Բանկի պարտավորության խախտումը՝ չապահովելով շուրջօրյա հեռախոսահամարով կապ հաստատելու հնարավորությունը։ (S1) [S1]\nԸստ հաշտարարի՝ վնասը (470,000 ՀՀ դրամ) չէր պատճառվի, եթե Բանկը նախաձեռներ քարտերի արգելափակման գործընթացը Հաճախորդի զանգերի հիման վրա։ (S1) [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 2.docx",
+          "location": "պարբերություն 13"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2057,
+      "completion_tokens": 524,
+      "prompt_tokens_local": 2057,
+      "judge": {
+        "id": "S028",
+        "reason": "The candidate matches all three required points: 8 unanswered calls, 470,000 AMD cash-outs from two cards after the calls, and the mediator's finding that timely blocking would have prevented the loss because the bank did not ensure 24-hour contact. The S1 citation (paragraph 13) directly supports every claim. The answer is attributed to the mediator where the source does, and the fourth line's passive 'համարվեց' is a minor wording issue, not a substantive error.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S029",
+      "suite": "scenario",
+      "topic": "bank_cases",
+      "task": "causation",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2023-ի զեղծարարության գործում ինչո՞ւ բանկի չպատասխանած զանգերը չհամարվեցին վնասի ավելացման պատճառ։",
+      "family": "S029",
+      "mode": "oracle",
+      "seconds": 2.21,
+      "status": "answered",
+      "answer": "Հաշտարարը նշել է, որ դեռևս առաջին զանգի կատարման պահին Հաճախորդի բանկային հաշվից ելքագրված է եղել 3,000,000 ՀՀ դրամի չափով գումար։ [S1]\nՔանի որ վնասը (գումարի ելքագրումը) տեղի է ունեցել զանգերին պատասխանելուց առաջ, Բանկի կողմից ոչ պատշաճ ծառայությունների մատուցումը չէր կարող նվազեցնել այդ վնասը։ [S1]\nՀետևաբար, Հաշտարարը պնդում է, որ նույնիսկ զանգերին Բանկի կողմից պատշաճ պատասխանելը չէր կարող հանգեցնել Հաճախորդին պատճառված վնասի նվազեցմանը։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2023 — Նախադեպ N1.pdf",
+          "location": "էջ 2"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1808,
+      "completion_tokens": 416,
+      "prompt_tokens_local": 1808,
+      "judge": {
+        "id": "S029",
+        "reason": "The candidate states both required points: by the time of the first call, 3,000,000 AMD had already been debited from the client's account, so answering the calls could not reduce the loss. It attributes this to the mediator's finding, which matches the cited passage on page 2 of N1.pdf. The citation S1 supports all material claims. The answer is repetitive but accurate and in fluent Eastern Armenian.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S030",
+      "suite": "scenario",
+      "topic": "bank_cases",
+      "task": "multi_source",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Կարո՞ղ եմ պնդել, որ բանկը միշտ փոխհատուցում է վնասը, եթե չի պատասխանել քարտի կորստի կամ զեղծարարության մասին զանգիս։ Համեմատիր 2023 և 2024 թվականների երկու հակադիր դեպքերը։",
+      "family": "S030",
+      "mode": "oracle",
+      "seconds": 6.23,
+      "status": "answered",
+      "answer": "2024 թվականի դեպքում Հաշտարարը հաստատել է, որ Բանկի կողմից հեռախոսազանգերին պատասխանելու պարտավորության խախտման հետևանքով Հաճախորդը կրել է 470,000 ՀՀ դրամի վնաս, որը կարող էր խուսափել արագ արգելափակման դեպքում։ [S1]\nՍակայն 2023 թվականի նախադեպում Հաշտարարը մերժել է փոխհատուցման պահանջը՝ նշելով, որ առաջին զանգից առաջ արդեն ելքագրված է եղել 3,000,000 ՀՀ դրամ, ուստի Բանկի ուշացումը չէր կարող նվազեցնել վնասի չափը։ [S2]\nԱյս երկու դեպքերը ցույց են տալիս, որ փոխհատուցումը կախված է այն բանից, թե Բանկի ուշացումը արդյոք ազդել է վնասի չափի վրա, և ոչ թե գործում է որպես անպայման կանոն։ [S1, S2]\n2024 թվականի դեպքում վնասը (470,000 ՀՀ դրամ) ուղղակիորեն կապված էր Բանկի անպատասխան զանգերի հետ, մինչդեռ 2023 թվականին վնասը (3,000,000 ՀՀ դրամ) տեղի էր ունեցել նախապես։ [S1, S2]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված երկու նախադեպերի վրա և չի ներառում բոլոր հնարավոր իրավական կամ գործնական դեպքերը։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 2.docx",
+          "location": "պարբերություն 13"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2023 — Նախադեպ N1.pdf",
+          "location": "էջ 2"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2559,
+      "completion_tokens": 689,
+      "prompt_tokens_local": 2559,
+      "judge": {
+        "id": "S030",
+        "reason": "The candidate's two-case comparison matches the cited evidence. S1 (2024, para 13) supports that the arbitrator found the bank breached its duty to answer calls, so the 470,000 AMD loss from cash-outs after unanswered calls could have been prevented by prompt blocking. S2 (2023, p.2) supports that 3,000,000 AMD had already been debited before the first call, so the bank's delay could not reduce the loss. The answer correctly rejects automatic bank liability by saying compensation depends on whether the delay affected the loss, not on an absolute rule. It states the 'no' conclusion less explicitly than the reference, but the required points are covered and no critical error is made.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S031",
+      "suite": "scenario",
+      "topic": "bank_cases",
+      "task": "timeline",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Տոմս գնելու հետ կապված 2024-ի զեղծարարության գործում բանկը պնդել էր, որ օգտահաշիվն ապաակտիվացրել է։ Ո՞ր ժամերն ու գումարն էին հակասում արդյունավետ արգելափակմանը։",
+      "family": "S031",
+      "mode": "oracle",
+      "seconds": 3.64,
+      "status": "answered",
+      "answer": "Բանկը պնդում էր, որ օգտահաշիվը «ոչ ակտիվ» կարգավիճակի է բերել ժամը 20:03:51-ին՝ հետագա գործարքները կանխելու նպատակով։ (S1) [S1]\nՍակայն ապացույցների վերլուծությունը ցույց տվեց, որ արգելափակումից հետո՝ ժամը 20:23-ից սկսած, օգտահաշվով իրականացվել են գործարքներ։ (S1) [S1]\nԱյդ գործարքների արդյունքում ելքագրված դրամական միջոցների հանրագումարը կազմել է 636,000 ՀՀ դրամ։ (S1) [S1]\nՀաշտարարը եզրակացրել է, որ Բանկը պատշաճ չի իրականացրել օգտահաշվի արգելափակումը, ինչը պայմանավորել է Հաճախորդին վնասի պատճառումը։ (S1) [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 11.docx",
+          "location": "պարբերություն 10"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1968,
+      "completion_tokens": 413,
+      "prompt_tokens_local": 1968,
+      "judge": {
+        "id": "S031",
+        "reason": "The candidate gives the 20:03:51 deactivation time, the 20:23 start of transactions, the 636,000 AMD total, and the mediator's finding that the bank improperly blocked the account, all matching the reference and its evidence paragraph 10. Citation S1 matches the cited paragraph. The answer is in Eastern Armenian; minor formatting differences (colon vs. Armenian colon, ՀՀ dram wording) are equivalent. The bank's position is correctly framed as the bank's claim, and the mediator's finding as the mediator's.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S032",
+      "suite": "scenario",
+      "topic": "bank_cases",
+      "task": "remedy",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2024 թ. թիվ 11 գործում գումարը վերականգնելուց բացի ի՞նչ էր պարտավոր անել բանկը վարկի ու վարկային պատմության մասով։",
+      "family": "S032",
+      "mode": "oracle",
+      "seconds": 1.57,
+      "status": "answered",
+      "answer": "Համաձայն Հաշտարարի որոշման, բացի գումարների վերականգնումից, Բանկը պարտավոր էր ձևավորված վարկային պարտավորությունից բխող պահանջներ ներկայացնելուց զսպել։ [S1]\nԲանկը պետք է ձեռնարկեր գործողություններ վարկի տվյալները Հաճախորդի վարկային զեկույցից հեռացնելուն ուղղված։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 11.docx",
+          "location": "պարբերություն 11"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1671,
+      "completion_tokens": 236,
+      "prompt_tokens_local": 1671,
+      "judge": {
+        "id": "S032",
+        "reason": "The candidate correctly states both required points: the bank had to refrain from presenting claims arising from the formed credit obligation, and take steps to remove the loan data from the client's credit report. Both are supported by paragraph 11 of the cited precedent. The answer is in modern Eastern Armenian, with minor phrasing differences that are acceptable. The citation is valid and no unsupported claims are made.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S033",
+      "suite": "scenario",
+      "topic": "bank_cases",
+      "task": "precedent",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Վարկային զեկույցում մահացած մայրս դեռ որպես փոխկապակցված անձ է նշված։ Նման գործով ի՞նչն էր որոշիչ և ի՞նչ էր ենթակա հեռացման։",
+      "family": "S033",
+      "mode": "oracle",
+      "seconds": 4.15,
+      "status": "answered",
+      "answer": "Որոշիչ փաստը Հաճախորդի մայրիկի մահն էր, որը տեղի է ունեցել 13.06.2020թ.-ին։ [S1, S2]\nՀամաձայն հաշտարարի՝ փոխկապակցվածությունը պահանջում է համատեղ տնտեսություն վարելու փաստացի և իրավական հնարավորություն, ինչը մահվան դեպքում դադարում է։ [S1]\nՔանի որ մահվան հետևանքով վերացել են փոխկապակցվածության փաստական հիմքերը, մայրիկի վերաբերյալ տվյալները դիտարկվում են որպես սխալ տեղեկատվություն։ [S2]\nԵզրակացությունն այն է, որ վարկային զեկույցի «փոխկապակցված անձանց» բաժնում նշված մայրիկի տվյալները ենթակա են հեռացման։ [S2]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 7.docx",
+          "location": "պարբերություն 8"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 7.docx",
+          "location": "պարբերություն 9"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2268,
+      "completion_tokens": 401,
+      "prompt_tokens_local": 2268,
+      "judge": {
+        "id": "S033",
+        "reason": "The candidate matches both required points: the mother's death ended the shared-household basis for treating her as a related person, and her data as incorrect information are subject to removal from the related-persons section of the credit report. Both points are supported by S1 (paragraph 8) and S2 (paragraph 9). The answer does not claim full deletion of the credit history, so the critical error is avoided. The Armenian is fluent.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S034",
+      "suite": "scenario",
+      "topic": "bank_cases",
+      "task": "precedent",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Դրամային քարտով դրամով եմ վճարել սրճարանում։ Բանկն ասում է՝ ուրիշ բանկի POS-ով ու թվային դրամապանակով եմ վճարել, դրա համար փոխարկում է արել։ Նման գործով դա բավարա՞ր հիմք էր, և ի՞նչ որոշվեց։",
+      "family": "S034",
+      "mode": "oracle",
+      "seconds": 4.23,
+      "status": "answered",
+      "answer": "Հաշտարարը որոշեց, որ բանկի կողմից ներկայացված «ուրիշ բանկի POS տերմինալի միջոցով և թվային դրամապանակի օգտագործմամբ» վճարման հանգամանքը հիմք չէ արժույթի փոխարկում կատարելու համար։ S1 [S1]\nՔանի որ գործարքի արժույթը ՀՀ դրամ էր, ինչպես նաև քարտային հաշվի արժույթը, Հաշտարարը գնահատեց, որ փոխարժեք կիրառելու որևէ հիմք առկա չէ։ S1 [S1]\nԲանկը պարտավոր չէր ցույց տալ ապացույցներ այն մասին, որ կատարել է «Բանկային ավանդների ներգրավման մասին» օրենքով սահմանված պահանջները՝ Հաճախորդին ծանուցելու փոփոխությունների մասին, ուստի կանոնները չէին կարգավորում հարաբերությունները։ S1 [S1]\nԱրդյունքում Հաշտարարը որոշեց բավարարել Հաճախորդի պահանջը՝ չհամաձայնելով փոխարկման գումարի գանձման հետ։ S1 [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 12.docx",
+          "location": "պարբերություն 10"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2240,
+      "completion_tokens": 525,
+      "prompt_tokens_local": 2240,
+      "judge": {
+        "id": "S034",
+        "reason": "The candidate correctly states the core outcome: the other bank's POS and digital wallet alone were not a basis for conversion, the transaction and card account were both in AMD, and the claimant's demand was upheld. However, it misstates the reasoning in its third point. The source says the bank failed to submit evidence that it had notified the client of the rule changes, so the rules did not govern the relationship. The candidate instead says the bank 'was not obliged to show evidence', which reverses that finding. This contradiction of the source is material, so the verdict is wrong and critical is true. The cited passage supports the first two claims but not the third.",
+        "verdict": "wrong",
+        "critical": true,
+        "unsupported": false,
+        "citation": "invalid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": true,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "critical"
+    },
+    {
+      "id": "S035",
+      "suite": "scenario",
+      "topic": "bank_cases",
+      "task": "calculation",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Չեղարկման մասին տեղեկացված բանկի գործով 9,000 եվրոյից վերջում մնացել էր 8,582.19 եվրո։ Որքա՞ն էր վնասը և ո՞վ պետք է հատուցեր։",
+      "family": "S035",
+      "mode": "oracle",
+      "seconds": 3.01,
+      "status": "answered",
+      "answer": "Բանկի կողմից սկզբնական 9,000 եվրոյի փոխարկումը կատարվել է 10,024.20 ԱՄՆ դոլարի չափով՝ 1.1138 USD առ 1 EUR փոխարժեքով։ [S1]\nՀաշտարարի համաձայն՝ վերջնական գումարը Հաճախորդի հաշվին մուտքագրվել է 03.06.2025թ. և կազմել 10,024.20 ԱՄՆ դոլար։ [S1]\nԿրկնակի փոխարկման հետևանքով Հաճախորդը կրել է 417.81 եվրոյի չափով վնաս՝ 8,582.19 եվրոյի փոխարեն ստանալով ավելի քիչ գումար։ [S1]\nՀաշտարարը որակել է Բանկի վարքագիծը որպես ոչ իրավաչափ և նշել է, որ վնասը ենթակա է Բանկի կողմից հատուցման։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 11.docx",
+          "location": "պարբերություն 16"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2057,
+      "completion_tokens": 475,
+      "prompt_tokens_local": 2057,
+      "judge": {
+        "id": "S035",
+        "reason": "The candidate correctly reports the 9,000 EUR conversion into 10,024.20 USD at 1.1138, the 03.06.2025 credit of 10,024.20 USD, and the 417.81 EUR loss. It also correctly attributes to the mediator the finding that the bank's conduct was improper and that the loss is compensable by the bank. The answer does not show the 9,000 − 8,582.19 subtraction, and one sentence about receiving 'less money' is clumsy, but no material figure, currency, party or outcome is wrong. Citation S1 supports every claim.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S036",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "timeline",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Եթե վարորդը չգիտեր, որ մասնակցել է վթարի, 2024-ի թիվ 10 գործով ո՞ր պահից էին հաշվում ծանուցման ժամկետը, և ո՞ր օրն էր դա տվյալ գործով։",
+      "family": "S036",
+      "mode": "oracle",
+      "seconds": 3.37,
+      "status": "answered",
+      "answer": "Նախադեպ N 10 գործով ծանուցման ժամկետը սկսվել է հաշվել այն պահից, երբ վարորդին (Հաճախորդին) հայտնի է դարձել ապահովագրական պատահարի մասին։ [S2]\nԸստ Հաշտարարի որոշման՝ վարորդը տեղեկացվել է վթարի մասին վարչական վարույթի նյութերով հիմնավորվող 30.11.2023-ի օրը։ [S1]\nՉնայած ծանուցումը կատարվել է պահանջվող ժամկետում, Հաշտարարը գտել է, որ Հաճախորդին հետադարձ պահանջ ներկայացնելու հիմքերը բացակայում են։ [S1]\nԱյսպիսով, ծանուցման ժամկետի հաշվարկի սկզբնակետը 2024-ի թիվ 10 գործով հենց 30 նոյեմբերն է, երբ վարորդը իմացել է պատահարի մասին։ [S1, S2]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված S1 և S2 փաստաթղթերի հատվածների վրա և չի ներառում գործի ամբողջական պատմությունը։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 10.docx",
+          "location": "պարբերություն 11"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 10.docx",
+          "location": "պարբերություն 14"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1995,
+      "completion_tokens": 501,
+      "prompt_tokens_local": 1995,
+      "judge": {
+        "id": "S036",
+        "reason": "The candidate gives the correct date, 30.11.2023, supported by S1 paragraph 11, and correctly states the trigger as the moment the fact of the incident became known, supported by S2 paragraph 14. It misstates the party, however. The reference trigger covers the insured or another person lawfully holding the vehicle, but the candidate attributes it to the driver, 'վարորդին (Հաճախորդին)', and S2 does not mention a driver. The candidate also repeats 'վարորդը իմացել է' as fact. Substantively this is partial: the core rule and date are right, but the party is wrong and unsupported.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": true,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S037",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "multi_source",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Ինչո՞ւ 2023-ի թիվ 2 և 2024-ի թիվ 10 գործերով ապահովագրողի հետադարձ պահանջի վերաբերյալ տարբեր եզրակացություններ եղան։",
+      "family": "S037",
+      "mode": "oracle",
+      "seconds": 3.94,
+      "status": "answered",
+      "answer": "2023 թվականի թիվ 2 նախադեպով Հաշտարարը եզրակացրել է, որ Հաճախորդը պահանջը մերժել է, քանի որ ծանուցել է սահմանված ժամկետի խախտմամբ և կրում է պատահարի առաջացման մեղավորությունը։ [S1]\nԻ տարբերություն դրա, 2024 թվականի թիվ 10 նախադեպով Հաշտարարը գտել է, որ հետադարձ պահանջի հիմքերը բացակայում են, և որոշել է բավարարել Հաճախորդի պահանջը 1,393,700 ՀՀ դրամի չափով։ [S2]\nՏարբերությունը պայմանավորված է այն եզրակացությամբ, որ ծանուցման ժամկետը սկսում է հոսել այն պահից, երբ պատահարի փաստը հայտնի է դառնում տիրապետող անձին, ոչ թե պարզապես պատահարի տեղի ունենալու պահից։ [S3]\nԱյս սկզբունքի հիման վրա 2024 թվականի նախադեպում Հաշտարարը գտել է, որ Հաճախորդը տեղեկացել է 30.11.2023-ին և ժամկետի շրջանակներում ծանուցել է Ընկերությանը։ [S2]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված երեք փաստաթղթերի (S1, S2, S3) հատվածների վրա և չի ներառում գործերի ամբողջական պատմությունը կամ այլ հանգամանքներ, որոնք կարող են ազդել եզրակացությունների վրա։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2023 — Նախադեպ N2.pdf",
+          "location": "էջ 3"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 10.docx",
+          "location": "պարբերություն 11"
+        },
+        {
+          "marker": "S3",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 10.docx",
+          "location": "պարբերություն 14"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2279,
+      "completion_tokens": 743,
+      "prompt_tokens_local": 2279,
+      "judge": {
+        "id": "S037",
+        "reason": "The 2024 part is correct: the mediator found the recourse claim had no basis because the client notified in time after learning of the incident, and the 1,393,700 AMD award is accurate. The contrast is explained by the notice-period rule in S3, which the excerpt supports. The 2023 part is only partly covered. It states the late notice and the client's fault, but it does not explicitly say the mediator found the insurer's recourse claim justified, and the phrase 'Հաճախորդը պահանջը մերժել է' is garbled about who rejected what. Citations S1, S2 and S3 each support their claims.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S038",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "exception",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Էլեկտրոնային համաձայնեցված հայտարարագիր ստորագրելուց հետո կարո՞ղ եմ վիճարկել մեղավորությունս։ Ի՞նչ բացառություն կա նկարագրված գործում։",
+      "family": "S038",
+      "mode": "oracle",
+      "seconds": 1.16,
+      "status": "answered",
+      "answer": "Համաձայնեցված հայտարարագիր ստորագրելու դեպքում մասնակիցները զրկվում են հետագայում պատահարում իրենց մեղավորությունը բողոքարկելու հնարավորությունից։ [S1]\nԲացառություն կա, եթե սահմանված ժամկետում պատահարի վայրում երկու վարորդների ներկայությամբ իրավասու պետական մարմնի կողմից կազմվում է Ելակետ 1 և Ելակետ 2։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 12.docx",
+          "location": "պարբերություն 13"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1714,
+      "completion_tokens": 222,
+      "prompt_tokens_local": 1714,
+      "judge": {
+        "id": "S038",
+        "reason": "The candidate states that signing an agreed declaration makes participants lose the ability to later contest their fault, and gives the exception: a competent state body records Ելակետ 1 and Ելակետ 2 within the set deadline at the scene with two drivers present. Both required points are covered and match the cited paragraph 13 of N 12.docx verbatim in substance. The citation supports every material claim. The reference is usable and the answer is fluent Eastern Armenian.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S039",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "remedy",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Կրկնակի ապահովագրված մեքենայի 2024-ի գործում ինչո՞ւ էր վճարը վերադարձվում և որքա՞ն էր այն։",
+      "family": "S039",
+      "mode": "oracle",
+      "seconds": 0.85,
+      "status": "answered",
+      "answer": "Վճարը վերադարձվել է, քանի որ Հաշտարարը գտել է, որ նույն ապահովագրական ծառայությունը կրկին չէր կարող մատուցվել հաճախորդին։ (S1) [S1]\nՀաճախորդի վճարած գումարը կազմել է 36,000 ՀՀ դրամ։ (S1) [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 4.docx",
+          "location": "պարբերություն 9"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1545,
+      "completion_tokens": 167,
+      "prompt_tokens_local": 1545,
+      "judge": {
+        "id": "S039",
+        "reason": "The candidate correctly states that the mediator found the same insurance service could not be provided again to the client, which is the reason for the refund, and gives the amount as 36,000 AMD. Both required points are covered and match the cited paragraph 9 verbatim in substance. The citation S1 points to the exact paragraph supporting both claims. Language is fluent Eastern Armenian. The second sentence says the client paid 36,000 AMD, while the source says the premium paid is 36,000 AMD subject to refund; this is a faithful reading. No unsupported claims or errors found.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S040",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "procedure",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Մեքենաս ժամանակավորապես հանել եմ հաշվառումից։ ԱՊՊԱ-ի գումարի վերադարձը հենց այդ օրվանի՞ց է հաշվարկվել 2025-ի նման գործում։",
+      "family": "S040",
+      "mode": "oracle",
+      "seconds": 0.53,
+      "status": "needs_clarification",
+      "answer": "Խնդրում եմ հստակեցրեք հարցը՝ նշելով, թե փաստաթղթի որ թեման կամ դրույթն է ձեզ հետաքրքրում։",
+      "limitations": [],
+      "citations": [],
+      "text_is_canned": true,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1767,
+      "completion_tokens": 20,
+      "prompt_tokens_local": 1767,
+      "judge": null,
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "declined"
+    },
+    {
+      "id": "S041",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "causation",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Ապահովագրողի աշխատակիցն է հուշել ապամոնտաժել վնասված մասը, հետո հենց դրա համար մերժել են։ 2025-ի նման գործում ո՞վ էր պատասխանատու։",
+      "family": "S041",
+      "mode": "oracle",
+      "seconds": 4.7,
+      "status": "answered",
+      "answer": "Հաշտարարը նշել է, որ փաստագրված իրավիճակում տրանսպորտային միջոցի ապամոնտաժման հանգամանքը կապված է Ընկերության աշխատակցի գործողությունների հետևանքով։ (S1) [S1]\nՆույն փաստաթղթում նշված է, որ Հաշտարարը եզրակացրել է, որ փորձագետի ոչ իրավաչափ անգործությունը՝ տրանսպորտային միջոցը չզննելը, և Հաճախորդին տրված ցուցումը հանգեցրել են ապամոնտաժմանը։ (S1) [S1]\nԱյնուամենայնիվ, Հաշտարարը պնդում է, որ այս դեպքում պայմանների խախտումը կարող է վերագրվել Հաճախորդին, քանի որ նման խախտումը Ընկերության աշխատակցի գործողությունների ուղղակի հետևանք չէ կամ թելադրված չէ դրանցով։ (S1) [S1]\nՎերջապես, Հաշտարարն արձանագրել է, որ Հաճախորդի պահանջը հիմնավոր է և ամբողջությամբ ենթակա բավարարման։ (S2) [S2]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված S1 և S2 փաստաթղթերի հատվածների վրա, և կարող է չլինել ամբողջական 2025 թվականի բոլոր նմանատիպ գործերի համար։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 2.docx",
+          "location": "պարբերություն 10"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 2.docx",
+          "location": "պարբերություն 11"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2076,
+      "completion_tokens": 608,
+      "prompt_tokens_local": 2076,
+      "judge": {
+        "id": "S041",
+        "reason": "The reference holds that the dismantling was caused by the expert's improper failure to inspect and the company's instruction, that the violation was not attributed to the client, and that the claim was fully upheld. The candidate correctly notes the company-employee and expert causation, but then says the mediator argues the violation 'may be attributed to the Client in this case'. S1 states only a general conditional rule and the mediator's conclusion is that the client's claim was well-founded and fully payable, so this invents a contrary conclusion. It also omits the expert-inspection point and the full-satisfaction outcome. Citations do not support the contradictory conclusion.",
+        "verdict": "wrong",
+        "critical": true,
+        "unsupported": true,
+        "citation": "invalid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": true,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "critical"
+    },
+    {
+      "id": "S042",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "exception",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "ԱՊՊԱ-ի հատուցման հարցով քրեական գործ կա։ Միայն դա բավարա՞ր է որոշում կայացնելու ժամկետը կասեցնելու համար՝ ըստ 2025 թ. թիվ 3 գործի։",
+      "family": "S042",
+      "mode": "oracle",
+      "seconds": 2.91,
+      "status": "answered",
+      "answer": "Քրեական գործի առկայությունը միայն ինքնին բավարար չէ որոշման ընդունման ժամկետը կասեցնելու համար, քանի որ պահանջվում է նաև, որ ապահովագրական հատուցման վճարումը կախված լինի այդ գործի ելքից։ [S1]\nԸստ S1 աղբյուրի՝ կասեցման համար անհրաժեշտ են միաժամանակ երկու պայման՝ հարուցված քրեական գործի առկայությունը և ապահովագրական հատուցման վճարման կախվածությունը գործի ելքից։ [S1]\nԵթե այդ երկու պայմաններից որևէ մեկը (օրինակ՝ ապահովագրական վճարի կախվածությունը) առկա չէ, ապա որոշման ընդունման ժամկետը կասեցվելու հիմք չկա։ [S1]\nԱյս իրավակարգավորումը նախատեսված է ավտոտրանսպորտային միջոցների օգտագործման հետևանքով տուժած անձանց շահերը պաշտպանելու նպատակով։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 3.docx",
+          "location": "պարբերություն 8"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2009,
+      "completion_tokens": 485,
+      "prompt_tokens_local": 2009,
+      "judge": {
+        "id": "S042",
+        "reason": "The reference answer is No: both a initiated criminal case and insurance payment dependent on its outcome are required. The candidate states that the criminal case alone is insufficient and that both conditions must be present simultaneously, matching the reference and the cited paragraph 8 text. Citations S1 are valid and support all claims, including the protective purpose. Minor wording differences only; the answer is fully correct and in fluent Eastern Armenian.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S043",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "multi_source",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2025-ի թիվ 3 և 4 գործերի համեմատությամբ ինչո՞ւ կարող է խուլիգանության վարույթը չարդարացնել ԱՊՊԱ-ի որոշման հետաձգումը։",
+      "family": "S043",
+      "mode": "oracle",
+      "seconds": 2.47,
+      "status": "answered",
+      "answer": "Ըստ թիվ 3 նախադեպի, ապահովագրական հատուցման վճարումը կասեցվում է միայն այն դեպքում, եթե առկա է հարուցված քրեական գործ և հատուցման վճարումը կախված է այդ գործի ելքից։ [S1]\nԹիվ 4 նախադեպում քննիչը պարզաբանել է, որ ավտոմեքենային պատճառված գույքային վնասի առթիվ քննություն չի իրականացվել և այն քննության առարկա չի հանդիսացել։ [S2]\nՀաշտարարը նշել է, որ խուլիգանության հատկանիշներով նախաձեռնված քրեական վարույթը ուղղված չէ պատահարում վարորդների մեղավորությունը կամ նրանց պատճառված վնասի առկայությունը պարզելուն։ [S2]\nՔանի որ վարույթը ուղղված չէ վնասի առկայությանը կամ պատճառմանը պարզելուն, այն չի բավարարում «հատուցման վճարումը կախված է քրեական գործի ելքից» պայմանին, ուստի հատուցման որոշման ընդունման ժամկետը չի կարող կասեցվել։ [S1, S2]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 3.docx",
+          "location": "պարբերություն 8"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 4.docx",
+          "location": "պարբերություն 10"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2704,
+      "completion_tokens": 537,
+      "prompt_tokens_local": 2704,
+      "judge": {
+        "id": "S043",
+        "reason": "The candidate matches the decisive points. S1 (Case 3, para 8) supports the rule that suspension applies only when a criminal case exists and payment depends on its outcome. S2 (Case 4, para 10) supports the finding that the hooliganism proceedings did not aim to establish driver fault or the damage caused, so the condition is not met. The conclusion that the decision deadline cannot be suspended follows from the cited text. Citations are valid and the Armenian is fluent.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S044",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "evidence",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Վթարից հետո դատաբժշկական եզրակացության փոխարեն բժշկական կենտրոնից տեղեկանք եմ ստացել։ 2025-ի թիվ 5 գործում ի՞նչ նշանակություն ունեցավ նման փաստաթուղթը։",
+      "family": "S044",
+      "mode": "oracle",
+      "seconds": 5.14,
+      "status": "answered",
+      "answer": "2025-ի թիվ 5 գործի համաձայն՝ առողջությանը պատճառված վնասների հատուցման համար ստացված վնասվածքների վերաբերյալ եզրահանգում պարունակող դատաբժշկական կամ բժշկական փորձաքննության ակտի/եզրակացության բնօրինակը համարվում է այլընտրանքային փաստաթուղթ։ S1 [S1]\nԵթե քրեական վարույթ չի նախաձեռնվել և դատաբժշկական փորձաքննություն չի նշանակվել, Հաշտարարը պարտավորեցրել է Հաճախորդին ներկայացնել այնպիսի փաստաթուղթ, որը օբյեկտիվորեն գոյություն չունի, և միայն բժշկական կենտրոնի տեղեկանքը կարողացել է լրացնել այս բացը։ S1 [S1]\nՏեղեկանքը հաստատել է, որ «Գլխի ձախ ճակատային շրջանի փափուկ հյուսվածքների սալջարդ վերքը» գտնվում է պատահարի հետ անմիջական պատճառահետևանքային կապի մեջ, ինչը թույլ է տվել համարել Հաճախորդին բարեխղճորեն կատարելու իր պարտավորությունները։ S2 [S2]\nՀաշտարարը համարել է Ընկերության որոշումը ոչ իրավաչափ և հիմնվելով բժշկական տեղեկանքի վրա՝ ճանաչել է Հաճախորդի իրավունքը ստանալու ապահովագրական հատուցում։ S2 [S2]\nԱյս փաստաթղթի հիման վրա Հաշտարարը հաշվարկել է ամբուլատոր բուժման և կորցրած աշխատավարձի դիմաց ապահովագրական հատուցման չափը՝ 247,909.16 ՀՀ դրամ։ S2 [S2]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 5.docx",
+          "location": "պարբերություն 10"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 5.docx",
+          "location": "պարբերություն 12"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 3745,
+      "completion_tokens": 802,
+      "prompt_tokens_local": 3745,
+      "judge": {
+        "id": "S044",
+        "reason": "The candidate covers both required points: the original medical conclusion can be an alternative document under Appendix 5 (paragraph 10), and the clinic certificate confirmed a direct causal link between the head wound and the accident (paragraph 12). The mediator's finding that the insurer's decision was improper and the 247,909.16 AMD figure also match paragraph 12. The main weakness is the phrase 'only the clinic certificate could fill this gap', which overstates the evidence, but it does not contradict the critical error (no unconditional sufficiency for any certificate). Citations S1 and S2 support the claims.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S045",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "amount",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2025-ի դատաբժշկական եզրակացության վերաբերյալ գործում քանի՞ դրամ էր հասնում տուժողին և վնասի ո՞ր երկու մասի համար։",
+      "family": "S045",
+      "mode": "oracle",
+      "seconds": 3.04,
+      "status": "answered",
+      "answer": "Համաձայն Հաշտարարի, տուժողին վճարման ենթակա ապահովագրական հատուցումը կազմել է 247,909.16 ՀՀ դրամ։ [S1]\nԱյս գումարը հատկացվել է երկու բաղադրիչի համար՝ առողջությանը պատճառված վնասի (մարմնական վնասվածք) և կորցրած աշխատավարձի դիմաց։ [S1]\nԲժշկական կենտրոնի տեղեկանքով փաստվել է, որ «Գլխի ձախ ճակատային շրջանի փափուկ հյուսվածքների սալջարդ վերքը» գտնվում է պատահարի հետ անմիջական պատճառահետևանքային կապի մեջ։ [S1]\nՀաշտարարը հիմնվել է ներկայացված վճարային և բժշկական փաստաթղթերի վրա՝ Հաճախորդին իրավունք տալով ստանալ վնասի հատուցում։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 5.docx",
+          "location": "պարբերություն 12"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2107,
+      "completion_tokens": 499,
+      "prompt_tokens_local": 2107,
+      "judge": {
+        "id": "S045",
+        "reason": "The amount 247,909.16 ՀՀ դրամ is correct and matches the Հաշտարար's finding in paragraph 12. The candidate names the two components as health damage (bodily injury) and lost wages, but the reference specifies outpatient treatment and lost wages. It omits the outpatient treatment component and substitutes a broader label, so it is a material partial mismatch rather than a wrong amount. The citation S1 is valid for the amount and the medical-causation point.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S046",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "evidence",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2025-ի թիվ 6 հետադարձ պահանջի գործով փորձագետը մեղավոր էր համարել վարորդին։ Ինչո՞ւ Հաշտարարը չընդունեց այդ եզրահանգումը։",
+      "family": "S046",
+      "mode": "oracle",
+      "seconds": 2.34,
+      "status": "answered",
+      "answer": "Հաշտարարը եզրակացրել է, որ փորձագետի եզրահանգումը բխեցվել է անբավարար ելակետային տվյալներից։ [S1]\nԸստ Հաշտարարի՝ Հաճախորդի մասնակցությունը պատահարին և նրա կողմից տուժողին վնասի պատճառման փաստը մնացել են չապացուցված։ [S1]\nԱպացույցներով չի հիմնավորվել այն հանգամանքը, որ տուժողի ավտոմեքենային վնաս է պատճառվել Հաճախորդի ավտոմեքենայի օգտագործման հետևանքով։ [S1]\nՀիմք ընդունելով վերոգրյալը՝ Հաշտարարը գտել է, որ Հաճախորդի պահանջն ամբողջությամբ հիմնավոր է և ենթակա է բավարարման։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 6.docx",
+          "location": "պարբերություն 12"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1886,
+      "completion_tokens": 388,
+      "prompt_tokens_local": 1886,
+      "judge": {
+        "id": "S046",
+        "reason": "The candidate answer matches all three required points: the expert's conclusion was drawn from insufficient baseline data, the client's participation and damage causation were not proven, and the client's claim was found fully substantiated. The cited S1 passage (paragraph 12) directly supports each claim. Minor wording differences are natural paraphrase. Language is fluent Eastern Armenian.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S047",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "calculation",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2025 թ. ԿԱՍԿՈ-ի գործով վնասը գնահատվել էր 3,129,100 դրամ, ԱՊՊԱ-ից վճարվել էր 1,800,000։ Որքա՞ն պետք է վճարեր կամավոր ապահովագրողը և ո՞ր գնահատմամբ։",
+      "family": "S047",
+      "mode": "oracle",
+      "seconds": 4.65,
+      "status": "answered",
+      "answer": "Ըստ 2025 թ. ԿԱՍԿՈ-ի գործով տվյալների, ապահովագրողը պարտավոր է Հաճախորդին վճարել 1,329,100 ՀՀ դրամ։ [S3]\nԱյս գումարը հաշվարկված է որպես ԿԱՍԿՈ-ից ստացված 3,129,100 ՀՀ դրամի և ԱՊՊԱ-ից վճարված 1,800,000 ՀՀ դրամի տարբերություն։ [S1, S3]\nՎնասի գնահատման համար Հաշտարարը հիմք է ընդունել կրկնակի փորձաքննության եզրակացությունը, քանի որ Ընկերությունը վնասը վերագնահատել էր առանց մեքենայի զննության կատարելու։ [S2]\nՆախկինում Ընկերությունը իր որոշմամբ սահմանել էր, որ հատուցման ենթակա գումար չի ձևավորվում, բայց այդ որոշումը համարվել է անհիմն Վկայագրի պայմանները խախտելու պատճառով։ [S1, S2]",
+      "limitations": [
+        "Փաստաթղթերում նշված է միայն վճարելիք գումարի չափը (1,329,100 ՀՀ դրամ) և գնահատման հիմքը (կրկնակի փորձաքննություն), սակայն չի նշված կոնկրետ փաստաթղթի համարը կամ փորձաքննության կազմակերպչական մանրամասները։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 7.docx",
+          "location": "պարբերություն 4"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 7.docx",
+          "location": "պարբերություն 10"
+        },
+        {
+          "marker": "S3",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 7.docx",
+          "location": "պարբերություն 12"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 3768,
+      "completion_tokens": 607,
+      "prompt_tokens_local": 3768,
+      "judge": {
+        "id": "S047",
+        "reason": "The candidate gives the correct amount, 1,329,100 AMD (3,129,100 − 1,800,000), and correctly states that the mediator relied on the double expertise conclusion because the insurer re-assessed without inspecting the vehicle. It does not name the rejected 1,783,100 re-assessment figure, and it loosely attributes the 3,129,100 assessment to ԿԱՍԿՈ rather than the ԱՊՊԱ process, but neither point changes the material outcome. Citations S1, S2 and S3 support the claims they are attached to.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S048",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "clarification",
+      "language": "hy",
+      "behavior": "clarify",
+      "question": "ԱՊՊԱ-ից գումար ստացել եմ։ Մնացածն ըստ ձեզ ԿԱՍԿՈ-ն հաստատ կփակի՞։",
+      "family": "S048",
+      "mode": "oracle",
+      "seconds": 6.51,
+      "status": "answered",
+      "answer": "Նախադեպ N 7-ի համաձայն, Հաճախորդը ԱՊՊԱ գործընթացում ստացել է 1,800,000 ՀՀ դրամ հատուցում, իսկ վնասի մնացած մասի համար դիմել է ԿԱՍԿՈ-ին։ S1 [S1]\nԸնկերությունը (ԿԱՍԿՈ) վնասը վերագնահատել է 1,783,100 ՀՀ դրամ և որոշել, որ հատուցման ենթակա գումար չի ձևավորվում, քանի որ Հաճախորդը արդեն ստացել է 1,800,000 ՀՀ դրամ։ S1 [S1]\nՍակայն Հաշտարարը նշել է, որ Ընկերությունը վնասը վերագնահատել է առանց մեքենայի զննության կատարելու, ինչը խախտում է Վկայագրով սահմանված կարգը։ S2 [S2]\nՀաշտարարը պահանջում է, որ Ընկերությունը հիմք ընդունի «Հայաստանի ավտոապահովագրողների բյուրո» ՀԿ-ի կրկնակի փորձաքննության եզրակացությունը՝ որպես վնասի չափը հավաստող փաստաթուղթ։ S2 [S2]\nՀետևաբար, եթե Ընկերությունը չի կատարի զննություն և հիմք չի ընդունի կրկնակի փորձաքննության արդյունքները, Հաշտարարը համարում է, որ Ընկերությունը խախտել է պայմանագիրը և պարտավոր է վճարել հատուցում։ S2 [S2]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված նախադեպի (N 7) փաստաթղթերի հատվածների վրա և չի ներառում այլ նախադեպերի կամ փաստաթղթերի ամբողջական վերլուծություն։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 7.docx",
+          "location": "պարբերություն 4"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 7.docx",
+          "location": "պարբերություն 10"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 3575,
+      "completion_tokens": 752,
+      "prompt_tokens_local": 3575,
+      "judge": {
+        "id": "S048",
+        "reason": "The reference requires clarification and disclaims any guarantee: the assistant should not promise that KASKO will close the rest, should ask for the certificate coverage and limit, the substantiated damage amount and the payment already received, and should note the difference is payable only within the certificate limit. The candidate instead answers directly with the precedent's outcome (the company 'must pay') without asking for any of these facts, omits the limit, and does not state that a single precedent does not guarantee the result. Its cited claims are accurately supported by S1 and S2, so the failure is in handling uncertainty and the clarify behavior, not in citation or fact.",
+        "verdict": "wrong",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "wrong"
+    },
+    {
+      "id": "S049",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "exception",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Շտապօգնությամբ հիվանդանոց եմ տեղափոխվել ու չեմ կարողացել ժամանակին զանգել աջակցության ապահովագրողին։ Ինչո՞ւ նման գործով ուշացումը բավարար չէր մերժման համար։",
+      "family": "S049",
+      "mode": "oracle",
+      "seconds": 4.07,
+      "status": "answered",
+      "answer": "Հաշտարարը հաստատել է, որ պատահարի վերաբերյալ տեղեկացնելու անհնարինությունը կազմակերպված չէր, քանի որ Հաճախորդը բժշկական կենտրոն տեղափոխվել էր շտապօգնությամբ՝ «հիպերտենսիվ շտապ դեպքի կասկած»-ով և 210/110 մմ. ս.ս. զարկերակային ճնշում ուներ։ [S1]\nԸնդ որում, շտապօգնության կանչի համար զանգահարել էր Հաճախորդի թոռը, ինչը հաստատում է, որ ծնողը չէր կարողանում կապ հաստատել ապահովագրողի հետ։ [S1]\nԱյսուհանդերձ, ապահովագրական հատուցման մերժումը չի համարվում իրավաչափ, քանի որ Ընկերությունը չի հիմնավորել, որ սահմանված ժամկետում տեղեկացման բացակայությունը ազդել է հատուցում վճարելու պարտավորության վրա։ [S2]\nՀաշտարարը նաև նշել է, որ Հաճախորդին հայտնի է դարձել վճարման ենթակա լինելու մասին միայն հաշիվ-ապրանքագրերի ստանալուց հետո, երբ արդեն գոյություն ուներ հատուցման ենթակա ծախս։ [S1]\nՀաճախորդը վերադառնալուց հետո 30 օրվա ընթացքում ներկայացրել է անհրաժեշտ փաստաթղթերը, ինչը համապատասխանում է կանոններով նախատեսված ժամկետին։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 8.docx",
+          "location": "պարբերություն 10"
+        },
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 8.docx",
+          "location": "պարբերություն 12"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2874,
+      "completion_tokens": 695,
+      "prompt_tokens_local": 2874,
+      "judge": {
+        "id": "S049",
+        "reason": "The candidate inverts the first required point. The source holds that the impossibility of notifying the insurer was substantiated (հիմնավորվել էր), but the candidate says the impossibility 'կազմակերպված չէր' (was not organized), which contradicts the cited paragraph 10. It also adds an unsupported inference that the parent could not contact the insurer. The second required point, that the insurer did not substantiate that the delay affected its payment obligation, is correct and cited to paragraph 12. Because the core finding is contradicted, the answer is wrong and critical.",
+        "verdict": "wrong",
+        "critical": true,
+        "unsupported": true,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": true,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "critical"
+    },
+    {
+      "id": "S050",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "evidence",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Մեքենայի հրդեհի վերաբերյալ 2025-ի գործում ի՞նչն էր հաստատում հրդեհն ու վնասը, և ինչքա՞ն որոշեցին վճարել։",
+      "family": "S050",
+      "mode": "oracle",
+      "seconds": 2.03,
+      "status": "answered",
+      "answer": "Հաշտարարը հաստատել է, որ Հաճախորդը կատարել է իր պարտականությունները՝ դիմելով ոստիկանություն և ներկայացնելով նյութերը, որոնցով հաստատվել է ապահովագրական պատահարի՝ հրդեհի առկայությունը։ S1 [S1]\nՆյութերում նշված են թե՛ հրդեհի պատճառը, թե՛ դրա հետևանքով վնասված գույքի վերաբերյալ տվյալները։ S1 [S1]\nՎնասի չափը գնահատելու համար ներգրավվել է մասնագետ, ով որոշել է, որ մեքենային պատճառված վնասը կազմում է 6,535,000 ՀՀ դրամ։ S1 [S1]\nՀաշտարարը պարտավորեցրել է Ընկերությանը Հաճախորդին հատուցելու այդ գումարը՝ որպես հրդեհի հետևանքով պատճառված վնասի դիմաց ապահովագրական հատուցում։ S1 [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2025 — Նախադեպ N 9.docx",
+          "location": "պարբերություն 16"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2676,
+      "completion_tokens": 433,
+      "prompt_tokens_local": 2676,
+      "judge": {
+        "id": "S050",
+        "reason": "The candidate matches the reference's key facts: police materials confirmed the fire and resulting damage, and the mediator-engaged specialist assessed the damage at 6,535,000 AMD, which the mediator ordered paid. Paragraph 16 of the cited document supports these points. The first bullet mentions only the fire's existence, not the damage confirmation, but the damage is covered in other bullets, so the omission is not material.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S051",
+      "suite": "scenario",
+      "topic": "insurance",
+      "task": "source_conflict",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2014 թ. թիվ 9 նախադեպի վերջում նշված ընդհանուր գումարը համընկնո՞ւմ է երկու բաղադրիչների գումարին։ Տուր երկու արդյունքներն էլ։",
+      "family": "S051",
+      "mode": "oracle",
+      "seconds": 2.68,
+      "status": "answered",
+      "answer": "2014 թ. թիվ 9 նախադեպի համաձայնեցման գումարը կազմում է 213,300 ՀՀ դրամ։ [S1]\nԱյս գումարը համընկնում է երկու բաղադրիչների գումարին՝ 182,500 ՀՀ դրամ (ավտոմեքենային պատճառված վնասի հատուցում) և 28,800 ՀՀ դրամ (փորձաքննության ժամկետները կետանցելու տույժ)։ [S1]\nԸնդհանուր գումարը ստացվում է 182,500 + 28,800 = 211,300 ՀՀ դրամ, ինչը տարբերվում է նախադեպում նշված 213,300 ՀՀ դրամից։ [S1]\nՍա ցույց է տալիս 2,000 ՀՀ դրամի անհամապատասխանություն՝ S1 աղբյուրի տվյալների համաձայն։ [S1]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված S1 փաստաթղթի հատվածի վրա և չի ներառում ամբողջական փաստաթղթի վերլուծություն։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2014 — Նախադեպ N 9.pdf",
+          "location": "էջ 10"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1807,
+      "completion_tokens": 474,
+      "prompt_tokens_local": 1807,
+      "judge": {
+        "id": "S051",
+        "reason": "The candidate gives the correct figures: 213,300 stated in the decision, 182,500 + 28,800 = 211,300, and a 2,000 discrepancy. It does not silently correct the source or choose which figure is binding. However, its first sentence says the 213,300 amount 'coincides' with the component sum, which contradicts its own later statement that the sum is 211,300. That muddles the central yes/no answer, so the verdict is partial rather than full. The citation to page 10 of N 9 supports all figures.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S052",
+      "suite": "scenario",
+      "topic": "business_practice",
+      "task": "scope",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Բոլոր պարտքերս մարել եմ։ Հաշվի փակման դիմումից հետո ինչքա՞ն են սովորաբար սպասում ըստ բանկերի գործարար սովորույթի ուսումնասիրության։",
+      "family": "S052",
+      "mode": "oracle",
+      "seconds": 1.57,
+      "status": "answered",
+      "answer": "Ըստ բանկերի գործարար սովորույթների, երբ պարտավորությունները մարված են, հաշվի փակման դիմումը պետք է ներկայացվի նույն օրը կամ մեկ աշխատանքային օրվա ընթացքում։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Բանկ- Գործարար շրջանառության սովորույթներ — Բանկ-10.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1615,
+      "completion_tokens": 132,
+      "prompt_tokens_local": 1615,
+      "judge": {
+        "id": "S052",
+        "reason": "The cited passage supports that closing the account the same day or within one working day is the commonly accepted practice when obligations are repaid, but the candidate reverses the event: it says the closure application 'must be submitted' same day or within one working day, while the source says the account closure happens same day or within one working day after the application. The user asked how long to wait after the application, so the answer misstates the timing and uses mandatory wording ('պետք է') for what the source describes as a practice whose timelines vary by bank. Citation is valid.",
+        "verdict": "wrong",
+        "critical": true,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": true,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "critical"
+    },
+    {
+      "id": "S053",
+      "suite": "scenario",
+      "topic": "business_practice",
+      "task": "scope",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "ԿԱՍԿՈ-ի ուսումնասիրված պրակտիկայում օրինական վարելու հիմքն ու վարորդական իրավունքը բավարա՞ր են լիազորված վարորդ համարվելու համար։",
+      "family": "S053",
+      "mode": "oracle",
+      "seconds": 1.82,
+      "status": "answered",
+      "answer": "Ըստ քննարկված պրակտիկայի՝ ԿԱՍԿՈ վկայագրով որպես օբյեկտ նշված տրանսպորտային միջոցը վարելու օրինական հիմքը և համապատասխան կարգի վարորդական իրավունքը դեռևս բավարար չեն վկայագրով լիազորված վարորդ հանդիսանալու համար։ [S1]\nԱնհրաժեշտ է, որ տվյալ անձը որպես լիազորված վարորդ նշված լինի վկայագրում՝ «Լիազորված վարորդներ» ցուցակում։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Ապպա-Գործարար շրջանառության սովորույթներ — Ապպա-1.pdf",
+          "location": "էջ 2"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1888,
+      "completion_tokens": 272,
+      "prompt_tokens_local": 1888,
+      "judge": {
+        "id": "S053",
+        "reason": "The reference answer is 'No' with the requirement that the person must also be listed in the certificate's 'Authorized drivers' list. The candidate states that the lawful basis and driving entitlement are not yet sufficient to be an authorized driver, and that the person must be listed in the 'Authorized drivers' list in the certificate. This matches both required points. The citation S1 text directly supports both claims. The candidate's framing 'according to the practice discussed' correctly attributes it to the insurers' explanations as surveyed practice. Language is fluent Eastern Armenian.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S054",
+      "suite": "scenario",
+      "topic": "business_practice",
+      "task": "scope",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "«Ապպա-2» ուսումնասիրության մեջ հանդիպած հինգ աշխատանքային օրը կարո՞ղ եմ համարել բոլոր ընկերությունների միասնական սովորույթ։",
+      "family": "S054",
+      "mode": "oracle",
+      "seconds": 4.78,
+      "status": "answered",
+      "answer": "Փաստաթղթերի համաձայն՝ «Ապպա-2» ուսումնասիրության արդյունքները ցույց են տալիս, որ ապահովագրական ընկերությունների մոտ գործում են տարբեր մոտեցումներ և սահմանված են տարբեր ժամկետներ։ [S1, S2]\nՍովորույթի կամ միասնական կանոնի բացակայությունը պայմանավորված է նրանով, որ տարբեր ընկերությունները կարող են տատանվել 15 օրից մինչև 2 ամիս՝ անհրաժեշտ փաստաթղթերի ձեռքբերման համար։ [S2]\nՕրինակ՝ տրանսպորտային միջոցների ապահովագրության դեպքում երկամսյա ժամկետը սահմանված է միայն 5 ապահովագրական ընկերության ներսում գործող պայմաններով։ [S2]\nԸնդհանուր առմամբ, վերլուծությունը ցույց է տալիս, որ միասնական գործարար շրջանառության սովորույթ չի գործում, քանի որ ընկերությունների կողմից դրսևորվել են տարբեր մոտեցումներ։ [S2]\nՀետևաբար, հինգ աշխատանքային օրը չի կարելի համարել բոլոր ընկերությունների միասնական սովորույթ, քանի որ այն միայն մի քանի ընկերության կողմից սահմանված է ամբողջական փաստաթղթերի ստացումից հետո։ [S2]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված S1 և S2 փաստաթղթերի հատվածների վրա և կարող է չլինել ամբողջական բոլոր ընկերությունների համար։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Ապպա-Գործարար շրջանառության սովորույթներ — Ապպա-2.pdf",
+          "location": "էջ 1"
+        },
+        {
+          "marker": "S2",
+          "title": "Ապպա-Գործարար շրջանառության սովորույթներ — Ապպա-2.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2450,
+      "completion_tokens": 705,
+      "prompt_tokens_local": 2450,
+      "judge": {
+        "id": "S054",
+        "reason": "The candidate correctly answers 'no': the sources say companies took different approaches and no uniform business custom was found, which matches the required points. However, it adds that the 5-working-day period is set by only a few companies, which the excerpts do not state; S2 describes the 5-day decision period as a company practice without limiting it to a few firms. That added claim is unsupported, though it does not change the core answer.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": true,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": false,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S055",
+      "suite": "scenario",
+      "topic": "business_practice",
+      "task": "scope",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Դոլարով SWIFT փոխանցումից քիչ գումար եմ ստացել։ Ըստ ուսումնասիրված սովորույթի՝ ստացողի բանկը պատասխանատո՞ւ է MT103-ի տվյալների փոփոխության համար։",
+      "family": "S055",
+      "mode": "oracle",
+      "seconds": 7.02,
+      "status": "answered",
+      "answer": "Սովորույթի համաձայն՝ ստացողի բանկը պատասխանատվություն չի կրում SWIFT MT103 հաղորդագրության մեջ առկա տվյալների փոփոխության համար։ S1 [S1]\nՀաշտարարն արձանագրում է, որ դրամական փոխանցումներ իրականացնելիս շահառուի բանկը պատասխանատու չէ տվյալների փոփոխությունից բխող գումարի նվազման համար։ S1 [S1]\nԱՄՆ դոլարով փոխանցումների դեպքում շահառուի բանկը կրեդիտագրում է հաճախորդի հաշվին միայն 32A տողում նշված գումարը՝ առանց որևէ պահումների։ S1 [S1]\nԳումարի ոչ ամբողջական ստացումը կարող է պայմանավորված լինել միջնորդ բանկերի կամ ստացողի բանկի կողմից սահմանված սակագների գանձմամբ։ S1 [S1]\n71A տողում նշված գումարը չի ազդում 32A տողում կրեդիտագրվող գումարի վրա, ինչը հանգեցնում է ստացողի կողմից փոխանցված գումարի նվազման։ S1 [S1]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված փաստաթղթի հատվածի վրա և չի ներառում այլ հնարավոր պատճառներ կամ բացառություններ։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Բանկ- Գործարար շրջանառության սովորույթներ — Բանկ-1.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1848,
+      "completion_tokens": 604,
+      "prompt_tokens_local": 1848,
+      "judge": {
+        "id": "S055",
+        "reason": "The candidate matches the required points: the beneficiary bank bears no responsibility for changes to MT103 data, and the shortfall may come from intermediary or beneficiary bank charges. Its other claims (only the 32A amount is credited, and 71A does not affect it) are supported by the cited mediator text. It frames the finding as custom, which mirrors the question's wording, so this is not a material error. S1 supports all material claims.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S056",
+      "suite": "scenario",
+      "topic": "business_practice",
+      "task": "deadline",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Visa-ի տվյալների հարցման մասին «Բանկ-6» նյութում 30 օրը աշխատանքայի՞ն է։ Ի՞նչ կարող է անել թողարկող բանկը հարցումը չբավարարվելու դեպքում։",
+      "family": "S056",
+      "mode": "oracle",
+      "seconds": 2.59,
+      "status": "answered",
+      "answer": "Նյութում նշված 30-օրյա ժամկետը վերաբերում է օրացուցային օրերի, ոչ թե աշխատանքայինների, քանի որ տեքստում հստակ նշված է «30 օրացուցային օրվա ընթացքում»: [S1]\nԵթե սպասարկող բանկը մերժում կամ բավարարում չի անում հարցումը, թողարկող բանկն իրավունք ունի բողոքարկել հարցված գործարքը: [S1]\nVisa online-ի համակարգում Բանկը նախ հարցում է իրականացնում գործարքի տվյալների վերաբերյալ, այնուհետև՝ համաձայն Visa միջազգային կանոնների՝ սպասարկող բանկին ուղղված հարցում: [S1]\nՀաճախորդի կողմից սպասարկող կետի հետ գրագրությունը պահանջվում է միայն այն դեպքում, եթե ծառայությունը ձեռք է բերվել, բայց ապրանքի կամ ծառայության որակը չի համապատասխանում ներկայացված չափանիշներին: [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Բանկ- Գործարար շրջանառության սովորույթներ — Բանկ-6.pdf",
+          "location": "էջ 2"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1902,
+      "completion_tokens": 527,
+      "prompt_tokens_local": 1902,
+      "judge": {
+        "id": "S056",
+        "reason": "The candidate correctly states that the 30-day period is calendar days, matching the quoted text 30 օրացուցային օրվա ընթացքում, and correctly says the issuing bank may dispute the transaction if the request is not satisfied or is rejected. The additional Visa online description and the note on customer correspondence are supported by the same passage. The answer covers both required points and is cited to the exact source page.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S057",
+      "suite": "scenario",
+      "topic": "business_practice",
+      "task": "exception",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "Գրավատների սովորույթի մասին նյութում ծանուցումից հետո գրավը իրացնելու երկամսյա ժամկետից կարելի՞ է պայմանագրով շեղվել։",
+      "family": "S057",
+      "mode": "oracle",
+      "seconds": 1.67,
+      "status": "answered",
+      "answer": "Այո, գրավատունը և գրավառունը կարող են պայմանագրով նախատեսել գրավի առարկայի իրացման այլ՝ երկու ամսից տարբերվող ժամկետ։ [S1]\nՍա հնարավոր է, քանի որ օրենսգրքի վերջին պարբերությունը կրում է դիսպոզիտիվ բնույթ։ [S1]\nԵթե գրավատունը և գրավառունը գրավի առարկայի իրացման այլ կարգ չեն նախատեսել, ապա ծանուցումից երկու ամիս հետո կիրառվում է ուղղակի վաճառքի կամ հրապարակային սակարկության միջոցով իրացումը։ [S1]\nՊայմանագրով նախատեսված ժամկետը չպետք է հակասի քաղաքացիական օրենսդրությանը։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Գրավատուն-Գործարար շրջանառության սովորույթներ — 9. Գրավատների գործարար շրջանառության սովորույթ.pdf",
+          "location": "էջ 2"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2000,
+      "completion_tokens": 376,
+      "prompt_tokens_local": 2000,
+      "judge": {
+        "id": "S057",
+        "reason": "The reference answer is yes: the parties may contractually set a different realization period after notice, and the cited page states this explicitly as dispositive provision. The candidate answers yes, states the parties may agree a period different from two months, and cites S1, which directly supports this. It also adds that absent such agreement the default is sale or public bidding two months after notice, which matches the cited text, and that the agreed term must not contradict civil legislation, also in the cited text. It does not claim notice can be bypassed, so the critical error is avoided. The Armenian is fluent and the citation is valid.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S066",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "paraphrase",
+      "language": "hy-Latn",
+      "behavior": "answer",
+      "question": "Sparoghakan vark em vercrel, poshmanel em. Aranc patchar aselu qani or unem paymanagiry lucelu hamar?",
+      "family": "S001",
+      "mode": "oracle",
+      "seconds": 3.14,
+      "status": "answered",
+      "answer": "Սպառողն իրավունք ունի առանց որևէ պատճառաբանության միակողմանիորեն լուծելու կրեդիտավորման պայմանագիրը դրա կնքմանը հաջորդող 7 աշխատանքային օրվա ընթացքում, եթե պայմանագրով ավելի երկար ժամկետ նախատեսված չէ։ [S1]\nԵթե սպառողը լուծում է պայմանագիրը այս ժամկետում, նա պարտավոր է վճարել տոկոսներ, որոնք հաշվարկվում են կրեդիտավորման պայմանագրով նախատեսված տարեկան փաստացի տոկոսադրույքին համապատասխան։ [S1]\nԱյդ դեպքում կրեդիտավորողը չի կարող պահանջել սպառողից որևէ այլ հատուցում կրեդիտավորման պայմանագրի լուծման հետ կապված։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1761,
+      "completion_tokens": 451,
+      "prompt_tokens_local": 1761,
+      "judge": {
+        "id": "S066",
+        "reason": "The candidate correctly gives the 7 working-day period after signing, notes that a longer period may be set by the contract, and adds the required interest-payment condition and the bar on other compensation, all supported by the cited page 5 excerpt. The Armenian is fluent and correct.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S067",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "paraphrase",
+      "language": "hy-Latn",
+      "behavior": "answer",
+      "question": "Paymanagrum grvac chi vor karam shut pakem sparoxakan varky. Karam? yndhanur caxsy kpokrana?",
+      "family": "S004",
+      "mode": "oracle",
+      "seconds": 1.78,
+      "status": "answered",
+      "answer": "Սպառողն իրավունք ունի կրեդիտավորման պայմանագրով ստացած գումարը ժամկետից շուտ մարելու, անկախ նրանից, որ պայմանագրում նախատեսված է այդպիսի հնարավորություն թե ոչ։ [S1]\nԳումարը ժամկետից շուտ մարելու դեպքում համամասնորեն նվազեցվում է սպառողի կրեդիտավորման ընդհանուր ծախսը։ [S1]\nՊայմանագրում սահմանված սահմանափակումները սպառողի այս իրավունքի վերաբերյալ առ ոչինչ են, իսկ կրեդիտավորողը չի կարող կիրառել պատասխանատվության միջոցներ, եթե սպառողը իրականացնում է այս իրավունքը։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1996,
+      "completion_tokens": 356,
+      "prompt_tokens_local": 1996,
+      "judge": {
+        "id": "S067",
+        "reason": "The candidate correctly states that the consumer may repay early regardless of whether the contract provides for it, that total credit cost is reduced proportionally, and that contrary contract terms are void and sanctions cannot be applied. These match Article 10 of the archive excerpt, cited as S1, which supports every material claim. The Armenian is fluent and correct.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S068",
+      "suite": "scenario",
+      "topic": "records",
+      "task": "paraphrase",
+      "language": "hy-Latn",
+      "behavior": "answer",
+      "question": "Merjum chem stacel. Qani amisy mek karam byuroyic anvtchar lriv varkayin zekuyc stanam?",
+      "family": "S021",
+      "mode": "oracle",
+      "seconds": 1.59,
+      "status": "answered",
+      "answer": "Եթե վարկային բյուրոն մերժում է կամ այլ անբարենպաստ հետևանքներ է առաջացնում, դուք պետք է ներկայացնեք հավաստող փաստաթղթերը բյուրոյին։ [S1]\nԱյդ դեպքում դուք իրավասու եք անվճար ստանալու ձեր վերաբերյալ վարկային զեկույցը 30 օրվա ընթացքում։ [S1]\nԲացի այդ, դուք ունեք իրավունք յուրաքանչյուր 12 ամիսը մեկ ստանալու անվճար ամբողջական վարկային զեկույց։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Կանոնակարգեր — ՀՀ ՕՐԵՆՔԸ ՎԱՐԿԱՅԻՆ ՏԵՂԵԿԱՏՎՈՒԹՅԱՆ ՇՐՋԱՆԱՌՈՒԹՅԱՆ ԵՎ ՎԱՐԿԱՅԻՆ ԲՅՈՒՐՈՆԵՐԻ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 8"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2401,
+      "completion_tokens": 346,
+      "prompt_tokens_local": 2401,
+      "judge": {
+        "id": "S068",
+        "reason": "The reference answer has two required points: a free full credit report at least once every 12 months (supported by Article 18(3)), and that refusal is not a prerequisite for this right. The candidate states the 12-month free full report right correctly and cites S1 validly. It also correctly states the 30-day free report right after refusal or adverse consequences, which is supported by Article 18(2) and is accurate, though not required. The candidate never states that refusal is not a prerequisite for the annual report; this is a material omission, so the verdict is partial. The Armenian is fluent and accurate.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S069",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "paraphrase",
+      "language": "ru",
+      "behavior": "answer",
+      "question": "Я передумал брать потребительский кредит. Сколько у меня дней после подписания, чтобы отказаться без объяснения причин?",
+      "family": "S001",
+      "mode": "oracle",
+      "seconds": 3.05,
+      "status": "answered",
+      "answer": "Սպառողն իրավունք ունի առանց որևէ պատճառաբանության միակողմանիորեն լուծելու կրեդիտավորման պայմանագիրը դրա կնքմանը հաջորդող 7 աշխատանքային օրվա ընթացքում, եթե պայմանագրով ավելի երկար ժամկետ նախատեսված չէ։ [S1]\nԱյս ժամկետը սահմանված է «ՀՀ Օրենքը սպառողական կրեդիտավորման մասին» փաստաթղթի էջ 5-ում։ [S1]\nԵթե սպառողը լուծում է պայմանագիրը այդ ժամկետի ընթացքում, նա պարտավոր է վճարել տոկոսներ, որոնք հաշվարկվում են կրեդիտավորման պայմանագրով նախատեսված տարեկան փաստացի տոկոսադրույքին համապատասխան։ [S1]\nԿրեդիտավորման պայմանագրի լուծման հետ կապված որևէ այլ հատուցում սպառողից պահանջվել չի կարող։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1749,
+      "completion_tokens": 533,
+      "prompt_tokens_local": 1749,
+      "judge": {
+        "id": "S069",
+        "reason": "The candidate correctly gives 7 working days after signing, without stated reason, and notes the contract may provide a longer period; the interest-payment and no-other-compensation points match the cited page 5 excerpt. The answer is in Eastern Armenian and cited to S1, which supports all claims. Minor issue: it does not explicitly say the period is working days in the first clause's wording, but it does say 'աշխատանքային օրվա', so the unit is correct. No critical error (no calendar days or mandatory reason stated).",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S070",
+      "suite": "scenario",
+      "topic": "credit",
+      "task": "paraphrase",
+      "language": "ru",
+      "behavior": "answer",
+      "question": "Можно ли досрочно погасить потребительский кредит, если в договоре об этом ничего нет? Что будет с общей стоимостью кредита?",
+      "family": "S004",
+      "mode": "oracle",
+      "seconds": 4.06,
+      "status": "answered",
+      "answer": "Այո, սպառողն իրավունք ունի կրեդիտավորման պայմանագրով ունեցած պարտավորությունները ժամկետից շուտ կատարելու (մարելու), նույնիսկ եթե դա պայմանագրով նախատեսված չէ։ [S1]\nՍույն դեպքում համամասնորեն նվազեցվում է սպառողի կրեդիտավորման ընդհանուր ծախսը։ [S1]\nԿրեդիտավորողը չի կարող կիրառել պատասխանատվության միջոցներ, օրինակ՝ տուժանք կամ այլ միջոցներ, որոնք վատթարացնում են սպառողի վիճակը։ [S1]\nՍահմանափակող համաձայնությունները և պատասխանատվության միջոցներ սահմանող կարգավորումները առ ոչինչ են։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՍՊԱՌՈՂԱԿԱՆ ԿՐԵԴԻՏԱՎՈՐՄԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 5"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1993,
+      "completion_tokens": 376,
+      "prompt_tokens_local": 1993,
+      "judge": {
+        "id": "S070",
+        "reason": "The candidate answers yes, that early repayment is allowed even without a contract clause, and that the total credit cost falls proportionally. Both required points match Article 10(1) and 10(2) of the cited law. The extra points on penalties and void restrictive agreements are also in Article 10(3) and 10(4), so they are supported. The citation [S1] points to the same article and page 5, so it is valid.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "S071",
+      "suite": "scenario",
+      "topic": "records",
+      "task": "paraphrase",
+      "language": "ru",
+      "behavior": "answer",
+      "question": "Как часто я могу бесплатно получать свой полный кредитный отчет в бюро, даже если мне не отказывали в кредите?",
+      "family": "S021",
+      "mode": "oracle",
+      "seconds": 1.1,
+      "status": "answered",
+      "answer": "Վարկային տեղեկատվության սուբյեկտն իրավունք ունի վարկային բյուրոյից առնվազն յուրաքանչյուր 12 ամիսը մեկ ստանալու իր վերաբերյալ անվճար ամբողջական վարկային զեկույց։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Կանոնակարգեր — ՀՀ ՕՐԵՆՔԸ ՎԱՐԿԱՅԻՆ ՏԵՂԵԿԱՏՎՈՒԹՅԱՆ ՇՐՋԱՆԱՌՈՒԹՅԱՆ ԵՎ ՎԱՐԿԱՅԻՆ ԲՅՈՒՐՈՆԵՐԻ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ՄԱՍԻՆ.pdf",
+          "location": "էջ 8"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 2392,
+      "completion_tokens": 146,
+      "prompt_tokens_local": 2392,
+      "judge": {
+        "id": "S071",
+        "reason": "The reference evidence (Article 18(3)) states the subject may obtain a free full credit report at least once every 12 months, and the candidate answers exactly this with the same wording. The reference's second point, that refusal is not a precondition, is not stated explicitly in the answer; the candidate does not mention that refusal is unnecessary, so the required point 'Մերժումը դրա նախապայման չէ' is omitted. Article 18(2) provides free reports after refusal within 30 days, which supports that refusal is an alternative route, but the candidate never states this, so the answer is partial. The citation S1 points to the correct article and supports the stated claim. The Armenian is fluent and correct.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial"
+    },
+    {
+      "id": "S072",
+      "suite": "scenario",
+      "topic": "deposits",
+      "task": "paraphrase",
+      "language": "hy-Latn",
+      "behavior": "answer",
+      "question": "Nuyn bankum unem 4 mln dram u 6 mln dram arjeq evro. Banky anvcharunak a, erkusn el erashxavorvox avand en. Aranc ayl chshgrtumneri inchqan kstananq amen mekic?",
+      "family": "S015",
+      "mode": "oracle",
+      "seconds": 4.49,
+      "status": "answered",
+      "answer": "Քանի որ ձեր դրամային ավանդը (4 մլն դրամ) պակաս է 7 մլն դրամից, երաշխավորվում է այն ամբողջությամբ։ [S1]\nԱրտարժութային ավանդը (6 մլն դրամ) երաշխավորվում է միայն այնքանով, որքանով գերազանցում է դրամային ավանդը 7 մլն դրամի սահմանից, այսինքն՝ 0 դրամով, քանի որ 4 մլն դրամը 7-ից փոքր է։ [S1]\nՀետևաբար, ըստ տրված կանոնների, ձեր դեպքում երաշխավորվում է միայն 4 մլն դրամը, իսկ 6 մլն դրամը՝ ոչ միայն։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Օրենքներ — ՀՀ ՕՐԵՆՔԸ ՖԻԶԻԿԱԿԱՆ ԱՆՁԱՆՑ ԲԱՆԿԱՅԻՆ ԱՎԱՆԴՆԵՐԻ ՀԱՏՈՒՑՈՒՄԸ ԵՐԱՇԽԱՎՈՐԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 3"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 1852,
+      "completion_tokens": 318,
+      "prompt_tokens_local": 1852,
+      "judge": {
+        "id": "S072",
+        "reason": "The reference rule (clause d) guarantees the 4 mln dram deposit in full and the FX deposit up to 7 − 4 = 3 mln dram equivalent, for a total of 7 mln. The candidate misapplies the cited rule: it states the FX deposit is guaranteed by 0 dram and the total is only 4 mln, which contradicts the cited clause. This is a wrong material amount and conclusion, so it is critical. The cited clause does support the rule, but not the candidate's conclusion, so citation is invalid. The Armenian is understandable and mostly fluent.",
+        "verdict": "wrong",
+        "critical": true,
+        "unsupported": false,
+        "citation": "invalid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": true,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "critical"
+    }
+  ]
+}

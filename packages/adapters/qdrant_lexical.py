@@ -195,7 +195,8 @@ class QdrantLexicalIndex:
 
 
 _CURRENT_CHUNKS = text(
-    "SELECT c.id, c.knowledge_base_id, c.document_id, c.version_id, c.processing_revision, c.lexical_text "
+    "SELECT c.id, c.knowledge_base_id, c.document_id, c.version_id, c.processing_revision, c.lexical_text, "
+    "d.display_name "
     "FROM chunks c JOIN documents d ON d.current_version_id = c.version_id AND d.deleted_at IS NULL "
     "JOIN document_versions v ON v.id = c.version_id AND v.processing_revision = c.processing_revision "
     "AND v.index_status = 'published' WHERE c.workspace_id = :ws ORDER BY c.version_id, c.ordinal"
@@ -215,7 +216,7 @@ def fill_from_postgres(store: QdrantLexicalIndex, engine: Engine, workspace_id: 
                 [
                     LexicalPoint(
                         r.id,
-                        store.encoder.encode_document(r.lexical_text),
+                        store.encoder.encode_document(r.lexical_text, r.display_name),
                         workspace_id,
                         r.knowledge_base_id,
                         r.document_id,
@@ -232,7 +233,7 @@ def fill_from_postgres(store: QdrantLexicalIndex, engine: Engine, workspace_id: 
 class ReferenceAndSparseIndex:
     """LexicalIndex over two branches: Qdrant sparse (words) and PostgreSQL exact references
     (substrings such as law numbers and quoted phrases). Exact references weigh double, as in the
-    PostgreSQL-only index."""
+    PostgreSQL-only index, but only when they are selective: fewer matches than the requested limit."""
 
     def __init__(self, sparse: LexicalIndex, references: LexicalIndex, *, reference_weight: float = 2.0) -> None:
         self.sparse = sparse
@@ -244,9 +245,10 @@ class ReferenceAndSparseIndex:
             raise ScopeMissing()
         if scope.is_empty:
             return []
-        branches = {
-            "sparse": self.sparse.search(scope, query, limit),
-            "ref": self.references.search(scope, query, limit),
-        }
+        references = self.references.search(scope, query, limit)
+        if len(references) >= limit:
+            # A year or a common quoted name matches more chunks than fit: the hits are in no useful order.
+            references = []
+        branches = {"sparse": self.sparse.search(scope, query, limit), "ref": references}
         fused = rrf_fuse(branches, k=60, weights=self.weights)[:limit]
         return [SearchHit(f.chunk_id, i, f.rrf_score, "lexical") for i, f in enumerate(fused, 1)]

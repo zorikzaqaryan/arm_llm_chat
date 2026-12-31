@@ -16,10 +16,10 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 
 from domain.models import SparseVector
-from domain.text import STOPWORDS, words
+from domain.text import STOPWORDS, lexical_text, words
 
 # Bump when tokenization changes in a way the fingerprint cannot see (e.g. domain.text.words).
-SPARSE_VERSION = "v1"
+SPARSE_VERSION = "v2"  # v2: the document title is part of the text
 
 _REF = re.compile(r"[0-9]|[-/.](?=\w)")
 _PARTS = re.compile(r"[^0-9\w]+")
@@ -89,8 +89,9 @@ class SparseEncoder:
         return counts, length
 
     # ------------------------------------------------------------------ vectors
-    def encode_document(self, text: str) -> SparseVector:
-        counts, length = self.document_terms(text)
+    def encode_document(self, text: str, title: str = "") -> SparseVector:
+        """``title``: every chunk of a document can be found by its name (year, number, law)."""
+        counts, length = self.document_terms(f"{lexical_text(title)}\n{text}" if title else text)
         norm = self.k1 * (1 - self.b + self.b * length / self.avg_length)
         weights: dict[int, float] = {}
         for term, tf in counts.items():

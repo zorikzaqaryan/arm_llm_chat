@@ -5,6 +5,7 @@ evaluation/results/*.json
 evaluation/results/*.md
 !evaluation/results/INDEX.md
 evaluation/datasets/generated/
+evaluation/datasets/fsm_kit_v1/
 # Original 80 KB specification; current truth is docs/architecture.md. Read sections on demand.
 armenian_language_chat.md
 uv.lock

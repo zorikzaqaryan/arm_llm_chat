@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
-from dataclasses import dataclass, field
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from enum import StrEnum
 from typing import Any
@@ -46,6 +46,11 @@ class AuthorizedScope:
     def is_empty(self) -> bool:
         return not self.knowledge_base_ids or (self.document_ids is not None and not self.document_ids)
 
+    def narrowed_to(self, document_ids: Iterable[UUID]) -> AuthorizedScope:
+        """The same scope limited further to these documents. It can only shrink."""
+        wanted = frozenset(document_ids)
+        return replace(self, document_ids=wanted if self.document_ids is None else self.document_ids & wanted)
+
 
 # --------------------------------------------------------------------------- documents
 
@@ -65,6 +70,7 @@ class IndexStatus(StrEnum):
     SUPERSEDED = "superseded"
     FAILED = "failed"
     CANCELLED = "cancelled"
+    DUPLICATE = "duplicate"  # same text as another document of the knowledge base; stored, not indexed
 
 
 class PageMethod(StrEnum):

@@ -21,20 +21,31 @@ os.environ.setdefault("HAYSTACK_TELEMETRY_ENABLED", "False")
 
 from haystack import Pipeline, component
 
+from application.query_terms import (
+    PrecedentRef,
+    legal_wording,
+    missing_precedents,
+    named_precedents,
+    needs_armenian_query,
+    title_precedent,
+)
 from application.rag import (
-    INVALID_OUTPUT_TEXT,
+    MISSING_CASE_TEXT,
     NO_EVIDENCE_TEXT,
     REWRITE_SCHEMA,
     InvalidModelOutput,
     PromptSet,
     answer_schema,
     build_evidence,
+    check_named_precedents,
+    complete_document,
     drop_near_duplicates,
     expand_short_hits,
     insufficient_evidence_answer,
     looks_like_follow_up,
     pack_evidence,
     parse_and_validate,
+    prefer_named,
     rrf_fuse,
     select_evidence,
 )
@@ -66,6 +77,8 @@ from domain.ports import (
 
 log = logging.getLogger(__name__)
 
+PRECEDENT_TITLE = "ախադեպ"  # part of every precedent title, in either letter case
+
 
 @dataclass(frozen=True, slots=True)
 class RagSettings:
@@ -86,6 +99,19 @@ class RagSettings:
     query_rewrite: bool
     embedding_max_tokens: int = 512
     rrf_lexical_weight: float = 1.0
+    query_terms: bool = False  # also search with the wording of the law («վարկ» -> «կրեդիտ»)
+    armenian_query: bool = False  # the model writes an Armenian query for questions in another script
+    named_precedents: bool = False  # search a case named by year/number first and check that it is the one cited
+    complete_document_max_chunks: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class Retrieved:
+    evidence: list[Evidence]
+    degraded: tuple[str, ...]
+    refs: tuple[PrecedentRef, ...]
+    missing: tuple[PrecedentRef, ...]
+    diagnostics: dict[str, Any]
 
 
 def _run_pipeline(pipeline: Pipeline, data: dict[str, Any], include: set[str]) -> dict[str, Any]:
@@ -222,19 +248,19 @@ class EvidenceSelector:
         self.target, self.maximum, self.per_document = target, maximum, per_document
 
     @component.output_types(selected=list[RankedPassage])
-    def run(self, passages: list[RankedPassage]) -> dict[str, Any]:
-        return {
-            "selected": select_evidence(
-                passages, target=self.target, maximum=self.maximum, per_document=self.per_document
-            )
-        }
+    def run(self, passages: list[RankedPassage], named: list[RankedPassage] | None = None) -> dict[str, Any]:
+        selected = select_evidence(passages, target=self.target, maximum=self.maximum, per_document=self.per_document)
+        if named:
+            selected = prefer_named(named, selected, target=self.target, maximum=self.maximum)
+        return {"selected": selected}
 
 
 @component
 class ContextExpander:
-    def __init__(self, uow: UnitOfWorkFactory, min_tokens: int) -> None:
+    def __init__(self, uow: UnitOfWorkFactory, min_tokens: int, complete_max_chunks: int = 0) -> None:
         self.uow = uow
         self.min_tokens = min_tokens
+        self.complete_max_chunks = complete_max_chunks
 
     @component.output_types(evidence=list[Evidence])
     def run(self, scope: AuthorizedScope, selected: list[RankedPassage]) -> dict[str, Any]:
@@ -245,6 +271,7 @@ class ContextExpander:
                 return uow.chunks.load_neighbors(scope, version_id, ordinals)
 
         with stage("context_expand"):
+            selected = complete_document(selected, neighbors, max_chunks=self.complete_max_chunks)
             groups = expand_short_hits(selected, neighbors, min_tokens=self.min_tokens)
         return {"evidence": build_evidence(groups)}
 
@@ -306,10 +333,18 @@ class AnswerValidator:
 
     @component.output_types(answer=Answer, repair_attempted=bool, repair_usage=dict)
     def run(
-        self, raw: str, evidence: list[Evidence], messages: list[LLMMessage], usage: dict[str, Any] | None = None
+        self,
+        raw: str,
+        evidence: list[Evidence],
+        messages: list[LLMMessage],
+        usage: dict[str, Any] | None = None,
+        refs: list[PrecedentRef] | None = None,
     ) -> dict[str, Any]:
+        def check(text: str) -> Answer:
+            return check_named_precedents(parse_and_validate(text, evidence), refs or [])
+
         try:
-            return {"answer": parse_and_validate(raw, evidence), "repair_attempted": False, "repair_usage": {}}
+            return {"answer": check(raw), "repair_attempted": False, "repair_usage": {}}
         except InvalidModelOutput as first:
             markers = ", ".join(e.marker for e in evidence) or "—"
             if (usage or {}).get("finish_reason") == "length":
@@ -344,13 +379,13 @@ class AnswerValidator:
             }
             try:
                 return {
-                    "answer": parse_and_validate(result.text, evidence),
+                    "answer": check(result.text),
                     "repair_attempted": True,
                     "repair_usage": usage,
                 }
             except InvalidModelOutput as second:
                 log.warning("model output invalid after repair: %s", second.reason)
-                answer = insufficient_evidence_answer(INVALID_OUTPUT_TEXT)
+                answer = insufficient_evidence_answer(second.user_text)
                 return {
                     "answer": Answer(
                         answer.status, answer.paragraphs, answer.limitations, (), degraded=("invalid_model_output",)
@@ -377,6 +412,7 @@ class HaystackRagEngine:
         prompts: PromptSet,
         settings: RagSettings,
     ) -> None:
+        self.uow = uow
         self.embedder = embedder
         self.model = model
         self.prompts = prompts
@@ -400,7 +436,9 @@ class HaystackRagEngine:
         r.add_component(
             "select", EvidenceSelector(settings.evidence_target, settings.evidence_max, settings.evidence_per_document)
         )
-        r.add_component("expand", ContextExpander(uow, settings.expand_below_tokens))
+        r.add_component(
+            "expand", ContextExpander(uow, settings.expand_below_tokens, settings.complete_document_max_chunks)
+        )
         r.connect("query_embedder.vectors", "dense.vectors")
         r.connect("dense.hits", "fuse.dense")
         r.connect("lexical.hits", "fuse.lexical")
@@ -431,17 +469,25 @@ class HaystackRagEngine:
             LLMMessage("system", self.prompts.rewrite_system),
             LLMMessage("user", f"Զրույց.\n{transcript}\n\nՎերջին հարցը. {question}"),
         ]
-        result = self.model.generate(
-            messages,
-            GenerationOptions(
-                max_output_tokens=128,
-                temperature=0.0,
-                timeout_seconds=self.settings.timeout_seconds,
-                context_tokens=self.settings.context_tokens,
-                json_schema=REWRITE_SCHEMA,
-            ),
+        return self._search_query(messages, question, "rewrite")
+
+    def _armenian(self, question: str) -> str | None:
+        """Transliterated or foreign-language question -> Armenian search query (None: use the original)."""
+        if not self.settings.armenian_query or not self.prompts.search_query or not needs_armenian_query(question):
+            return None
+        messages = [LLMMessage("system", self.prompts.search_query), LLMMessage("user", question)]
+        return self._search_query(messages, question, "armenian_query")
+
+    def _search_query(self, messages: list[LLMMessage], question: str, kind: str) -> str | None:
+        options = GenerationOptions(
+            max_output_tokens=256,
+            temperature=0.0,
+            timeout_seconds=self.settings.timeout_seconds,
+            context_tokens=self.settings.context_tokens,
+            json_schema=REWRITE_SCHEMA,
         )
-        record_llm("rewrite", result)
+        result = self.model.generate(messages, options)
+        record_llm(kind, result)
         try:
             query = str(json.loads(result.text).get("query", "")).strip()
         except (ValueError, AttributeError):
@@ -452,19 +498,15 @@ class HaystackRagEngine:
             return None  # fall back to the valid original query
         return query
 
-    # ------------------------------------------------------------------ answer
-    def answer(self, request: RagRequest, principal: Principal, progress: ProgressCallback) -> Answer:
-        scope = _require_scope(request.scope)
-        diagnostics: dict[str, Any] = {}
-        if scope.is_empty:
-            return insufficient_evidence_answer(NO_EVIDENCE_TEXT)
-
-        with stage("query_rewrite"):
-            rewritten = self._rewrite(request.question, request.history)
-        queries = [request.question] + ([rewritten] if rewritten else [])
-        diagnostics["rewritten_query_used"] = bool(rewritten)
-
-        progress("retrieving", {})
+    # ------------------------------------------------------------------ retrieve
+    def _search(
+        self,
+        scope: AuthorizedScope,
+        profile: EmbeddingProfile,
+        queries: list[str],
+        named: list[RankedPassage],
+        diagnostics: dict[str, Any],
+    ) -> dict[str, Any]:
         limits = (self.settings.dense_top_k, *self.settings.retry_limits)
         out: dict[str, Any] = {}
         for attempt, limit in enumerate(limits):
@@ -472,14 +514,15 @@ class HaystackRagEngine:
                 self.retrieval,
                 {
                     "query_embedder": {"queries": queries},
-                    "dense": {
+                    "dense": {"scope": scope, "profile": profile, "limit": max(limit, self.settings.dense_top_k)},
+                    "lexical": {
                         "scope": scope,
-                        "profile": request.profile,
-                        "limit": max(limit, self.settings.dense_top_k),
+                        "queries": queries,
+                        "limit": max(limit, self.settings.lexical_top_k),
                     },
-                    "lexical": {"scope": scope, "queries": queries, "limit": max(limit, self.settings.lexical_top_k)},
                     "authorized_loader": {"scope": scope, "keep": self.settings.rerank_top_k},
-                    "rerank": {"query": request.question},
+                    "rerank": {"query": queries[0]},
+                    "select": {"named": named},
                     "expand": {"scope": scope},
                 },
                 {"authorized_loader", "rerank", "dense", "lexical"},
@@ -490,18 +533,79 @@ class HaystackRagEngine:
             diagnostics[f"retrieval_attempt_{attempt}"] = {"limit": limit, "raw": raw, "authorized": authorized}
             if authorized >= self.settings.evidence_target or not saturated:
                 break  # enough authorized evidence, or the index has nothing more to give
-        evidence: list[Evidence] = out["expand"]["evidence"]
-        degraded = tuple(out["rerank"]["degraded"])
+        return out
+
+    def retrieve(
+        self,
+        question: str,
+        scope: AuthorizedScope,
+        profile: EmbeddingProfile,
+        history: Sequence[LLMMessage] = (),
+    ) -> Retrieved:
+        """Everything between the question and the evidence. The evaluation calls this too."""
+        scope = _require_scope(scope)
+        diagnostics: dict[str, Any] = {}
+        with stage("query_rewrite"):
+            rewritten = self._rewrite(question, history)
+            armenian = self._armenian(question)
+        # The Armenian version leads: the documents are Armenian and dense results keep its top ranks.
+        queries = ([armenian] if armenian else []) + [question] + ([rewritten] if rewritten else [])
+        terms = legal_wording(armenian or question) if self.settings.query_terms else None
+        if terms:
+            queries.append(terms)
+        diagnostics["rewritten_query_used"] = bool(rewritten)
+        diagnostics["armenian_query_used"] = bool(armenian)
+        diagnostics["legal_wording_used"] = bool(terms)
+
+        refs: tuple[PrecedentRef, ...] = ()
+        missing: tuple[PrecedentRef, ...] = ()
+        named: list[RankedPassage] = []
+        if self.settings.named_precedents:
+            refs = named_precedents(armenian or question)
+        if refs:
+            with self.uow() as uow:
+                titles = uow.chunks.document_titles(scope, PRECEDENT_TITLE)
+            cases = {doc_id: title_precedent(title) for doc_id, title in titles}
+            wanted = [d for d, case in cases.items() if case and any(r.matches(case) for r in refs)]
+            if any(cases.values()):  # otherwise this library does not name its files that way
+                missing = tuple(missing_precedents(refs, [title for _, title in titles]))
+            else:
+                refs = ()
+            if wanted:
+                out = self._search(scope.narrowed_to(wanted), profile, queries, [], {})
+                named = out["rerank"]["passages"]
+            diagnostics["named_precedents"] = {"asked": len(refs), "found": len(wanted), "missing": len(missing)}
+        if missing and not named:
+            return Retrieved([], (), refs, missing, diagnostics)
+
+        out = self._search(scope, profile, queries, named, diagnostics)
         diagnostics["dense_hits"] = len(out["dense"]["hits"])
         diagnostics["lexical_hits"] = len(out["lexical"]["hits"])
+        return Retrieved(out["expand"]["evidence"], tuple(out["rerank"]["degraded"]), refs, missing, diagnostics)
+
+    # ------------------------------------------------------------------ answer
+    def answer(self, request: RagRequest, principal: Principal, progress: ProgressCallback) -> Answer:
+        scope = _require_scope(request.scope)
+        if scope.is_empty:
+            return insufficient_evidence_answer(NO_EVIDENCE_TEXT)
+
+        progress("retrieving", {})
+        found = self.retrieve(request.question, scope, request.profile, request.history)
+        evidence, degraded, diagnostics = found.evidence, found.degraded, found.diagnostics
         if not evidence:
-            ans = insufficient_evidence_answer(NO_EVIDENCE_TEXT)
+            text = NO_EVIDENCE_TEXT
+            if found.missing:
+                text = MISSING_CASE_TEXT.format(asked=", ".join(r.label for r in found.missing))
+            ans = insufficient_evidence_answer(text)
             return Answer(ans.status, ans.paragraphs, ans.limitations, (), degraded, diagnostics)
 
         progress("generating", {"sources": len(evidence)})
         gen = _run_pipeline(
             self.generation,
-            {"pack": {"question": request.question, "evidence": evidence, "history": list(request.history)}},
+            {
+                "pack": {"question": request.question, "evidence": evidence, "history": list(request.history)},
+                "validate": {"refs": list(found.refs)},
+            },
             {"pack", "generate"},
         )
         progress("validating", {})
@@ -511,6 +615,7 @@ class HaystackRagEngine:
                 "prompt_tokens_local": gen["pack"]["prompt_tokens"],
                 "packing_notes": gen["pack"]["notes"],
                 "evidence_supplied": [e.marker for e in gen["pack"]["evidence"]],
+                "evidence_chunk_ids": [str(cid) for e in gen["pack"]["evidence"] for cid in e.chunk_ids],
                 "usage": gen["generate"]["usage"],
                 "repair_attempted": gen["validate"]["repair_attempted"],
             }

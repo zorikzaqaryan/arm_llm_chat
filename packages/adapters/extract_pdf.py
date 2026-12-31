@@ -109,7 +109,7 @@ class PdfExtractor:
         min_chars_per_page: int = 40,
         ocr_min_mean_confidence: float = 60.0,
         docling_artifacts_path: str | None = None,
-        docling_batch_pages: int = 16,
+        docling_batch_pages: int = 4,  # the job lease (600 s) is renewed per batch; dense tables take ~50 s/page
     ) -> None:
         self.engine = engine
         self.ocr_languages = ocr_languages

@@ -81,6 +81,13 @@ Restoring for real: stop the stack, restore `postgres.dump` with `pg_restore --c
 migration user, extract `blobs.tar` into the `blobs` volume, start, then run `rebuild-vectors` and
 `rebuild-lexical`.
 
+## Replace the corpus
+
+`./scripts/reimport-docs.sh --dry-run`, then without the option: backup, clean-up, import with subfolders, check.
+Options and what is kept: skill `armchat-reimport`. On a Mac, `--gpu` embeds on the GPU (about 27x faster, same
+vectors); by hand: `./scripts/embed-host.sh start` and `stop` (back to the Docker service). While it is started,
+search needs that host process too.
+
 ## Keyword index (Qdrant sparse)
 
 With `LEXICAL_PROVIDER=qdrant` (default), keyword search uses a sparse-only Qdrant collection
@@ -119,7 +126,7 @@ updating the Qdrant keyword index, so run `rebuild-lexical` before switching bac
 | Vector database | Implement `VectorIndex`; populate with `rebuild-vectors`; compare scoped search results before switching. |
 | Lexical backend | `LEXICAL_PROVIDER=qdrant` (default) or `postgres` (FTS). Another engine: implement `LexicalIndex` + `LexicalStore`; rebuild from `chunks.lexical_text`; re-run exact-ID and inflection evaluation items. |
 | Keyword encoder | Compare configurations with `./scripts/eval-qa.sh tune-sparse --config '{...}'` (temporary collections, no LLM cost); change the defaults in `application/sparse.py`; deploy as in "Keyword index" above. |
-| Fusion weights | `RRF_LEXICAL_WEIGHT` (0.3) and `LEXICAL_TRIGRAM_ENABLED` (false, `postgres` provider and the reference branch) take effect on API restart. Measure first with `./scripts/eval-qa.sh sweep`. |
+| Fusion weights | `RRF_LEXICAL_WEIGHT` (0.6) and `LEXICAL_TRIGRAM_ENABLED` (false, `postgres` provider and the reference branch) take effect on API restart. Measure first with `./scripts/eval-qa.sh sweep`. |
 | Blob storage | Copy with checksums, implement `BlobStore`, verify reads, keep the old data for the rollback window. |
 | Authentication (OIDC) | Implement `IdentityProvider`; validate issuer/audience/signature/expiry; map roles server-side; revoke existing sessions. |
 | Schema | `docker compose run --rm migrate` (Alembic, migration credential, never from API workers). |

@@ -9,12 +9,14 @@ from application.rag import (
     PromptSet,
     answer_schema,
     build_evidence,
+    complete_document,
     drop_near_duplicates,
     expand_short_hits,
     format_evidence,
     looks_like_follow_up,
     pack_evidence,
     parse_and_validate,
+    prefer_named,
     rrf_fuse,
     select_evidence,
 )
@@ -217,6 +219,57 @@ def test_truncated_output_repair_asks_for_shorter_answer_without_echoing():
     assert all(m.role != "assistant" for m in sent) and "կտրվեց" in sent[-1].content
 
 
+def test_prefer_named_puts_the_named_case_first_and_keeps_room_for_others():
+    named = [RankedPassage(passage(), 1.0, i) for i in range(1, 9)]
+    general = [named[0], *(RankedPassage(passage(), 0.5, i) for i in range(2, 6))]
+    out = prefer_named(named, general, target=6, maximum=8)
+    assert out == [*named[:6], *general[1:3]]
+
+
+def test_complete_document_adds_the_rest_of_a_small_best_document():
+    doc, ver = uuid.uuid4(), uuid.uuid4()
+    chunks = [passage(doc, ver, ordinal=i) for i in range(5)]
+    other = passage()
+    selected = [RankedPassage(p, 1.0, i) for i, p in enumerate([chunks[3], other, chunks[1]], 1)]
+
+    def load(version, ordinals):
+        return [c for c in chunks if version == ver and c.ordinal in ordinals]
+
+    out = [rp.passage for rp in complete_document(selected, load, max_chunks=8)]
+    assert out == [chunks[3], other, chunks[1], chunks[0], chunks[2], chunks[4]]
+    assert len(complete_document(selected, load, max_chunks=4)) == 3  # too large a document
+    assert len(complete_document(selected, load, max_chunks=0)) == 3  # off
+    assert len(complete_document(selected[:2], load, max_chunks=8)) == 2  # a single hit is not enough
+
+
+def test_answer_from_another_case_is_repaired_then_declined():
+    import os
+
+    os.environ.setdefault("HAYSTACK_TELEMETRY_ENABLED", "False")
+    from dataclasses import replace
+
+    from adapters.haystack_rag import AnswerValidator
+    from application.query_terms import PrecedentRef
+    from domain.models import GenerationOptions
+    from tests.fakes import ScriptedChatModel
+
+    wrong = replace(evidence("S1"), title="Նախադեպեր 2015 — Նախադեպ N 12.pdf")
+    right = replace(evidence("S2"), title="Նախադեպեր 2025 — Նախադեպ N 12.docx")
+
+    def reply(source):
+        paragraphs = [{"text": "Հատուցվել է։", "source_ids": [source]}]
+        return json.dumps({"status": "answered", "paragraphs": paragraphs, "limitations": []})
+
+    def run(second):
+        validator = AnswerValidator(ScriptedChatModel(script=[second]), PROMPTS, GenerationOptions(1024, 0.1, 60, 8192))
+        return validator.run(reply("S1"), [wrong, right], [], refs=[PrecedentRef(2025, 12)])
+
+    repaired = run(reply("S2"))
+    assert repaired["repair_attempted"] and repaired["answer"].evidence == (right,)
+    declined = run(reply("S1"))["answer"]
+    assert declined.status is AnswerStatus.INSUFFICIENT_EVIDENCE and "2025 թ. թիվ 12" in declined.paragraphs[0].text
+
+
 def test_haystack_pipelines_connect():
     import os
 
@@ -225,7 +278,13 @@ def test_haystack_pipelines_connect():
     from tests.fakes import FakeEmbedder, ScriptedChatModel
 
     HaystackRagEngine(
-        uow=None, embedder=FakeEmbedder(), vectors=None, lexical=None, reranker=None, model=ScriptedChatModel(),
-        counter=FakeCounter(), prompts=PROMPTS,
+        uow=None,
+        embedder=FakeEmbedder(),
+        vectors=None,
+        lexical=None,
+        reranker=None,
+        model=ScriptedChatModel(),
+        counter=FakeCounter(),
+        prompts=PROMPTS,
         settings=RagSettings(40, 40, (80,), 60, 30, 6, 8, 6, 120, 8192, 1024, 6912, 0.1, 60, False),
     )  # raises if component types do not connect

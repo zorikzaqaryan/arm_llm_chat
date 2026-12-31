@@ -27,6 +27,7 @@ Private RAG chat over Armenian/English PDF and DOCX documents. Answers are in Ea
 | Task | Files |
 |---|---|
 | Retrieval, fusion, prompt packing, answer validation | `packages/application/rag.py` (pure logic), `packages/adapters/haystack_rag.py` (pipeline) |
+| Client words → law terms, cases named by year/number, Latin/Russian questions | `packages/application/query_terms.py` |
 | Keyword / vector search | `packages/application/sparse.py` (BM25 encoder), `packages/adapters/qdrant_lexical.py`, `packages/adapters/db/lexical.py` (references, FTS fallback), `packages/adapters/qdrant_index.py` |
 | Chat flow, idempotency, release checks | `packages/application/chat.py`, `apps/api/routes_chat.py` |
 | Access control | `packages/application/authorization.py`, `packages/domain/permissions.py` |
@@ -34,9 +35,10 @@ Private RAG chat over Armenian/English PDF and DOCX documents. Answers are in Ea
 | PDF/DOCX extraction, chunking | `packages/adapters/extract_pdf.py`, `extract_docx.py`, `packages/application/chunking.py` |
 | LLM providers (Ollama, OpenAI-compatible) | `packages/adapters/llm.py` |
 | Settings / dependency wiring | `packages/adapters/settings.py`, `packages/adapters/wiring.py`, `.env.example` |
-| Prompts (Armenian) | `prompts/*.v2.md`; version constant `PROMPT_VERSION` in `application/rag.py` |
+| Prompts (Armenian) | `prompts/*.v3.md` (`RAG_PROMPT_VERSION`; v2 kept for rollback); default `PROMPT_VERSION` in `application/rag.py` |
 | API contracts / UI | `packages/contracts/v1.py`; `apps/ui/app.py`, `apps/ui/client.py` |
-| Evaluation | `evaluation/qa_generate.py`, `qa_evaluate.py`, `retrieval_sweep.py`; `scripts/eval-qa.sh` |
+| Corpus reset, re-import, verification | `scripts/reimport-docs.sh`, `packages/adapters/corpus.py`, `apps/api/cli.py`; skill `armchat-reimport` |
+| Evaluation | `evaluation/kit*.py` (main benchmark), `qa_generate.py`, `qa_evaluate.py`, `retrieval_sweep.py`; `scripts/eval-qa.sh` |
 | Local HF → Ollama generator | `scripts/import-hf-ollama.sh`, `compose.eval-local.yaml`, `docs/operations.md` (Local Hugging Face generators); skill `armchat-local-generator` |
 
 ## Invariants (do not break)
@@ -49,6 +51,8 @@ Private RAG chat over Armenian/English PDF and DOCX documents. Answers are in Ea
 - Generator must be a **Qwen3.5-family** model, and `LLM_TOKENIZER_REPO` must match that checkpoint (prompt
   budgets use it). Default OpenRouter: `qwen/qwen3.5-35b-a3b` with `Qwen/Qwen3.5-9B`. Ayb needs
   `Metric-AI/Ayb-0.5-9B` as the tokenizer (extra Armenian tokens); see `docs/operations.md`.
+  Candidates must be open weight and light enough to self-host. Benchmark of 2026-12-30: `qwen/qwen3.6-27b`, tied with
+  `qwen4-35b-a3b`, `qwen3.8-27b` and `qwen3.5-27b` (`DATA_REIMPORT.md`); the owner has not switched yet. Qwen3.5, 3.6, 3.8 and 4 share one vocabulary.
 - User-facing text is Armenian. Never log or print secrets, `.env` values or document text.
 - Never `git commit` or `git push`; the owner commits.
 
@@ -68,5 +72,5 @@ Code runs from Docker images: after editing `packages/` or `apps/`, rebuild and 
 ## Skills and rules
 
 Project skills in `.cursor/skills/` (also linked at `.claude/skills/`): `armchat-deploy`, `armchat-eval`,
-`armchat-debug-answer`, `armchat-retrieval-change`, `armchat-add-setting`, `armchat-ingest`.
+`armchat-debug-answer`, `armchat-retrieval-change`, `armchat-add-setting`, `armchat-ingest`, `armchat-reimport`.
 Scoped rules in `.cursor/rules/` load only for matching files.

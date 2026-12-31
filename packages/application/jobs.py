@@ -48,6 +48,7 @@ from domain.ports import (
     UnitOfWorkFactory,
     VectorIndex,
 )
+from domain.text import text_sha256
 
 log = logging.getLogger(__name__)
 
@@ -190,6 +191,7 @@ class JobRunner:
                         job.version_id, index_status=IndexStatus.FAILED, error_code=code, error_message=message[:1000]
                     )
                     self._enqueue(uow, job.workspace_id, JobType.CLEANUP_VERSION, job.document_id, job.version_id)
+                    self._release_duplicates(uow, job)
                 uow.commit()
             except LeaseLost:
                 return JobStatus.FAILED
@@ -208,7 +210,16 @@ class JobRunner:
                 if ver is not None and ver.index_status is not IndexStatus.PUBLISHED:
                     uow.versions.update(job.version_id, index_status=IndexStatus.CANCELLED)
                     self._enqueue(uow, job.workspace_id, JobType.CLEANUP_VERSION, job.document_id, job.version_id)
+                    self._release_duplicates(uow, job)
             uow.commit()
+
+    def _release_duplicates(self, uow: Any, job: Job) -> None:
+        """The original no longer provides this text (failed, cancelled or replaced): process its duplicates."""
+        if job.document_id is None:
+            return
+        for dup in uow.versions.duplicates_of(job.document_id):
+            uow.versions.update(dup.id, index_status=IndexStatus.PENDING, duplicate_of_document_id=None)
+            self._enqueue(uow, job.workspace_id, JobType.INGEST_VERSION, dup.document_id, dup.id)
 
     @staticmethod
     def _enqueue(
@@ -283,6 +294,27 @@ class JobRunner:
                 uow.commit()
             return JobStatus.NEEDS_REVIEW
 
+        # ---- same text as another document of this knowledge base: keep the file, do not index it twice
+        text_hash = text_sha256(p.text for p in extracted.pages)
+        if text_hash is not None:
+            with self.uow() as uow:
+                uow.jobs.assert_lease(ctx.lease)
+                original = uow.versions.claim_text(ver.id, text_hash)
+                if original is not None and doc.current_version_id is None:
+                    uow.versions.update(ver.id, index_status=IndexStatus.DUPLICATE, duplicate_of_document_id=original)
+                    uow.jobs.finish(ctx.lease, JobStatus.SUCCEEDED)
+                    uow.audit.add(
+                        "document.duplicate_text",
+                        "ok",
+                        workspace_id=job.workspace_id,
+                        object_type="version",
+                        object_id=ver.id,
+                        details={"duplicate_of": str(original)},
+                    )
+                    uow.commit()
+                    return JobStatus.SUCCEEDED
+                uow.commit()
+
         # ---- chunking
         ctx.checkpoint("chunking", pages=len(extracted.pages))
         chunker = self.chunker_factory()
@@ -351,7 +383,7 @@ class JobRunner:
                     [
                         LexicalPoint(
                             chunk_id=cid,
-                            vector=self.sparse_encoder.encode_document(lexical_texts[cid]),
+                            vector=self.sparse_encoder.encode_document(lexical_texts[cid], doc.display_name),
                             workspace_id=job.workspace_id,
                             knowledge_base_id=doc.knowledge_base_id,
                             document_id=doc.id,
@@ -406,6 +438,7 @@ class JobRunner:
             uow.jobs.finish(ctx.lease, JobStatus.SUCCEEDED)
             if previous is not None and previous != ver.id:
                 self._enqueue(uow, job.workspace_id, JobType.CLEANUP_VERSION, doc.id, previous)
+                self._release_duplicates(uow, job)
             uow.audit.add(
                 "document.publish",
                 "ok",

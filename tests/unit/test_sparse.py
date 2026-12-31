@@ -113,6 +113,14 @@ def test_references_outrank_sparse_hits_at_equal_rank():
     assert [h.chunk_id for h in idx.search(_scope(), "q", 2)] == [c, a]
 
 
+def test_unselective_references_are_ignored():
+    """A year such as 2009 matches hundreds of chunks in no useful order; it must not displace word matches."""
+    good, noise = uuid.uuid4(), [uuid.uuid4() for _ in range(3)]
+    idx = ReferenceAndSparseIndex(_Fixed([good]), _Fixed(noise))
+    assert [h.chunk_id for h in idx.search(_scope(), "2009 թ. նախադեպ", 3)] == [good]
+    assert idx.search(_scope(), "ՀՕ-122-Ն", 10)[0].chunk_id == noise[0]  # fewer hits than the limit: used
+
+
 def test_combined_index_requires_scope_and_skips_empty_scope():
     idx = ReferenceAndSparseIndex(_Fixed([uuid.uuid4()]), _Fixed([]))
     with pytest.raises(ScopeMissing):

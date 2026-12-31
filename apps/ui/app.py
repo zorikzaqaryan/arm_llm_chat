@@ -34,6 +34,7 @@ STATUS_LABELS = {
     "processing": "Մշակվում է",
     "review": "Վերանայում է պահանջվում",
     "ready": "Պատրաստ է",
+    "duplicate": "Կրկնօրինակ (ինդեքսավորված է բնօրինակը)",
     "failed": "Ձախողվեց",
 }
 ERROR_LABELS = {

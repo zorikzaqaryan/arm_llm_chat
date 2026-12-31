@@ -403,6 +403,8 @@ def _version(row: Row[Any]) -> VersionRecord:
         error_message=row.error_message,
         created_at=row.created_at,
         published_at=row.published_at,
+        normalized_text_sha256=row.normalized_text_sha256,
+        duplicate_of_document_id=row.duplicate_of_document_id,
     )
 
 
@@ -484,7 +486,7 @@ class DocumentRepo(_Repo):
                 d.c.deleted_at.is_(None),
                 v.c.checksum_sha256 == checksum,
                 v.c.processing_fingerprint == fingerprint if fingerprint is not None else True,
-                v.c.index_status.in_(["pending", "indexing", "published"]),
+                v.c.index_status.in_(["pending", "indexing", "published", "duplicate"]),
                 v.c.extraction_status != "failed",
             )
             .order_by(v.c.created_at.desc())
@@ -564,10 +566,47 @@ class VersionRepo(_Repo):
             "error_message",
             "published_at",
             "superseded_at",
+            "duplicate_of_document_id",
         }
         values = {k: (v.value if hasattr(v, "value") else v) for k, v in fields.items() if k in allowed}
         if values:
             self.c.execute(update(t.document_versions).where(t.document_versions.c.id == version_id).values(**values))
+
+    def claim_text(self, version_id: UUID, text_sha256: str) -> UUID | None:
+        """Record the version's text hash. Returns the document that already holds this text in the same
+        knowledge base, or None if this version is now its holder.
+
+        The advisory lock serializes workers that finish identical texts at the same time: the first one
+        to commit is the original."""
+        self.c.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:h, 0))"), {"h": text_sha256})
+        v = t.document_versions
+        self.c.execute(update(v).where(v.c.id == version_id).values(normalized_text_sha256=text_sha256))
+        row = self.c.execute(
+            text(
+                "SELECT d.id FROM document_versions own JOIN documents od ON od.id = own.document_id "
+                "JOIN documents d ON d.knowledge_base_id = od.knowledge_base_id AND d.id <> od.id "
+                "AND d.deleted_at IS NULL "
+                "JOIN document_versions v ON v.document_id = d.id AND v.normalized_text_sha256 = :h "
+                "WHERE own.id = :id AND (d.current_version_id = v.id OR v.index_status = 'indexing') "
+                "ORDER BY v.created_at LIMIT 1"
+            ),
+            {"h": text_sha256, "id": version_id},
+        ).first()
+        return row.id if row else None
+
+    def duplicates_of(self, document_id: UUID) -> list[VersionRecord]:
+        v, d = t.document_versions, t.documents
+        rows = self.c.execute(
+            select(v)
+            .join(d, d.c.id == v.c.document_id)
+            .where(
+                v.c.duplicate_of_document_id == document_id,
+                v.c.index_status == "duplicate",
+                d.c.deleted_at.is_(None),
+            )
+            .order_by(v.c.created_at)
+        )
+        return [_version(r) for r in rows]
 
     def count_blob_references(self, blob_key: str) -> int:
         v = t.document_versions
@@ -795,6 +834,16 @@ class ChunkRepo(_Repo):
         params.update({"ver": version_id, "ords": list(ordinals)})
         sql = _PASSAGE_SQL + " AND c.version_id = :ver AND c.ordinal = ANY(CAST(:ords AS int[]))" + extra
         return [_passage(r) for r in self.c.execute(text(sql + " ORDER BY c.ordinal"), params)]
+
+    def document_titles(self, scope: AuthorizedScope, containing: str) -> list[tuple[UUID, str]]:
+        """Titles of readable, published documents that contain a literal string."""
+        if scope.is_empty:
+            return []
+        extra, params = _scope_params(scope)
+        params["part"] = containing
+        first_chunk = " AND c.ordinal = 0 AND position(:part in d.display_name) > 0"
+        rows = self.c.execute(text(_PASSAGE_SQL + first_chunk + extra + " ORDER BY d.display_name"), params)
+        return [(r.document_id, r.display_name) for r in rows]
 
     def load_message_excerpts(self, chunk_ids: Sequence[UUID]) -> dict[UUID, ChunkRecord]:
         if not chunk_ids:

@@ -51,6 +51,8 @@ def test_empty_scope_means_no_documents():
         ("chunk_overlap_tokens", 300),
         ("llm_max_output_tokens", 8000),
         ("rrf_lexical_weight", 1.5),
+        ("rag_prompt_version", "v9"),
+        ("evidence_complete_document_max_chunks", 99),
         ("lexical_provider", "opensearch"),
         ("llm_tokenizer_subfolder", "../secrets"),
         ("llm_tokenizer_subfolder", "/etc"),
@@ -65,7 +67,9 @@ def test_default_settings_are_valid_and_budget_is_positive():
     s = Settings()
     assert s.available_input_tokens == 8192 - 1024 - 256
     assert "password" not in str(s.safe_summary()).lower()
-    assert s.rrf_lexical_weight == 0.3 and s.lexical_trigram_enabled is False
+    assert s.rag_query_terms_enabled and s.rag_armenian_query_enabled and s.rag_named_precedents_enabled
+    assert s.rag_prompt_version == "v3" and s.evidence_complete_document_max_chunks == 8
+    assert s.rrf_lexical_weight == 1.0 and s.lexical_trigram_enabled is False
     assert s.lexical_provider == "qdrant" and s.safe_summary()["lexical_provider"] == "qdrant"
     assert s.llm_tokenizer_subfolder == "" and s.safe_summary()["llm_tokenizer_repo"] == "Qwen/Qwen3.5-9B"
     assert Settings(llm_tokenizer_subfolder="tokenizer-compat").llm_tokenizer_subfolder == "tokenizer-compat"

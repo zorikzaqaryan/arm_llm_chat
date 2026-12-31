@@ -5,6 +5,8 @@ description: Imports PDF/DOCX documents into the Armenian document chat, tracks 
 
 # Ingest documents
 
+To replace the whole corpus (clean old data, import new), use skill `armchat-reimport`.
+
 ## Bulk import a folder
 
 Each subfolder becomes a knowledge base; root files go to "Օրենքներ". Re-running skips unchanged files.
@@ -25,7 +27,7 @@ One file into a chosen KB: `docker compose run --rm -v "$PWD/<dir>:/in:ro" api p
 docker compose logs worker --since 30m | grep -E "Scaling|received|extracted|finished"
 ```
 
-Statuses: `published` = searchable. `needs_review` = low OCR confidence; invisible until a manager
+Statuses: `published` = searchable. `duplicate` = same text as another document in the KB; stored, not indexed. `needs_review` = low OCR confidence; invisible until a manager
 acknowledges it: in the UI documents list, press «Վերանայել» on the document, check the pages, tick the
 confirmation; or via
 `POST /api/v1/documents/{doc}/versions/{ver}/acknowledge-review`. `failed` has `error_code`.

@@ -62,8 +62,8 @@ def sanitize_display_name(filename: str) -> str:
     name = _CONTROL.sub("", name).strip().strip(".")
     if not name:
         raise ValidationFailed("Ֆայլի անունը դատարկ է։", code="invalid_filename")
-    if len(name) > 200:
-        raise ValidationFailed("Ֆայլի անունը չափազանց երկար է (առավելագույնը 200 նիշ)։", code="invalid_filename")
+    if len(name) > 255:  # file-system limit; official titles of Central Bank decisions exceed 200
+        raise ValidationFailed("Ֆայլի անունը չափազանց երկար է (առավելագույնը 255 նիշ)։", code="invalid_filename")
     return name
 
 
@@ -84,6 +84,8 @@ def derive_status(current: VersionRecord | None, latest: VersionRecord | None, j
         and target.extraction_status is ExtractionStatus.NEEDS_REVIEW
     ):
         return "review"
+    if target.index_status is IndexStatus.DUPLICATE:
+        return "duplicate"
     if (
         target.index_status in (IndexStatus.FAILED, IndexStatus.CANCELLED)
         or target.extraction_status is ExtractionStatus.FAILED
@@ -360,6 +362,15 @@ class DocumentService:
                 for job in uow.jobs.active_for_version(ver.id):
                     uow.jobs.request_cancel(job.id)
             uow.workspaces.bump_revision(principal.workspace_id)
+            for dup in uow.versions.duplicates_of(doc.id):  # their text is no longer indexed: process them again
+                uow.versions.update(dup.id, index_status=IndexStatus.PENDING, duplicate_of_document_id=None)
+                self._enqueue(
+                    uow,
+                    principal.workspace_id,
+                    JobType.INGEST_VERSION,
+                    document_id=dup.document_id,
+                    version_id=dup.id,
+                )
             job = self._enqueue(
                 uow, principal.workspace_id, JobType.PURGE_DOCUMENT, document_id=doc.id, version_id=None
             )

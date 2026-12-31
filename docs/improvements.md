@@ -4,7 +4,62 @@ What was measured on the running stack (OpenRouter mode, `qwen/qwen3.5-9b`, 149 
 2,801 chunks), what it shows, and what to change, in priority order. Diagrams:
 [architecture-diagrams.md](architecture-diagrams.md). Harness: [evaluation.md](evaluation.md).
 
-## 0. Implemented on 2026-12-06 (after this review)
+## 0. Latest changes
+
+### Search, prompt rules and answer check (2026-12-31)
+
+Status: measured on `qwen3.6-27b`, **not deployed**. Held-out client questions scored higher, but critical
+errors on that set rose from 3 to 7, so the change stays off the live chat. Search is measured with
+`evaluation/kit_ablation.py`: share of questions with all the required evidence in the final prompt.
+
+| Change | Where | Scenarios (64) | Lookup, tuning set (500) |
+|---|---|---|---|
+| Before (title already in the keyword text) | | 0.625 | 0.796 |
+| Also search with the law's wording («վարկ» → «կրեդիտ») | `query_terms.legal_wording` | 0.688 | 0.798 |
+| A case named by year/number is searched first | `query_terms.named_precedents`, `rag.prefer_named` | 0.672 | 0.848 |
+| The best small document (up to 8 chunks) is completed | `rag.complete_document` | 0.688 | 0.798 |
+| All three | | 0.766 | 0.848 |
+| All three and lexical weight 0.6 → 1.0 (**chosen**) | `RRF_LEXICAL_WEIGHT` | **0.797** | **0.874** |
+| The same with 10-12 passages instead of 6-8 | not chosen: prompts 34-37% longer | 0.812 | 0.900 |
+
+Consumer credit rose from 0.167 to 0.500, insurance from 0.625 to 0.938. Average prompt size grew by about 2%.
+At weight 0.6 a passage found only by keywords could not outrank any of the 40 dense hits (0.6/61 < 1/100).
+
+Also new: the model writes an Armenian search query for questions in Latin letters (one short call, not in the
+table). Russian questions are left as written: a rewritten Russian query retrieved the wrong passages. The rewrite
+itself is unstable, so a Latin question can find the evidence on one run and miss it on the next. Prompt v3
+forbids using another case's facts and asks for a missing decisive detail; an answer about a named case that
+cites only other cases gets one repair attempt and is then declined; a named case that is not in the readable
+documents is reported as missing without a model call. `SPARSE_VERSION` v2 needs `rebuild-lexical` at deployment.
+Every part can be switched off: see `RAG_*` in `.env.example`.
+
+End to end on `qwen3.6-27b`, current code against the previous chat:
+
+| Set | Score | Critical errors | p50 |
+|---|---|---|---|
+| Scenarios (72) | 0.688 → 0.819 (p=0.035) | 4 → 2 | 2.83 s → 3.50 s |
+| Lookup sample (120) | 0.800 → 0.842 (p=0.332) | 2 → 1 | 3.33 s → 3.14 s |
+| New client questions (47) | 0.628 → 0.702 (p=0.503) | 3 → 7 | 3.77 s → 3.42 s |
+| New lookups (120) | 0.783 → 0.846 (p=0.143) | 3 → 1 | 3.38 s → 3.38 s |
+
+Lookup "after" was measured before Russian rewriting was turned off; those sets have no Russian questions.
+
+### New corpus and FSM kit (2026-12-30)
+
+The corpus was replaced (293 files) and the old generated dataset no longer applies. Numbers below this
+subsection belong to the old corpus. Full log and benchmark table: [DATA_REIMPORT.md](../DATA_REIMPORT.md).
+
+| Change | Where | Measured effect |
+|---|---|---|
+| Unselective references ignored; lexical weight 0.3 → 0.6 | `ReferenceAndSparseIndex.search`, `RRF_LEXICAL_WEIGHT` | Lookup (2,800) evidence@10 0.763 → 0.809, @5 0.695 → 0.775; scenarios (64) 0.706 → 0.703 |
+| Same-text duplicates detected | migration `0002_text_duplicates` | 6 regulation copies kept out of the index |
+| Docling batch 16 → 4 pages | `extract_pdf.py` | Table-heavy PDFs no longer outlast the 10-minute job lease |
+| Generator benchmark, 10 Qwen models + Ayb | `evaluation/results/kit_compare_*.md` | Best self-hostable: `qwen3.6-27b` (0.688 / 0.800), tied with three others; current default 0.604 / 0.713; default not changed yet. `qwen4-max` scored higher but has no open weights |
+
+Next, by expected gain: consumer-credit wording ("վարկ" / "կրեդիտ"), Latin-letter Armenian questions, document
+title in the keyword text (offline: lookup keyword evidence@10 0.801 → 0.851).
+
+### Implemented on 2026-12-06 (after the first review)
 
 | Change | Where | Measured effect |
 |---|---|---|

@@ -115,6 +115,14 @@ class Settings(BaseSettings):
     chat_history_messages: int = Field(default=6, ge=0, le=40)
     chat_history_tokens: int = Field(default=1024, ge=0, le=8192)
     rag_query_rewrite_enabled: bool = False
+    # Also search with the wording of the law («վարկ» -> «կրեդիտ»).
+    rag_query_terms_enabled: bool = True
+    # One short model call writes an Armenian search query for questions in Latin letters.
+    rag_armenian_query_enabled: bool = True
+    # A case named by year/number is searched first; an answer resting on another case is rejected.
+    rag_named_precedents_enabled: bool = True
+    # v2 is kept for rollback.
+    rag_prompt_version: Literal["v2", "v3"] = "v3"
 
     # --- embedding
     embedding_base_url: str = "http://embedding:8001"
@@ -132,9 +140,10 @@ class Settings(BaseSettings):
     lexical_top_k: int = Field(default=40, ge=1, le=500)
     retrieval_retry_limits: tuple[int, ...] = (80, 160)
     rrf_k: int = Field(default=60, ge=1, le=1000)
-    # Lexical branch weight in dense/lexical fusion. Measured on the FSM corpus (docs/improvements.md):
-    # 0.3 keeps lexical recall for exact references without pushing better dense hits down.
-    rrf_lexical_weight: float = Field(default=0.3, ge=0.0, le=1.0)
+    # Lexical branch weight in dense/lexical fusion. Measured on 2,800 lookup questions (docs/improvements.md):
+    # Below 1.0 a passage found only by keywords cannot outrank any of the dense hits. 1.0 puts all the evidence
+    # in the prompt more often: scenarios 0.766 -> 0.797, lookup 0.848 -> 0.874 (evaluation/kit_ablation.py).
+    rrf_lexical_weight: float = Field(default=1.0, ge=0.0, le=1.0)
     # Trigram (pg_trgm word_similarity) branch of lexical search: a sequential scan over all chunks
     # (seconds per query, linear in corpus size) with no measured quality gain at weight 0.3.
     lexical_trigram_enabled: bool = False
@@ -143,6 +152,9 @@ class Settings(BaseSettings):
     evidence_max_chunks: int = Field(default=8, ge=1, le=32)
     evidence_max_per_document: int = Field(default=6, ge=1, le=32)
     expand_short_hits_below_tokens: int = Field(default=120, ge=0, le=1024)
+
+    # Add the rest of the best document when it has at most this many chunks (0 = off).
+    evidence_complete_document_max_chunks: int = Field(default=8, ge=0, le=16)
 
     # --- extraction
     pdf_extractor: Literal["docling", "pdfium"] = "docling"
@@ -252,6 +264,11 @@ class Settings(BaseSettings):
             "evidence_target_chunks": self.evidence_target_chunks,
             "evidence_max_chunks": self.evidence_max_chunks,
             "query_rewrite": self.rag_query_rewrite_enabled,
+            "query_terms": self.rag_query_terms_enabled,
+            "armenian_query": self.rag_armenian_query_enabled,
+            "named_precedents": self.rag_named_precedents_enabled,
+            "prompt_version": self.rag_prompt_version,
+            "evidence_complete_document_max_chunks": self.evidence_complete_document_max_chunks,
         }
 
 

@@ -18,6 +18,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from application.query_terms import PrecedentRef, foreign_precedents
 from domain.models import (
     Answer,
     AnswerParagraph,
@@ -34,7 +35,7 @@ from domain.text import words
 
 # =========================================================================== prompts
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,6 +46,7 @@ class PromptSet:
     rewrite_system: str
     version: str
     sha256: str
+    search_query: str = ""  # since v3: Armenian search query for questions in another script
 
     @classmethod
     def load(cls, directory: Path, version: str = PROMPT_VERSION) -> PromptSet:
@@ -52,6 +54,9 @@ class PromptSet:
             name: (directory / f"{name}.{version}.md").read_text(encoding="utf-8").strip()
             for name in ("answer_system", "answer_user", "repair", "rewrite_system")
         }
+        optional = directory / f"search_query.{version}.md"
+        if optional.exists():
+            parts["search_query"] = optional.read_text(encoding="utf-8").strip()
         digest = hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         return cls(version=version, sha256=digest, **parts)
 
@@ -181,6 +186,47 @@ def select_evidence(
             selected.append(rp)
             per_doc[rp.passage.document_id] += 1
     return selected
+
+
+def prefer_named(
+    named: Sequence[RankedPassage], general: Sequence[RankedPassage], *, target: int, maximum: int
+) -> list[RankedPassage]:
+    """Evidence when the question names a case: its own passages up to ``target``, then other *kinds* of
+    passages (the general selection) in the remaining slots up to ``maximum``."""
+    selected = list(named[:target])
+    seen = {rp.passage.chunk_id for rp in selected}
+    for rp in general:
+        if len(selected) >= maximum:
+            break
+        if rp.passage.chunk_id not in seen:
+            selected.append(rp)
+            seen.add(rp.passage.chunk_id)
+    return selected
+
+
+def complete_document(
+    selected: Sequence[RankedPassage],
+    load_ordinals: Callable[[UUID, Sequence[int]], Sequence[Passage]],
+    *,
+    max_chunks: int,
+) -> list[RankedPassage]:
+    """Append the missing chunks of the best document when it is small and was found more than once.
+
+    A mediator decision is 3-8 chunks: facts, claim and ruling sit in different ones. The additions go last,
+    so the token budget drops them first.
+    """
+    if not selected or max_chunks <= 0:
+        return list(selected)
+    top = selected[0].passage
+    if sum(rp.passage.document_version_id == top.document_version_id for rp in selected) < 2:
+        return list(selected)
+    chunks = load_ordinals(top.document_version_id, range(max_chunks + 1))
+    if len(chunks) > max_chunks:
+        return list(selected)
+    seen = {rp.passage.chunk_id for rp in selected}
+    extra = [p for p in chunks if p.chunk_id not in seen]
+    last = selected[-1]
+    return [*selected, *(RankedPassage(p, last.score, last.fused_rank + i) for i, p in enumerate(extra, 1))]
 
 
 # =========================================================================== expansion and evidence
@@ -370,9 +416,12 @@ class _ModelAnswer(BaseModel):
 
 
 class InvalidModelOutput(Exception):
-    def __init__(self, reason: str) -> None:
+    """``reason`` goes to the model for the repair attempt, ``user_text`` to the user if that fails too."""
+
+    def __init__(self, reason: str, user_text: str | None = None) -> None:
         super().__init__(reason)
         self.reason = reason
+        self.user_text = user_text or INVALID_OUTPUT_TEXT
 
 
 _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.MULTILINE)
@@ -419,6 +468,20 @@ def parse_and_validate(raw: str, evidence: Sequence[Evidence]) -> Answer:
     )
 
 
+def check_named_precedents(answer: Answer, refs: Sequence[PrecedentRef]) -> Answer:
+    """Reject an answer about a named case that rests on another case."""
+    if answer.status is not AnswerStatus.ANSWERED:
+        return answer
+    foreign = foreign_precedents(refs, answer.evidence)
+    if foreign:
+        asked = ", ".join(r.label for r in refs)
+        raise InvalidModelOutput(
+            f"հարցը վերաբերում է {asked} գործին, իսկ պատասխանը հիմնված է այլ գործի վրա՝ {', '.join(foreign)}",
+            WRONG_CASE_TEXT.format(asked=asked),
+        )
+    return answer
+
+
 def insufficient_evidence_answer(reason: str) -> Answer:
     return Answer(
         status=AnswerStatus.INSUFFICIENT_EVIDENCE,
@@ -431,6 +494,13 @@ def insufficient_evidence_answer(reason: str) -> Answer:
 NO_EVIDENCE_TEXT = (
     "Ընտրված փաստաթղթերում այս հարցին պատասխանող տեղեկություն չի գտնվել։ "
     "Փորձեք վերաձևակերպել հարցը կամ ընտրել այլ գիտելիքների բազա։"
+)
+WRONG_CASE_TEXT = (
+    "Հասանելի փաստաթղթերում {asked} գործի վերաբերյալ այս հարցի հաստատված պատասխան չգտա։ "
+    "Այլ գործի տվյալներով չեմ պատասխանում, որպեսզի չշփոթեմ դրանք։"
+)
+MISSING_CASE_TEXT = (
+    "Ձեզ հասանելի փաստաթղթերում {asked} նախադեպ չկա, ուստի դրա մասին պատասխանել չեմ կարող։ Ստուգեք տարեթիվը և համարը։"
 )
 CLARIFY_TEXT = "Խնդրում եմ հստակեցրեք հարցը՝ նշելով, թե փաստաթղթի որ թեման կամ դրույթն է ձեզ հետաքրքրում։"
 HELP_TEXT = (

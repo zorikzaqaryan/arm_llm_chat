@@ -153,6 +153,8 @@ document_versions = Table(
     _ts("created_at", False),
     _ts("published_at"),
     _ts("superseded_at"),
+    Column("normalized_text_sha256", Text),
+    Column("duplicate_of_document_id", UUID(as_uuid=True)),
 )
 
 document_pages = Table(

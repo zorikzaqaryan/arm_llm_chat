@@ -138,13 +138,14 @@ class DocumentVersionOut(Contract):
     error_message: str | None
     created_at: datetime
     published_at: datetime | None
+    duplicate_of_document_id: UUID | None = None
 
 
 class DocumentOut(Contract):
     id: UUID
     knowledge_base_id: UUID
     display_name: str
-    status: str  # queued | processing | review | ready | failed
+    status: str  # queued | processing | review | ready | duplicate | failed
     current_version: DocumentVersionOut | None
     latest_version: DocumentVersionOut | None
     active_job_id: UUID | None = None

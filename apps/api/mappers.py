@@ -40,6 +40,7 @@ def version_out(v: VersionRecord | None) -> DocumentVersionOut | None:
         error_message=v.error_message,
         created_at=v.created_at,
         published_at=v.published_at,
+        duplicate_of_document_id=v.duplicate_of_document_id,
     )
 
 

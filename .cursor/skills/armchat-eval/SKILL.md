@@ -15,7 +15,21 @@ sed -n '1,60p' evaluation/results/<report>.md      # headline, outcomes, retriev
 
 Never read report `.json` files whole (0.2–1.6 MB).
 
-## Run
+## Run the FSM kit (current corpus; use this by default)
+
+Datasets `evaluation/datasets/fsm_kit_v1/{scenarios,lookup_sample,lookup}.jsonl`. Commands: `docs/evaluation.md`, first section.
+
+| Goal | Mode | Time / cost |
+|---|---|---|
+| Search change | `kit --mode retrieval`, `kit-fusion` | under 1 min on 72 scenarios, $0 |
+| Generator only | `kit --mode oracle --generator-model qwen/<m>` | 64 questions, $0.02–0.40 + judge ~$0.05 |
+| Real chat | `kit --mode e2e --generator-model qwen/<m> --concurrency 8` | ~2 min per model, $0.05–1.10 + judge ~$0.06 |
+| Compare models | `python -m evaluation.kit_compare` | trust only differences with p < 0.05 |
+
+Report scenarios and lookup separately, and critical errors next to the score. Check `errors` before comparing:
+`http_402` means the OpenRouter credit is short; add credit, then `--resume`. Try any new judge on 5 answers first.
+
+## Run the earlier tools (their old datasets refer to removed documents)
 
 All commands run in the api container; prefix long runs with `caffeinate -i -s` on macOS.
 
@@ -39,6 +53,8 @@ All commands run in the api container; prefix long runs with `caffeinate -i -s` 
   slept; use `--resume`.
 
 ## Keep results
+
+Kit reports: copy only the `.json`, as `evaluation/results/kit_<name>.json`, never the `.rows.jsonl`.
 
 ```bash
 cp evaluation/results/local/<name>.{json,md} evaluation/results/ && python3 scripts/agent/results_index.py

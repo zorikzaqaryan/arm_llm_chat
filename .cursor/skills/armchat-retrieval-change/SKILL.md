@@ -16,8 +16,9 @@ description: Safe workflow for changing retrieval, fusion, chunking, reranking, 
    security invariants in rule `rag-retrieval`. Run `.venv/bin/pytest -q tests/unit`.
 3. **Deploy.** Skill `armchat-deploy` (backend image).
 4. **Measure.**
-   - Fusion or search change: `./scripts/eval-qa.sh sweep ...` (no LLM cost). Add a variant in
-     `evaluation/retrieval_sweep.py` if needed.
+   - Fusion or search change: `EVAL_LIVE_CODE=1 ./scripts/eval-qa.sh kit-ablation --out ...` (no LLM cost, no
+     rebuild, about 2.5 min per variant on CPU embeddings, less when cached). Add a variant in
+     `evaluation/kit_ablation.py`. Never choose settings on the `fresh_*` suites.
    - Anything that affects answers: `evaluate --split heldout --language hy`, then the full set if promising.
    - Chunking or extraction change: documents must be re-processed first (per-document "Reindex" or a new
      processing revision; see `docs/operations.md`), then generate a new dataset, because chunk ids change.
@@ -25,6 +26,5 @@ description: Safe workflow for changing retrieval, fusion, chunking, reranking, 
    before → after numbers, and update `.env.example` defaults.
 
 Accept a change only if held-out accuracy does not drop and latency p50 does not rise noticeably. Keep the
-measured defaults unless new data beats them: `RRF_LEXICAL_WEIGHT=0.3`, trigram off,
-`LEXICAL_PROVIDER=qdrant` with the `SparseEncoder` defaults (tune with `./scripts/eval-qa.sh tune-sparse`),
-`qwen/qwen3.5-35b-a3b`.
+measured defaults unless new data beats them: `RRF_LEXICAL_WEIGHT=1.0`, trigram off,
+`LEXICAL_PROVIDER=qdrant` with the `SparseEncoder` defaults (tune with `./scripts/eval-qa.sh tune-sparse`).

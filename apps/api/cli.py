@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tarfile
 import time
+import unicodedata
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
@@ -252,7 +253,7 @@ def cmd_ingest_smoke(args: argparse.Namespace) -> int:
     deadline = time.monotonic() + args.timeout
     while time.monotonic() < deadline:
         view = c.documents.get(principal, result.document_id)
-        if view.status in ("ready", "failed", "review"):
+        if view.status in ("ready", "failed", "review", "duplicate"):
             print(
                 json.dumps(
                     {
@@ -262,7 +263,7 @@ def cmd_ingest_smoke(args: argparse.Namespace) -> int:
                     }
                 )
             )
-            return 0 if view.status == "ready" else 1
+            return 0 if view.status in ("ready", "duplicate") else 1
         time.sleep(3)
     print(json.dumps({"status": "timeout"}))
     return 1
@@ -270,29 +271,27 @@ def cmd_ingest_smoke(args: argparse.Namespace) -> int:
 
 def cmd_bulk_ingest(args: argparse.Namespace) -> int:
     """Upload every PDF/DOCX under a folder. Each top-level subfolder becomes a knowledge base of the same
-    name; files directly in the root go to --root-kb. Safe to re-run: unchanged files are detected as
-    duplicates and skipped. Invalid files are reported and skipped."""
+    name; files directly in the root go to --root-kb. Titles include the parent folder (import_title). Safe
+    to re-run: files with known bytes are skipped. Invalid files are reported and skipped."""
+    from adapters.corpus import active_ingest_jobs, corpus_files, import_title
     from domain.errors import RateLimited
 
     c = _c()
     principal = _principal(c, args.username)
     root = Path(args.dir)
-    files = sorted(
-        p
-        for p in root.rglob("*")
-        if p.is_file()
-        and not any(part.startswith(".") for part in p.relative_to(root).parts)
-        and p.suffix.lower() in (".pdf", ".docx")
-    )
+    files = corpus_files(root)
     kb_cache: dict[str, Any] = {}
 
     def kb_for(path: Path) -> Any:
         rel = path.relative_to(root)
-        title = rel.parts[0] if len(rel.parts) > 1 else args.root_kb
+        title = unicodedata.normalize("NFC", rel.parts[0]) if len(rel.parts) > 1 else args.root_kb
         if title not in kb_cache:
             with c.uow() as uow:
                 found = [k for k in uow.kbs.list(principal.workspace_id, None) if k.title == title]
-            kb_cache[title] = found[0] if found else c.admin.create_kb(principal, title, f"Imported from {title}/")
+            kb = found[0] if found else c.admin.create_kb(principal, title, f"Imported from {title}/")
+            if kb.status == "archived":  # archived by an earlier import that did not contain this folder
+                kb = c.admin.update_kb(principal, kb.id, title=None, description=None, status="active")
+            kb_cache[title] = kb
         return kb_cache[title]
 
     report: dict[str, list[Any]] = {"accepted": [], "duplicate": [], "rejected": []}
@@ -300,17 +299,19 @@ def cmd_bulk_ingest(args: argparse.Namespace) -> int:
     for i, path in enumerate(files, 1):
         rel = str(path.relative_to(root))
         kb = kb_for(path)
+        res = None
         for _attempt in range(30):
             try:
                 with path.open("rb") as fh:
-                    res = c.documents.upload(principal, kb.id, path.name, fh)
+                    res = c.documents.upload(principal, kb.id, import_title(path.relative_to(root)), fh)
                 break
             except RateLimited:
                 time.sleep(5)
             except DomainError as exc:
                 report["rejected"].append({"file": rel, "code": exc.code})
-                res = None
                 break
+        else:
+            report["rejected"].append({"file": rel, "code": "rate_limited"})
         if res is None:
             continue
         (report["duplicate"] if res.duplicate else report["accepted"]).append(rel)
@@ -318,15 +319,24 @@ def cmd_bulk_ingest(args: argparse.Namespace) -> int:
             jobs.append(res.job_id)
         if i % 20 == 0:
             print(f"uploaded {i}/{len(files)}", file=sys.stderr, flush=True)
+    archived = _archive_empty_kbs(c, principal) if args.archive_empty_kbs else []
     summary = {k: len(v) for k, v in report.items()}
     print(
         json.dumps(
-            {"summary": summary, "knowledge_bases": sorted(kb_cache), "rejected": report["rejected"]},
+            {
+                "summary": summary,
+                "knowledge_bases": sorted(kb_cache),
+                "archived_empty": archived,
+                "same_bytes_skipped": report["duplicate"],
+                "rejected": report["rejected"],
+            },
             ensure_ascii=False,
             indent=2,
         ),
         flush=True,
     )
+    # After an interruption the files are already stored but their jobs may still be open: wait for them too.
+    jobs += [j for j in active_ingest_jobs(c) if j not in set(jobs)]
     if not args.wait or not jobs:
         return 0
     deadline = time.monotonic() + args.timeout
@@ -345,6 +355,44 @@ def cmd_bulk_ingest(args: argparse.Namespace) -> int:
         time.sleep(30)
     print("timeout waiting for jobs (they continue in the background)", file=sys.stderr)
     return 1
+
+
+def _archive_empty_kbs(c: Container, principal: Any) -> list[str]:
+    """Archive knowledge bases without documents (reversible; grants are kept)."""
+    archived = []
+    with c.uow() as uow:
+        kbs = uow.kbs.list(principal.workspace_id, None)
+        empty = [
+            k
+            for k in kbs
+            if k.status == "active" and uow.documents.list(principal.workspace_id, frozenset({k.id}), 0, 1)[1] == 0
+        ]
+    for kb in empty:
+        c.admin.update_kb(principal, kb.id, title=None, description=None, status="archived")
+        archived.append(kb.title)
+    return archived
+
+
+def cmd_reset_corpus(args: argparse.Namespace) -> int:
+    """Delete every document, job, index point and stored file. Users, knowledge bases and grants stay."""
+    from adapters.corpus import corpus_counts, reset_corpus
+
+    c = _c()
+    if not args.confirm:
+        print(json.dumps({"would_delete": corpus_counts(c), "with_chats": args.with_chats}, indent=2))
+        print("Nothing was deleted. Back up first (ops backup), then re-run with --confirm.", file=sys.stderr)
+        return 2
+    print(json.dumps(reset_corpus(c, with_chats=args.with_chats), indent=2))
+    return 0
+
+
+def cmd_verify_corpus(args: argparse.Namespace) -> int:
+    """Check that every file of a folder is stored, and that PostgreSQL and Qdrant hold the same chunks."""
+    from adapters.corpus import verify_corpus
+
+    report = verify_corpus(_c(), Path(args.dir))
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report["ok"] else 1
 
 
 # ============================================================================ index maintenance
@@ -719,8 +767,17 @@ def main(argv: list[str] | None = None) -> int:
     bi.add_argument("--dir", required=True)
     bi.add_argument("--root-kb", default="Օրենքներ", help="knowledge base for files directly in --dir")
     bi.add_argument("--wait", action="store_true")
-    bi.add_argument("--timeout", type=int, default=6 * 3600)
+    bi.add_argument("--timeout", type=int, default=12 * 3600)
+    bi.add_argument("--archive-empty-kbs", action="store_true", help="archive knowledge bases left without documents")
     bi.set_defaults(fn=cmd_bulk_ingest)
+
+    rc = sub.add_parser("reset-corpus")
+    rc.add_argument("--confirm", action="store_true", help="without it, only prints what would be deleted")
+    rc.add_argument("--with-chats", action="store_true", help="also delete conversations and feedback")
+    rc.set_defaults(fn=cmd_reset_corpus)
+    vc = sub.add_parser("verify-corpus")
+    vc.add_argument("--dir", required=True)
+    vc.set_defaults(fn=cmd_verify_corpus)
 
     sub.add_parser("rebuild-vectors").set_defaults(fn=cmd_rebuild_vectors)
     rl = sub.add_parser("rebuild-lexical")

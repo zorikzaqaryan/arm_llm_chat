@@ -1,5 +1,30 @@
 # Q&A accuracy evaluation
 
+## FSM kit: the current evaluation (since 2026-12-30)
+
+`evaluation/datasets/fsm_kit_v1/`: `scenarios` (72 realistic questions, some to be declined or clarified),
+`lookup` (2,800 fact questions) and `lookup_sample` (120 of them). Evidence is keyed by file SHA-256, so it
+survives a re-import. Report the two suites separately. The answers have no legal sign-off.
+
+```bash
+D=evaluation/datasets/fsm_kit_v1; R=evaluation/results/local
+./scripts/eval-qa.sh kit --mode retrieval --dataset $D/lookup.jsonl --out $R/retrieval.json      # search only, no LLM
+./scripts/eval-qa.sh kit --mode oracle --dataset $D/scenarios.jsonl --generator-model qwen/<m> --out $R/o.json
+./scripts/eval-qa.sh kit --mode e2e --dataset $D/scenarios.jsonl --generator-model qwen/<m> --concurrency 8 --out $R/e.json
+EVAL_LIVE_CODE=1 ./scripts/eval-qa.sh kit-ablation --out evaluation/results/local/step1/ablation.json # search settings, working tree
+./scripts/eval-qa.sh kit-fusion --help                                                          # fusion weights
+.venv/bin/python -m evaluation.kit_compare --baseline qwen/qwen3.5-35b-a3b $R/a.json $R/b.json    # significance
+```
+
+- `oracle` gives the model the right text (model quality only), `e2e` is the real chat.
+- `--resume` retries failed rows; `--rejudge <rows.jsonl> --judge-model <m>` grades stored answers again. Try a new
+  judge on 5 answers and read `cost_usd` first: one cost about $9 for 203 usable grades.
+- `.rows.jsonl` files hold document excerpts: keep them in `evaluation/results/local/`.
+
+## Earlier tools
+
+The datasets of these tools refer to documents removed on 2026-12-30; generate new ones before using them.
+
 Two evaluation tools exist:
 
 | Tool | Dataset | Measures |

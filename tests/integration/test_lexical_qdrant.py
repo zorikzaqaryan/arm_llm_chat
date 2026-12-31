@@ -144,3 +144,25 @@ def test_rebuild_lexical_restores_a_lost_collection(cq, fixtures, monkeypatch):
     monkeypatch.setattr(cli, "_c", lambda: cq)
     assert cli.main(["rebuild-lexical"]) == 0
     assert store.count_version(manager.workspace_id, ver) == _chunk_count(cq, ver)
+
+
+def test_a_case_named_in_the_question_is_searched_first_and_only_inside_the_readable_scope(cq, fixtures):
+    _ws, manager = bootstrap(cq)
+    kb = cq.admin.create_kb(manager, "Նախադեպեր", "")
+    empty = cq.admin.create_kb(manager, "Դատարկ", "")
+    right = upload(cq, manager, kb.id, fixtures["text.pdf"], "Նախադեպեր 2025 — Նախադեպ N 12.pdf")
+    drain_jobs(cq)
+    scope = cq.authz.resolve_scope(manager, [kb.id])
+    profile = cq.profiles.active_for_query(manager.workspace_id)
+    with cq.uow() as uow:
+        titles = uow.chunks.document_titles(scope, "ախադեպ")
+        assert titles == [(right.document_id, "Նախադեպեր 2025 — Նախադեպ N 12.pdf")]
+        assert uow.chunks.document_titles(cq.authz.resolve_scope(manager, [empty.id]), "ախադեպ") == []
+        assert uow.chunks.document_titles(cq.authz.resolve_scope(add_workspace_manager(cq, "Other")), "ախադեպ") == []
+
+    found = cq.rag.retrieve("2025 թ. թիվ 12 նախադեպով ի՞նչ ժամկետ է սահմանվել", scope, profile)
+    assert found.evidence and found.evidence[0].document_id == right.document_id and not found.missing
+
+    conv = cq.chat.create_conversation(manager, [kb.id], "")
+    msg = answer_of(ask(cq, manager, conv.id, "2015 թ. թիվ 12 նախադեպով ի՞նչ ժամկետ է սահմանվել"))
+    assert msg.answer_status == "insufficient_evidence" and not msg.sources

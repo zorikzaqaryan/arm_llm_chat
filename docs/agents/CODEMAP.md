@@ -26,50 +26,50 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `LeaseLost` L109-110
 - class `JobCancelled` L113-114
 
-### `packages/domain/models.py` (393 lines): Project-owned domain records. No framework or vendor types may appear here.
+### `packages/domain/models.py` (399 lines): Project-owned domain records. No framework or vendor types may appear here.
 - class `Principal` L18-28  
   methods: can 27
-- class `AuthorizedScope` L32-47: Immutable, server-computed search scope. Only AuthorizationService constructs it.  
-  methods: is_empty 46
-- class `ExtractionStatus` L53-58
-- class `IndexStatus` L61-67
-- class `PageMethod` L70-74
-- class `BlockKind` L77-82
-- class `BlobRef` L86-89
-- class `ExtractedBlock` L93-101
-- class `ExtractedPage` L105-112
-- class `ExtractedDocument` L116-125  
-  methods: needs_review 124
-- class `ChunkDraft` L129-141
-- class `EmbeddingProfile` L145-158
-- class `EmbeddingServiceInfo` L162-172
-- class `EmbeddingBatch` L176-180
-- class `VectorPoint` L184-193
-- class `SparseVector` L197-199
-- class `LexicalPoint` L203-212: Keyword-index entry of one chunk; the point id is the chunk id.
-- class `SearchHit` L219-223
-- class `FusedHit` L227-230
-- class `Passage` L234-251: Text of an authorized, active chunk loaded from the canonical store.
-- class `RankedPassage` L255-259
-- class `Evidence` L263-274
-- class `AnswerStatus` L277-280
-- class `AnswerParagraph` L284-286
-- class `Answer` L290-296
-- class `LLMMessage` L303-305
-- class `GenerationOptions` L309-314
-- class `GenerationResult` L318-328
-- class `ModelCapabilities` L332-341
-- class `JobType` L347-351
-- class `JobStatus` L354-361
-- class `Job` L368-385
-- class `Lease` L389-392
+- class `AuthorizedScope` L32-52: Immutable, server-computed search scope. Only AuthorizationService constructs it.  
+  methods: is_empty 46, narrowed_to 49
+- class `ExtractionStatus` L58-63
+- class `IndexStatus` L66-73
+- class `PageMethod` L76-80
+- class `BlockKind` L83-88
+- class `BlobRef` L92-95
+- class `ExtractedBlock` L99-107
+- class `ExtractedPage` L111-118
+- class `ExtractedDocument` L122-131  
+  methods: needs_review 130
+- class `ChunkDraft` L135-147
+- class `EmbeddingProfile` L151-164
+- class `EmbeddingServiceInfo` L168-178
+- class `EmbeddingBatch` L182-186
+- class `VectorPoint` L190-199
+- class `SparseVector` L203-205
+- class `LexicalPoint` L209-218: Keyword-index entry of one chunk; the point id is the chunk id.
+- class `SearchHit` L225-229
+- class `FusedHit` L233-236
+- class `Passage` L240-257: Text of an authorized, active chunk loaded from the canonical store.
+- class `RankedPassage` L261-265
+- class `Evidence` L269-280
+- class `AnswerStatus` L283-286
+- class `AnswerParagraph` L290-292
+- class `Answer` L296-302
+- class `LLMMessage` L309-311
+- class `GenerationOptions` L315-320
+- class `GenerationResult` L324-334
+- class `ModelCapabilities` L338-347
+- class `JobType` L353-357
+- class `JobStatus` L360-367
+- class `Job` L374-391
+- class `Lease` L395-398
 
 ### `packages/domain/permissions.py` (61 lines): Role to permission mapping. Roles are only meaningful within a workspace membership.
 - class `Role` L8-10
 - class `Permission` L13-25
 - def `permissions_for` L55-60
 
-### `packages/domain/ports.py` (530 lines): Ports (interfaces). Adapters implement these; application code depends only on them.
+### `packages/domain/ports.py` (533 lines): Ports (interfaces). Adapters implement these; application code depends only on them.
 - class `ChatModel` L59-62  
   methods: capabilities 60, generate 62
 - class `TokenCounter` L65-71  
@@ -122,34 +122,34 @@ Private names (`_x`) are omitted; tests are listed at the end.
   methods: granted_kb_ids 297, list_for_kb 298, list_for_user 299, upsert 300, delete 301
 - class `DocumentRepo` L304-318  
   methods: create 305, get 306, get_many 307, set_current_version 308, set_latest_version 309, tombstone 310, hard_delete 311, find_duplicate 312, list_deleted 315, list 316
-- class `VersionRepo` L321-338  
-  methods: create 322, get 333, list_for_document 334, update 335, count_blob_references 336, all_blob_keys 337, non_current_version_ids 338
-- class `PageRepo` L341-345  
-  methods: replace 342, get 343, list 344, update_page 345
-- class `ChunkRepo` L348-366  
-  methods: insert_many 349, list_for_version 359, retrieval_texts 360, lexical_texts 361, count_for_version 362, delete_for_version 363, load_authorized_passages 364, load_neighbors 365, load_message_excerpts 366
-- class `ChunkEmbeddingRepo` L369-373  
-  methods: upsert_pending 370, mark_indexed 371, indexed_chunk_ids 372, mark_deleted_for_version 373
-- class `EmbeddingProfileRepo` L376-380  
-  methods: get 377, get_by_fingerprint 378, create 379, list 380
-- class `JobRepo` L383-419  
-  methods: create 384, get 395, get_by_dedupe_key 396, payload 397, claim 398, assert_lease 399, heartbeat 400, set_stage 401, finish 402, release_for_retry 410, mark_queued 411, request_cancel 412, is_cancel_requested 413, recover_expired_leases 414, stale_queued 415, due_retries 416, active_for_version 417, latest_for_version 418, prune_finished 419
-- class `OutboxRepo` L422-428  
-  methods: add 423, claim_pending 424, mark_published 425, mark_failed 426, count_pending 427, prune_published 428
-- class `ConversationRepo` L431-436  
-  methods: create 432, get_owned 433, list_owned 434, delete 435, touch 436
-- class `ChatRunRepo` L439-464  
-  methods: get_by_key 440, get_owned 441, create 442, finish 452, fail_stale_running 461, record_timings 462, timings_for 463, timings_since 464
-- class `MessageRepo` L467-480  
-  methods: add 468, add_sources 477, list_for_conversation 478, get_in_conversation 479, get_owned 480
-- class `FeedbackRepo` L483-487  
-  methods: upsert 484, list_own 487
-- class `AuditRepo` L490-501  
-  methods: add 491
-- class `UnitOfWork` L504-526  
-  methods: commit 525, rollback 526
+- class `VersionRepo` L321-340  
+  methods: create 322, get 333, list_for_document 334, update 335, claim_text 336, duplicates_of 337, count_blob_references 338, all_blob_keys 339, non_current_version_ids 340
+- class `PageRepo` L343-347  
+  methods: replace 344, get 345, list 346, update_page 347
+- class `ChunkRepo` L350-369  
+  methods: insert_many 351, list_for_version 361, retrieval_texts 362, lexical_texts 363, count_for_version 364, delete_for_version 365, load_authorized_passages 366, load_neighbors 367, document_titles 368, load_message_excerpts 369
+- class `ChunkEmbeddingRepo` L372-376  
+  methods: upsert_pending 373, mark_indexed 374, indexed_chunk_ids 375, mark_deleted_for_version 376
+- class `EmbeddingProfileRepo` L379-383  
+  methods: get 380, get_by_fingerprint 381, create 382, list 383
+- class `JobRepo` L386-422  
+  methods: create 387, get 398, get_by_dedupe_key 399, payload 400, claim 401, assert_lease 402, heartbeat 403, set_stage 404, finish 405, release_for_retry 413, mark_queued 414, request_cancel 415, is_cancel_requested 416, recover_expired_leases 417, stale_queued 418, due_retries 419, active_for_version 420, latest_for_version 421, prune_finished 422
+- class `OutboxRepo` L425-431  
+  methods: add 426, claim_pending 427, mark_published 428, mark_failed 429, count_pending 430, prune_published 431
+- class `ConversationRepo` L434-439  
+  methods: create 435, get_owned 436, list_owned 437, delete 438, touch 439
+- class `ChatRunRepo` L442-467  
+  methods: get_by_key 443, get_owned 444, create 445, finish 455, fail_stale_running 464, record_timings 465, timings_for 466, timings_since 467
+- class `MessageRepo` L470-483  
+  methods: add 471, add_sources 480, list_for_conversation 481, get_in_conversation 482, get_owned 483
+- class `FeedbackRepo` L486-490  
+  methods: upsert 487, list_own 490
+- class `AuditRepo` L493-504  
+  methods: add 494
+- class `UnitOfWork` L507-529  
+  methods: commit 528, rollback 529
 
-### `packages/domain/records.py` (189 lines): Canonical persisted records as returned by repositories (project-owned, framework-free).
+### `packages/domain/records.py` (191 lines): Canonical persisted records as returned by repositories (project-owned, framework-free).
 - class `WorkspaceRecord` L16-21
 - class `UserRecord` L25-32
 - class `MembershipRecord` L36-39
@@ -157,23 +157,24 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `KnowledgeBaseRecord` L53-59
 - class `GrantRecord` L63-67
 - class `DocumentRecord` L71-80
-- class `VersionRecord` L84-104
-- class `PageRecord` L108-116
-- class `ChunkRecord` L120-130
-- class `ConversationRecord` L134-141
-- class `ChatRunRecord` L145-157
-- class `RunTimingRecord` L161-166
-- class `MessageSourceRecord` L170-175
-- class `MessageRecord` L179-188
+- class `VersionRecord` L84-106
+- class `PageRecord` L110-118
+- class `ChunkRecord` L122-132
+- class `ConversationRecord` L136-143
+- class `ChatRunRecord` L147-159
+- class `RunTimingRecord` L163-168
+- class `MessageSourceRecord` L172-177
+- class `MessageRecord` L181-190
 
-### `packages/domain/text.py` (103 lines): Armenian-aware text normalization and sentence segmentation (pure Python).
-- def `nfc` L31-32
-- def `clean_source_text` L35-39: Source representation: NFC, invisible characters removed, line endings unified.
-- def `retrieval_text` L42-47: Retrieval representation: join hyphenated line breaks and soft-wrapped lines.
-- def `lexical_text` L50-54: Lexical representation used for full-text and trigram matching only.
-- def `split_sentences` L63-76: Split text into sentences, keeping punctuation attached. Never splits on ՞ or ՜.
-- def `words` L93-94
-- def `armenian_ratio` L97-102
+### `packages/domain/text.py` (112 lines): Armenian-aware text normalization and sentence segmentation (pure Python).
+- def `nfc` L33-34
+- def `clean_source_text` L37-41: Source representation: NFC, invisible characters removed, line endings unified.
+- def `retrieval_text` L44-49: Retrieval representation: join hyphenated line breaks and soft-wrapped lines.
+- def `lexical_text` L52-56: Lexical representation used for full-text and trigram matching only.
+- def `text_sha256` L59-63: Content identity of a document: SHA-256 of its text without case, ligature, invisible-character and
+- def `split_sentences` L72-85: Split text into sentences, keeping punctuation attached. Never splits on ՞ or ՜.
+- def `words` L102-103
+- def `armenian_ratio` L106-111
 
 ## packages/application: Application: use cases, RAG logic, jobs (no vendor imports)
 
@@ -215,7 +216,7 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `ArmenianChunker` L65-287  
   methods: fingerprint 73, split 77
 
-### `packages/application/documents.py` (545 lines): Document use cases: upload admission, versions, reindex, deletion, review, source access.
+### `packages/application/documents.py` (556 lines): Document use cases: upload admission, versions, reindex, deletion, review, source access.
 - class `FileInfo` L27-29
 - class `FileInspector` L32-33  
   methods: inspect 33
@@ -225,18 +226,18 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `DocumentView` L49-54
 - def `sanitize_display_name` L60-67
 - def `extension_of` L70-72
-- def `derive_status` L75-94
-- class `DocumentService` L97-544  
-  methods: upload 197, upload_new_version 255, reindex 316, delete 355, acknowledge_review 377, retry_ocr 411, list_documents 447, get 459, open_source 478, render_page 494, list_pages 503, versions 509, get_job 516, cancel_job 524
+- def `derive_status` L75-96
+- class `DocumentService` L99-555  
+  methods: upload 199, upload_new_version 257, reindex 318, delete 357, acknowledge_review 388, retry_ocr 422, list_documents 458, get 470, open_source 489, render_page 505, list_pages 514, versions 520, get_job 527, cancel_job 535
 
-### `packages/application/jobs.py` (703 lines): Durable job execution: leases with fencing, staged ingestion, publication, cleanup, reconciliation.
-- class `JobSettings` L56-65
-- class `JobContext` L72-98  
-  methods: checkpoint 80, cancelled 90
-- class `JobRunner` L101-626  
-  methods: run 129
-- class `OutboxDispatcher` L629-702: Publishes pending outbox events (at-least-once) and schedules reconciliation.  
-  methods: tick 647, schedule_reconcile 681
+### `packages/application/jobs.py` (736 lines): Durable job execution: leases with fencing, staged ingestion, publication, cleanup, reconciliation.
+- class `JobSettings` L57-66
+- class `JobContext` L73-99  
+  methods: checkpoint 81, cancelled 91
+- class `JobRunner` L102-659  
+  methods: run 130
+- class `OutboxDispatcher` L662-735: Publishes pending outbox events (at-least-once) and schedules reconciliation.  
+  methods: tick 680, schedule_reconcile 714
 
 ### `packages/application/processing.py` (33 lines): Processing profile: the configuration that determines extraction/chunking/embedding output.
 - class `ProcessingConfig` L18-32  
@@ -249,31 +250,44 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `EmbeddingProfiles` L43-88  
   methods: ensure_active 49, active_for_query 75
 
-### `packages/application/rag.py` (442 lines): Framework-free RAG stage logic: fusion, selection, expansion, packing, prompting, validation.
-- class `PromptSet` L41-56  
-  methods: load 50
-- def `answer_schema` L59-80
-- def `is_smalltalk` L104-106: Greetings / help requests / punctuation-only messages that cannot be answered from documents.
-- def `looks_like_follow_up` L109-111
-- def `rrf_fuse` L117-133: Weighted reciprocal rank fusion: sum(w_branch / (k + rank)), ranks start at 1, weights default to 1.
-- def `drop_near_duplicates` L141-161: Remove near-identical passages *within the same document version* only.
-- def `select_evidence` L164-183: Fill up to ``target`` by rank (respecting a per-document cap); use the slots between
-- class `EvidenceGroup` L190-192
-- def `merge_passage_texts` L195-202
-- def `expand_short_hits` L205-224: Attach adjacent chunks of the same section to short hits (same authorized, active version).
-- def `location_label` L227-241
-- def `build_evidence` L244-264
-- def `format_evidence` L276-283
-- def `build_messages` L286-293
-- def `pack_evidence` L302-349: Greedily keep evidence by rank while the real generator prompt fits the budget.
-- class `InvalidModelOutput` L372-375
-- def `parse_and_validate` L381-419
-- def `insufficient_evidence_answer` L422-428
+### `packages/application/query_terms.py` (123 lines): What a question says about *where* to look: client words versus the words of the law, the script it is
+- def `legal_wording` L29-35: The question with everyday credit words replaced by the terms of the law; None when nothing changes.
+- def `needs_armenian_query` L45-49: Armenian written in Latin letters. The multilingual embedder already matches Russian questions,
+- class `PrecedentRef` L56-65  
+  methods: matches 60, label 64
+- def `named_precedents` L81-92: Precedents the question names: by year and number, or by year alone («2025-ի ԿԱՍԿՈ-ի գործով»).
+- def `title_precedent` L95-98: «Նախադեպեր 2025 — Նախադեպ N 12.docx» -> 2025, 12.
+- def `missing_precedents` L101-104: Named by year and number, but no such document among ``titles``.
+- def `foreign_precedents` L107-122: Titles of cited precedents the question did not name, when no named one is cited beside them.
 
-### `packages/application/sparse.py` (110 lines): BM25-style sparse keyword vectors built with the project's Armenian-aware tokenizer (pure Python).
+### `packages/application/rag.py` (512 lines): Framework-free RAG stage logic: fusion, selection, expansion, packing, prompting, validation.
+- class `PromptSet` L42-61  
+  methods: load 52
+- def `answer_schema` L64-85
+- def `is_smalltalk` L109-111: Greetings / help requests / punctuation-only messages that cannot be answered from documents.
+- def `looks_like_follow_up` L114-116
+- def `rrf_fuse` L122-138: Weighted reciprocal rank fusion: sum(w_branch / (k + rank)), ranks start at 1, weights default to 1.
+- def `drop_near_duplicates` L146-166: Remove near-identical passages *within the same document version* only.
+- def `select_evidence` L169-188: Fill up to ``target`` by rank (respecting a per-document cap); use the slots between
+- def `prefer_named` L191-204: Evidence when the question names a case: its own passages up to ``target``, then other *kinds* of
+- def `complete_document` L207-229: Append the missing chunks of the best document when it is small and was found more than once.
+- class `EvidenceGroup` L236-238
+- def `merge_passage_texts` L241-248
+- def `expand_short_hits` L251-270: Attach adjacent chunks of the same section to short hits (same authorized, active version).
+- def `location_label` L273-287
+- def `build_evidence` L290-310
+- def `format_evidence` L322-329
+- def `build_messages` L332-339
+- def `pack_evidence` L348-395: Greedily keep evidence by rank while the real generator prompt fits the budget.
+- class `InvalidModelOutput` L418-424: ``reason`` goes to the model for the repair attempt, ``user_text`` to the user if that fails too.
+- def `parse_and_validate` L430-468
+- def `check_named_precedents` L471-482: Reject an answer about a named case that rests on another case.
+- def `insufficient_evidence_answer` L485-491
+
+### `packages/application/sparse.py` (111 lines): BM25-style sparse keyword vectors built with the project's Armenian-aware tokenizer (pure Python).
 - def `token_id` L29-31: Stable uint32 id of a term (Python's ``hash`` is salted per process).
-- class `SparseEncoder` L40-109  
-  methods: fingerprint 53, document_terms 81, encode_document 92, encode_query 101
+- class `SparseEncoder` L40-110  
+  methods: fingerprint 53, document_terms 81, encode_document 92, encode_query 102
 
 ### `packages/application/timing.py` (153 lines): Per-request stage timings for chat runs.
 - class `RunTimer` L44-87  
@@ -286,7 +300,7 @@ Private names (`_x`) are omitted; tests are listed at the end.
 
 ## packages/contracts: API contracts (Pydantic v1)
 
-### `packages/contracts/v1.py` (353 lines): Public REST contracts, version 1. Shared by the API and the Streamlit client.
+### `packages/contracts/v1.py` (354 lines): Public REST contracts, version 1. Shared by the API and the Streamlit client.
 - class `Contract` L12-13
 - class `ErrorBody` L16-20
 - class `ErrorResponse` L23-24
@@ -304,31 +318,31 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `KnowledgeBaseUpdate` L107-110
 - class `GrantOut` L113-117
 - class `GrantRequest` L120-121
-- class `DocumentVersionOut` L127-140
-- class `DocumentOut` L143-152
-- class `DocumentList` L155-159
-- class `UploadAccepted` L162-166
-- class `PageOut` L169-176
-- class `OcrRetryRequest` L179-181
-- class `JobOut` L184-198
-- class `ConversationCreate` L204-206
-- class `ConversationOut` L209-214
-- class `SourceOut` L217-226
-- class `AnswerParagraphOut` L229-231
-- class `StageTimingOut` L234-237
-- class `LLMCallOut` L240-249
-- class `RunTimingsOut` L252-257: Wall-clock breakdown of one chat run. Time not covered by any stage is total_ms - sum(stages).
-- class `MessageOut` L260-271
-- class `ConversationDetail` L274-276
-- class `AskRequest` L279-283
-- class `ChatEvent` L286-294: One NDJSON line of the progress stream.
-- class `ChatRunOut` L297-305
-- class `StageLatencyOut` L308-314
-- class `RecentRunTimingOut` L317-322
-- class `ChatLatencyOut` L325-333: Workspace latency summary over successful runs. Contains no questions, answers or user identities.
-- class `FeedbackRequest` L336-339
-- class `FeedbackOut` L342-347
-- class `HealthOut` L350-352
+- class `DocumentVersionOut` L127-141
+- class `DocumentOut` L144-153
+- class `DocumentList` L156-160
+- class `UploadAccepted` L163-167
+- class `PageOut` L170-177
+- class `OcrRetryRequest` L180-182
+- class `JobOut` L185-199
+- class `ConversationCreate` L205-207
+- class `ConversationOut` L210-215
+- class `SourceOut` L218-227
+- class `AnswerParagraphOut` L230-232
+- class `StageTimingOut` L235-238
+- class `LLMCallOut` L241-250
+- class `RunTimingsOut` L253-258: Wall-clock breakdown of one chat run. Time not covered by any stage is total_ms - sum(stages).
+- class `MessageOut` L261-272
+- class `ConversationDetail` L275-277
+- class `AskRequest` L280-284
+- class `ChatEvent` L287-295: One NDJSON line of the progress stream.
+- class `ChatRunOut` L298-306
+- class `StageLatencyOut` L309-315
+- class `RecentRunTimingOut` L318-323
+- class `ChatLatencyOut` L326-334: Workspace latency summary over successful runs. Contains no questions, answers or user identities.
+- class `FeedbackRequest` L337-340
+- class `FeedbackOut` L343-348
+- class `HealthOut` L351-353
 
 ## packages/adapters: Adapters: settings, wiring (DI), PostgreSQL, Qdrant, LLM, Haystack, extraction
 
@@ -341,11 +355,19 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `CeleryJobQueue` L43-51  
   methods: publish 47
 
+### `packages/adapters/corpus.py` (200 lines): Whole-corpus maintenance: remove every document, and check that the stores agree after an import.
+- def `corpus_files` L26-34: PDF/DOCX files under ``root`` (recursive), hidden files and folders excluded, in a stable order.
+- def `import_title` L37-45: Document title for a bulk-imported file: "<parent folder> — <file name>" below the knowledge-base
+- def `active_ingest_jobs` L48-57
+- def `corpus_counts` L64-77
+- def `reset_corpus` L80-122: Delete all documents, jobs, index points and stored files. Keeps users, workspaces, knowledge bases,
+- def `verify_corpus` L141-199: Match every file of the folder to a stored document by SHA-256, and compare chunk counts of every
+
 ### `packages/adapters/db/lexical.py` (142 lines): PostgreSQL lexical index: `simple` full-text search + exact-reference + trigram branches.
 - class `PostgresLexicalIndex` L33-141: ``fts=False, min_ref_len=3`` keeps only the exact-reference branch: the mode used next to the  
   methods: analyze 56, search 75
 
-### `packages/adapters/db/repositories.py` (1597 lines): PostgreSQL repository implementations (SQLAlchemy Core). Vendor types stay in this module.
+### `packages/adapters/db/repositories.py` (1646 lines): PostgreSQL repository implementations (SQLAlchemy Core). Vendor types stay in this module.
 - class `WorkspaceRepo` L78-122  
   methods: get 79, get_by_name 83, create 87, bump_revision 95, set_active_profile 105, count 110, list_all 113, storage_used_bytes 116
 - class `UserRepo` L137-182  
@@ -358,34 +380,34 @@ Private names (`_x`) are omitted; tests are listed at the end.
   methods: get 278, list 283, active_ids 292, create 297, update 314
 - class `GrantRepo` L324-364  
   methods: granted_kb_ids 325, list_for_kb 334, list_for_user 339, upsert 344, delete 359
-- class `DocumentRepo` L409-502  
-  methods: create 410, get 427, get_many 435, list 442, set_current_version 453, set_latest_version 457, tombstone 461, hard_delete 469, find_duplicate 474, list_deleted 499
-- class `VersionRepo` L505-601  
-  methods: create 506, get 545, list_for_document 549, update 554, count_blob_references 572, all_blob_keys 576, non_current_version_ids 582
-- class `PageRepo` L617-662  
-  methods: replace 618, get 639, list 644, update_page 650
-- class `ChunkRepo` L715-804  
-  methods: insert_many 716, list_for_version 756, retrieval_texts 761, lexical_texts 768, count_for_version 775, delete_for_version 779, load_authorized_passages 783, load_neighbors 791, load_message_excerpts 799
-- class `ChunkEmbeddingRepo` L822-860  
-  methods: upsert_pending 823, mark_indexed 835, indexed_chunk_ids 845, mark_deleted_for_version 854
-- class `EmbeddingProfileRepo` L881-918  
-  methods: get 882, get_by_fingerprint 886, create 891, list 917
-- class `JobRepo` L946-1218  
-  methods: create 947, get 982, get_by_dedupe_key 986, payload 990, claim 993, assert_lease 1031, heartbeat 1047, set_stage 1059, finish 1069, release_for_retry 1090, mark_queued 1116, request_cancel 1126, is_cancel_requested 1139, recover_expired_leases 1142, stale_queued 1172, due_retries 1182, active_for_version 1192, latest_for_version 1199, prune_finished 1206
-- class `OutboxRepo` L1221-1254  
-  methods: add 1222, claim_pending 1227, mark_published 1238, mark_failed 1243, count_pending 1247, prune_published 1251
-- class `ConversationRepo` L1272-1315  
-  methods: create 1273, get_owned 1290, list_owned 1297, delete 1308, touch 1311
-- class `ChatRunRepo` L1335-1434  
-  methods: get_by_key 1336, get_owned 1345, create 1352, finish 1383, fail_stale_running 1405, record_timings 1414, timings_for 1419, timings_since 1426
-- class `MessageRepo` L1451-1532  
-  methods: add 1452, add_sources 1477, list_for_conversation 1506, get_in_conversation 1516, get_owned 1522
-- class `FeedbackRepo` L1535-1570  
-  methods: upsert 1536, list_own 1556
-- class `AuditRepo` L1573-1596  
-  methods: add 1574
+- class `DocumentRepo` L411-504  
+  methods: create 412, get 429, get_many 437, list 444, set_current_version 455, set_latest_version 459, tombstone 463, hard_delete 471, find_duplicate 476, list_deleted 501
+- class `VersionRepo` L507-640  
+  methods: create 508, get 547, list_for_document 551, update 556, claim_text 575, duplicates_of 597, count_blob_references 611, all_blob_keys 615, non_current_version_ids 621
+- class `PageRepo` L656-701  
+  methods: replace 657, get 678, list 683, update_page 689
+- class `ChunkRepo` L754-853  
+  methods: insert_many 755, list_for_version 795, retrieval_texts 800, lexical_texts 807, count_for_version 814, delete_for_version 818, load_authorized_passages 822, load_neighbors 830, document_titles 838, load_message_excerpts 848
+- class `ChunkEmbeddingRepo` L871-909  
+  methods: upsert_pending 872, mark_indexed 884, indexed_chunk_ids 894, mark_deleted_for_version 903
+- class `EmbeddingProfileRepo` L930-967  
+  methods: get 931, get_by_fingerprint 935, create 940, list 966
+- class `JobRepo` L995-1267  
+  methods: create 996, get 1031, get_by_dedupe_key 1035, payload 1039, claim 1042, assert_lease 1080, heartbeat 1096, set_stage 1108, finish 1118, release_for_retry 1139, mark_queued 1165, request_cancel 1175, is_cancel_requested 1188, recover_expired_leases 1191, stale_queued 1221, due_retries 1231, active_for_version 1241, latest_for_version 1248, prune_finished 1255
+- class `OutboxRepo` L1270-1303  
+  methods: add 1271, claim_pending 1276, mark_published 1287, mark_failed 1292, count_pending 1296, prune_published 1300
+- class `ConversationRepo` L1321-1364  
+  methods: create 1322, get_owned 1339, list_owned 1346, delete 1357, touch 1360
+- class `ChatRunRepo` L1384-1483  
+  methods: get_by_key 1385, get_owned 1394, create 1401, finish 1432, fail_stale_running 1454, record_timings 1463, timings_for 1468, timings_since 1475
+- class `MessageRepo` L1500-1581  
+  methods: add 1501, add_sources 1526, list_for_conversation 1555, get_in_conversation 1565, get_owned 1571
+- class `FeedbackRepo` L1584-1619  
+  methods: upsert 1585, list_own 1605
+- class `AuditRepo` L1622-1645  
+  methods: add 1623
 
-### `packages/adapters/db/tables.py` (325 lines): SQLAlchemy Core table definitions mirroring migrations/sql. Used for queries only;
+### `packages/adapters/db/tables.py` (327 lines): SQLAlchemy Core table definitions mirroring migrations/sql. Used for queries only;
 
 ### `packages/adapters/db/uow.py` (88 lines): SQLAlchemy engine and unit of work.
 - def `make_engine` L14-33
@@ -418,32 +440,33 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `PdfiumPageRenderer` L93-108  
   methods: render_png 94
 
-### `packages/adapters/haystack_rag.py` (526 lines): Haystack-backed RagEngine. Components wrap project ports; no Haystack type leaves this module.
-- class `RagSettings` L71-88
-- class `QueryEmbedder` L120-128  
-  methods: run 125
-- class `DenseRetriever` L132-151  
-  methods: run 137
-- class `LexicalRetriever` L155-165  
-  methods: run 160
-- class `RankFuser` L169-176  
-  methods: run 175
-- class `AuthorizedPassageLoader` L180-199: Re-checks every candidate against PostgreSQL ACLs, active versions and tombstones  
-  methods: run 188
-- class `RerankStep` L203-216  
-  methods: run 208
-- class `EvidenceSelector` L220-230  
-  methods: run 225
-- class `ContextExpander` L234-249  
-  methods: run 240
-- class `EvidencePacker` L253-265  
-  methods: run 260
-- class `StructuredGenerator` L269-295  
-  methods: run 275
-- class `AnswerValidator` L299-360: Pydantic validation + source allowlist; at most one repair attempt, then safe abstention.  
-  methods: run 308
-- class `HaystackRagEngine` L366-525  
-  methods: answer 456
+### `packages/adapters/haystack_rag.py` (631 lines): Haystack-backed RagEngine. Components wrap project ports; no Haystack type leaves this module.
+- class `RagSettings` L84-105
+- class `Retrieved` L109-114
+- class `QueryEmbedder` L146-154  
+  methods: run 151
+- class `DenseRetriever` L158-177  
+  methods: run 163
+- class `LexicalRetriever` L181-191  
+  methods: run 186
+- class `RankFuser` L195-202  
+  methods: run 201
+- class `AuthorizedPassageLoader` L206-225: Re-checks every candidate against PostgreSQL ACLs, active versions and tombstones  
+  methods: run 214
+- class `RerankStep` L229-242  
+  methods: run 234
+- class `EvidenceSelector` L246-255  
+  methods: run 251
+- class `ContextExpander` L259-276  
+  methods: run 266
+- class `EvidencePacker` L280-292  
+  methods: run 287
+- class `StructuredGenerator` L296-322  
+  methods: run 302
+- class `AnswerValidator` L326-395: Pydantic validation + source allowlist; at most one repair attempt, then safe abstention.  
+  methods: run 335
+- class `HaystackRagEngine` L401-630  
+  methods: retrieve 538, answer 587
 
 ### `packages/adapters/hf_tokenizers.py` (145 lines): Pinned Hugging Face tokenizers (tokenizers + jinja2, no PyTorch).
 - class `HFEmbeddingTokenizer` L38-70  
@@ -452,11 +475,11 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `HFChatTemplateCounter` L97-144  
   methods: fingerprint 133, render 136, count_messages 140, count_text 143
 
-### `packages/adapters/llm.py` (220 lines): Generator adapters: native Ollama (default) and generic OpenAI-compatible.
+### `packages/adapters/llm.py` (223 lines): Generator adapters: native Ollama (default) and generic OpenAI-compatible.
 - class `OllamaChatModel` L31-131  
   methods: capabilities 44, generate 83, ping 130
-- class `OpenAICompatibleChatModel` L138-219  
-  methods: capabilities 159, generate 181, ping 218
+- class `OpenAICompatibleChatModel` L138-222  
+  methods: capabilities 159, generate 181, ping 221
 
 ### `packages/adapters/logging_setup.py` (53 lines): Structured JSON logging with request/run/job correlation IDs.
 - class `JsonFormatter` L23-41  
@@ -471,12 +494,12 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `QdrantVectorIndex` L26-220  
   methods: ping 33, ensure_collection 39, upsert 74, search 115, delete_version 161, delete_document 170, count_version 179, iter_version_ids 197
 
-### `packages/adapters/qdrant_lexical.py` (253 lines): Keyword search in Qdrant: BM25-style sparse vectors in a dedicated collection, plus the PostgreSQL
+### `packages/adapters/qdrant_lexical.py` (255 lines): Keyword search in Qdrant: BM25-style sparse vectors in a dedicated collection, plus the PostgreSQL
 - class `QdrantLexicalIndex` L32-194  
   methods: ping 41, ensure_collection 49, upsert 74, search 113, delete_version 163, delete_document 166, count_version 169, iter_version_ids 180
-- def `fill_from_postgres` L205-229: Upsert every current published chunk of a workspace (streamed). Idempotent.
-- class `ReferenceAndSparseIndex` L232-252: LexicalIndex over two branches: Qdrant sparse (words) and PostgreSQL exact references  
-  methods: search 242
+- def `fill_from_postgres` L206-230: Upsert every current published chunk of a workspace (streamed). Idempotent.
+- class `ReferenceAndSparseIndex` L233-254: LexicalIndex over two branches: Qdrant sparse (words) and PostgreSQL exact references  
+  methods: search 243
 
 ### `packages/adapters/redis_limits.py` (90 lines): Redis-backed distributed rate limits and inference concurrency leases.
 - class `RedisRateLimiter` L36-49  
@@ -491,34 +514,36 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `HttpReranker` L21-39  
   methods: rank 27
 
-### `packages/adapters/settings.py` (262 lines): Validated runtime configuration (Pydantic Settings).
-- class `Settings` L35-255  
-  methods: available_input_tokens 214, max_upload_bytes 218, database_url 221, safe_summary 230
-- def `get_settings` L259-261
+### `packages/adapters/settings.py` (279 lines): Validated runtime configuration (Pydantic Settings).
+- class `Settings` L35-272  
+  methods: available_input_tokens 226, max_upload_bytes 230, database_url 233, safe_summary 242
+- def `get_settings` L276-278
 
-### `packages/adapters/wiring.py` (393 lines): Dependency wiring shared by the API, worker, dispatcher and CLI. Components are built lazily.
+### `packages/adapters/wiring.py` (397 lines): Dependency wiring shared by the API, worker, dispatcher and CLI. Components are built lazily.
 - def `prompts_dir` L17-25
-- class `Container` L28-380  
-  methods: engine 35, uow 41, redis 47, rate_limiter 53, generation_limiter 59, hasher 71, blobs 77, celery 83, job_queue 89, embedder 95, vectors 107, sparse_encoder 115, qdrant_lexical 121, lexical_store 130, lexical 135, processing 146, auth 162, authz 176, admin 182, documents 188, profiles 207, generator_counter 213, chat_model 225, reranker 243, prompts 252, rag 258, chat 292, extractor 317, embedding_tokenizer 335, chunker 348, job_runner 356
-- def `container` L387-392
+- class `Container` L28-384  
+  methods: engine 35, uow 41, redis 47, rate_limiter 53, generation_limiter 59, hasher 71, blobs 77, celery 83, job_queue 89, embedder 95, vectors 107, sparse_encoder 115, qdrant_lexical 121, lexical_store 130, lexical 135, processing 146, auth 162, authz 176, admin 182, documents 188, profiles 207, generator_counter 213, chat_model 225, reranker 243, prompts 252, rag 258, chat 296, extractor 321, embedding_tokenizer 339, chunker 352, job_runner 360
+- def `container` L391-396
 
 ## apps: Entrypoints: FastAPI, CLI, Celery worker, dispatcher, embedding/reranker services, Streamlit UI
 
-### `apps/api/cli.py` (758 lines): Operator CLI (run inside the api container): `python -m api.cli <command>`.
-- def `cmd_bootstrap_manager` L58-82
-- def `cmd_reset_password` L85-90
-- def `cmd_model_smoke` L102-180: Real inference against the configured generator using fixed gold evidence (no retrieval).
-- def `cmd_retrieval_diagnostic` L183-234: Show scoped retrieval ranks/source IDs for a member, without generation.
-- def `cmd_ingest_smoke` L237-268: Upload a file as a manager and wait for the worker to publish it (requires running worker).
-- def `cmd_bulk_ingest` L271-347: Upload every PDF/DOCX under a folder. Each top-level subfolder becomes a knowledge base of the same
-- def `cmd_rebuild_vectors` L405-415: Rebuild the active Qdrant collection from canonical PostgreSQL chunks (e.g. after Qdrant loss).
-- def `cmd_rebuild_lexical` L418-456: Fill the Qdrant keyword index from the current PostgreSQL chunks and drop entries of non-current
-- def `cmd_switch_embedding_profile` L459-490: Embedding-model migration: new immutable profile + collection, re-embed, then atomic pointer switch.
-- def `cmd_purge_deleted` L493-506
-- def `cmd_backup` L545-585
-- def `cmd_restore_verify` L588-631: Restore a backup into an *isolated* database and verify documents and access rules match.
-- def `cmd_metrics` L637-681: Operational summary (no user identifiers, no content).
-- def `main` L687-753
+### `apps/api/cli.py` (815 lines): Operator CLI (run inside the api container): `python -m api.cli <command>`.
+- def `cmd_bootstrap_manager` L59-83
+- def `cmd_reset_password` L86-91
+- def `cmd_model_smoke` L103-181: Real inference against the configured generator using fixed gold evidence (no retrieval).
+- def `cmd_retrieval_diagnostic` L184-235: Show scoped retrieval ranks/source IDs for a member, without generation.
+- def `cmd_ingest_smoke` L238-269: Upload a file as a manager and wait for the worker to publish it (requires running worker).
+- def `cmd_bulk_ingest` L272-357: Upload every PDF/DOCX under a folder. Each top-level subfolder becomes a knowledge base of the same
+- def `cmd_reset_corpus` L376-386: Delete every document, job, index point and stored file. Users, knowledge bases and grants stay.
+- def `cmd_verify_corpus` L389-395: Check that every file of a folder is stored, and that PostgreSQL and Qdrant hold the same chunks.
+- def `cmd_rebuild_vectors` L453-463: Rebuild the active Qdrant collection from canonical PostgreSQL chunks (e.g. after Qdrant loss).
+- def `cmd_rebuild_lexical` L466-504: Fill the Qdrant keyword index from the current PostgreSQL chunks and drop entries of non-current
+- def `cmd_switch_embedding_profile` L507-538: Embedding-model migration: new immutable profile + collection, re-embed, then atomic pointer switch.
+- def `cmd_purge_deleted` L541-554
+- def `cmd_backup` L593-633
+- def `cmd_restore_verify` L636-679: Restore a backup into an *isolated* database and verify documents and access rules match.
+- def `cmd_metrics` L685-729: Operational summary (no user identifiers, no content).
+- def `main` L735-810
 
 ### `apps/api/deps.py` (46 lines): FastAPI dependencies: container, bearer authentication, request context.
 - def `get_container` L17-18
@@ -529,14 +554,14 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - def `create_app` L35-106
 - def `readiness_checks` L109-136: Distinguish process liveness, service readiness and model readiness. No URLs or secrets.
 
-### `apps/api/mappers.py` (127 lines): Map application views to public contracts.
-- def `version_out` L26-43
-- def `document_out` L46-58
-- def `kb_out` L61-62
-- def `user_out` L65-74
-- def `job_out` L77-93
-- def `message_out` L96-122
-- def `timings_out` L125-126
+### `apps/api/mappers.py` (128 lines): Map application views to public contracts.
+- def `version_out` L26-44
+- def `document_out` L47-59
+- def `kb_out` L62-63
+- def `user_out` L66-75
+- def `job_out` L78-94
+- def `message_out` L97-123
+- def `timings_out` L126-127
 
 ### `apps/api/routes_auth_admin.py` (160 lines): Auth, current principal, users, knowledge bases and grants.
 - def `login` L34-40
@@ -595,26 +620,26 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - def `ready` L55-58
 - def `rerank` L72-84
 
-### `apps/ui/app.py` (679 lines): Streamlit UI: login, chat with sources, documents, users/access, account.
-- def `safe_md` L70-72: Escape Markdown so model/source text cannot inject links, images or HTML.
-- def `api` L78-81
-- def `reset_session` L84-89
-- def `show_error` L92-95
-- def `handle_auth_loss` L98-102
-- def `login_screen` L108-120
-- def `password_change_screen` L123-144
-- def `sidebar` L150-186
-- def `render_sources` L192-218
-- def `render_message` L221-244
-- def `render_timings` L251-277
-- def `run_question` L288-315: Stream progress, show one validated answer. Interrupted streams recover via run ID.
-- def `chat_page` L330-364
-- def `documents_page` L370-457
-- def `review_panel` L469-500
-- def `users_page` L506-567
-- def `performance_page` L573-621
-- def `account_page` L627-642
-- def `main` L648-675
+### `apps/ui/app.py` (680 lines): Streamlit UI: login, chat with sources, documents, users/access, account.
+- def `safe_md` L71-73: Escape Markdown so model/source text cannot inject links, images or HTML.
+- def `api` L79-82
+- def `reset_session` L85-90
+- def `show_error` L93-96
+- def `handle_auth_loss` L99-103
+- def `login_screen` L109-121
+- def `password_change_screen` L124-145
+- def `sidebar` L151-187
+- def `render_sources` L193-219
+- def `render_message` L222-245
+- def `render_timings` L252-278
+- def `run_question` L289-316: Stream progress, show one validated answer. Interrupted streams recover via run ID.
+- def `chat_page` L331-365
+- def `documents_page` L371-458
+- def `review_panel` L470-501
+- def `users_page` L507-568
+- def `performance_page` L574-622
+- def `account_page` L628-643
+- def `main` L649-676
 
 ### `apps/ui/client.py` (263 lines): Typed backend client used by the Streamlit UI.
 - class `ApiError` L40-47
@@ -637,6 +662,50 @@ Private names (`_x`) are omitted; tests are listed at the end.
 
 ### `evaluation/e2e_smoke.py` (96 lines): End-to-end smoke test against a running stack, over the public HTTP API (real models).
 - def `main` L23-91
+
+### `evaluation/kit.py` (159 lines): The FSM evaluation kit: item schema, conversion from the original kit, and evidence matching.
+- class `KitEvidence` L35-43
+- class `KitItem` L46-62
+- def `load_items` L65-66
+- def `shingles` L74-77
+- def `coverage` L80-89: Share of the quote's word triples found in the texts (robust to line breaks and OCR slips).
+- def `is_hit` L92-98: The chunk holds at least half of the quote, or is itself a substantial piece of a longer quote.
+- def `stratified` L104-121: Deterministic sample: fixed count per topic, spread over documents and tasks.
+- def `convert` L124-141
+- def `main` L144-154
+
+### `evaluation/kit_ablation.py` (139 lines): Compare search settings through the chat's own `retrieve` and prompt packing (no LLM calls).
+- class `CachedEmbedder` L57-71: Query vectors are the same for every variant.  
+  methods: embed_queries 64
+- def `main` L74-134
+
+### `evaluation/kit_compare.py` (103 lines): Compare several kit runs on the same questions: one table, confidence intervals, paired wins and losses.
+- def `bootstrap` L21-24
+- def `paired` L27-35: Questions where a beats b, where b beats a, and the two-sided sign test p-value.
+- def `render` L46-82
+- def `main` L85-98
+
+### `evaluation/kit_evaluate.py` (510 lines): Evaluate the document chat on the FSM kit (see evaluation.kit) in one of three modes.
+- class `KitContext` L84-107: Adds the active knowledge bases and the file-hash -> indexed document mapping.  
+  methods: expected 105
+- def `measure_retrieval` L113-133
+- def `prompt_coverage` L136-143: For each required piece of evidence: the share of its text that the generator actually received.
+- def `selected_chunks` L146-149: Chunks the production pipeline would put in the prompt (before the token budget is applied).
+- def `oracle_answer` L155-188
+- def `judge_record` L191-213: Everything the judge sees. The answering model is deliberately not named.
+- def `grade` L216-244: Adds outcome, points and the judge's verdict to a row. Canned refusals need no judge.
+- def `evaluate_item` L247-294
+- def `summarize_retrieval` L304-321
+- def `summarize_answers` L324-353
+- def `summarize` L356-382
+- def `main` L407-505
+
+### `evaluation/kit_fresh.py` (250 lines): Write held-out questions for the FSM kit, so that search and prompt changes are not tuned to the kit itself.
+- def `main` L227-245
+
+### `evaluation/kit_fusion.py` (99 lines): Compare keyword-search and fusion settings on the live indexes with the FSM kit (no LLM calls).
+- def `measure` L33-60
+- def `main` L63-94
 
 ### `evaluation/qa_common.py` (261 lines): Shared pieces of the Q&A accuracy harness (qa_generate / qa_evaluate).
 - def `norm` L34-36: Lexical normalization used for every containment check (case, ligatures, whitespace).
@@ -693,20 +762,24 @@ Private names (`_x`) are omitted; tests are listed at the end.
 ## tests
 
 - `tests/e2e/test_ui_apptest.py`: 3 tests
-- `tests/integration/test_lexical_qdrant.py`: 5 tests
+- `tests/integration/test_corpus.py`: 7 tests
+- `tests/integration/test_lexical_qdrant.py`: 6 tests
 - `tests/integration/test_pipeline.py`: 14 tests
 - `tests/security/test_access.py`: 23 tests
 - `tests/unit/test_agent_docs.py`: 4 tests
 - `tests/unit/test_blobstore.py`: 4 tests
 - `tests/unit/test_chat_template.py`: 1 tests
 - `tests/unit/test_chunking.py`: 8 tests
+- `tests/unit/test_corpus.py`: 3 tests
 - `tests/unit/test_extraction_and_lexical.py`: 6 tests
 - `tests/unit/test_import_boundaries.py`: 2 tests
+- `tests/unit/test_kit_eval.py`: 10 tests
 - `tests/unit/test_merged_structure.py`: 3 tests
 - `tests/unit/test_policy_and_settings.py`: 13 tests
 - `tests/unit/test_qa_eval.py`: 7 tests
-- `tests/unit/test_rag.py`: 18 tests
+- `tests/unit/test_query_terms.py`: 6 tests
+- `tests/unit/test_rag.py`: 21 tests
 - `tests/unit/test_reconcile_schedule.py`: 2 tests
-- `tests/unit/test_sparse.py`: 13 tests
+- `tests/unit/test_sparse.py`: 14 tests
 - `tests/unit/test_text.py`: 12 tests
 - `tests/unit/test_timing.py`: 4 tests

@@ -1,8 +1,9 @@
 #!/bin/sh
 # Q&A accuracy harness against the running stack.
-# Main benchmark (FSM kit; modes retrieval | oracle | e2e):
-#   ./scripts/eval-qa.sh kit --dataset evaluation/datasets/fsm_kit_v1/scenarios.jsonl --mode e2e \
-#       --generator-model qwen/qwen3.5-35b-a3b --out evaluation/results/local/bench/x.json [--resume]
+# Main benchmark (FSM kit; modes retrieval | oracle | e2e). Answer quality: scenarios + fresh_client.
+# Lookup is a search diagnostic. Local generator:
+#   EVAL_LOCAL_GENERATOR=1 ./scripts/eval-qa.sh kit --dataset evaluation/datasets/fsm_kit_v1/scenarios.jsonl \
+#       --mode e2e --concurrency 1 --out evaluation/results/local/e2e_scenarios_hy.json [--resume]
 # Self-generated questions and older tools:
 # Default: OpenRouter generator + OpenRouter judge (compose.openrouter.yaml).
 # Local Mac Ollama generator (judge still on OpenRouter):

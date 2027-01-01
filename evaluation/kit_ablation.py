@@ -23,6 +23,7 @@ from adapters.logging_setup import configure_logging
 from application.rag import pack_evidence
 from evaluation.kit import PROMPT_COVERAGE, KitItem, load_items
 from evaluation.kit_evaluate import KitContext, prompt_coverage
+from evaluation.kit_validate import load_quarantine, scored_items
 
 SUITES = ("scenarios", "tune_lookup")
 OFF: dict[str, Any] = {
@@ -77,12 +78,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--data", default="evaluation/datasets/fsm_kit_v1")
     p.add_argument("--out", required=True)
     p.add_argument("--only", help="comma-separated variant names")
+    p.add_argument("--include-quarantine", action="store_true")
+    p.add_argument("--language", choices=["hy", "all"], default="hy")
     args = p.parse_args(argv)
     configure_logging("ERROR")
     ctx = KitContext(args.username, None)
     c = ctx.container()
     embedder = CachedEmbedder(c.embedder)
-    suites = {s: [i for i in load_items(Path(args.data) / f"{s}.jsonl") if i.evidence] for s in SUITES}
+    suites = {}
+    for s in SUITES:
+        path = Path(args.data) / f"{s}.jsonl"
+        quarantined = set() if args.include_quarantine else set(load_quarantine(path))
+        loaded = scored_items(
+            load_items(path),
+            language=args.language,
+            quarantined={i: {} for i in quarantined},
+            include_quarantine=args.include_quarantine,
+            skip_continuation=s != "scenarios",
+        )
+        suites[s] = [i for i in loaded if i.evidence]
     names = args.only.split(",") if args.only else list(VARIANTS)
     report: dict[str, Any] = {}
     print(f"{'variant':18}" + "".join(f"{s:>14} {'tokens':>7}" for s in SUITES))

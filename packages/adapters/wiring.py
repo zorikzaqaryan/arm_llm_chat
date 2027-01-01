@@ -288,6 +288,7 @@ class Container:
                 query_terms=s.rag_query_terms_enabled,
                 armenian_query=s.rag_armenian_query_enabled,
                 named_precedents=s.rag_named_precedents_enabled,
+                named_acts=s.rag_named_acts_enabled,
                 complete_document_max_chunks=s.evidence_complete_document_max_chunks,
             ),
         )

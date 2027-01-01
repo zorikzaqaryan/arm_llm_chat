@@ -68,6 +68,7 @@ def test_default_settings_are_valid_and_budget_is_positive():
     assert s.available_input_tokens == 8192 - 1024 - 256
     assert "password" not in str(s.safe_summary()).lower()
     assert s.rag_query_terms_enabled and s.rag_armenian_query_enabled and s.rag_named_precedents_enabled
+    assert s.rag_named_acts_enabled
     assert s.rag_prompt_version == "v3" and s.evidence_complete_document_max_chunks == 8
     assert s.rrf_lexical_weight == 1.0 and s.lexical_trigram_enabled is False
     assert s.lexical_provider == "qdrant" and s.safe_summary()["lexical_provider"] == "qdrant"

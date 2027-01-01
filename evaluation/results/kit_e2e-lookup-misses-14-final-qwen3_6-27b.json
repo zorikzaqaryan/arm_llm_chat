@@ -1,0 +1,1373 @@
+{
+  "kind": "kit",
+  "mode": "e2e",
+  "generator_model": "qwen3.6:27b",
+  "judge_model": "anthropic/claude-haiku-5.5",
+  "judge_usage": {
+    "calls": 14,
+    "prompt_tokens": 55801,
+    "completion_tokens": 8567,
+    "failures": 0
+  },
+  "cost_usd": {
+    "generator": null,
+    "generator_per_1000_questions": null,
+    "judge_this_run": 0.0099
+  },
+  "environment": {
+    "timestamp": "2027-01-01T15:01:50+00:00",
+    "code_version": "uncommitted-working-tree",
+    "dataset": "lookup_misses_14.jsonl",
+    "dataset_sha256": "d12ec16924a959b9e2f0e627f5e6309441da61d3fc45c10073072891819866a5",
+    "embedding": {
+      "model": "Metric-AI/armenian-text-embeddings-2-large",
+      "revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+      "fingerprint": "emb-df422c8fce1f2f477600ed1d"
+    },
+    "generator": {
+      "model": "qwen3.6:27b",
+      "base": "qwen3.5:9b",
+      "digest": "6e19e5288d167017017555fec906b657b9af0e888f82d13e2df34ec0290d6a26",
+      "quantization": "Q4_K_M"
+    },
+    "prompt_sha256": "d8f18cea859a5b8886aae6a7a3ba3a022dc11356b14795efe3454e760f45c170",
+    "processing_fingerprint": "proc-f951ca9806458bcb1ceb4cd8",
+    "settings": {
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.6:27b",
+      "llm_model_base": "qwen3.6:27b",
+      "llm_context_tokens": 16384,
+      "llm_max_output_tokens": 2048,
+      "llm_temperature": 0.1,
+      "llm_tokenizer_repo": "Qwen/Qwen3.5-9B",
+      "llm_tokenizer_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "llm_tokenizer_subfolder": "",
+      "embedding_model": "Metric-AI/armenian-text-embeddings-2-large",
+      "embedding_model_revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+      "dense_top_k": 40,
+      "lexical_top_k": 40,
+      "rrf_k": 60,
+      "rrf_lexical_weight": 1.0,
+      "lexical_provider": "qdrant",
+      "lexical_trigram_enabled": false,
+      "rerank_top_k": 30,
+      "reranker_enabled": false,
+      "evidence_target_chunks": 6,
+      "evidence_max_chunks": 8,
+      "query_rewrite": false,
+      "query_terms": true,
+      "armenian_query": true,
+      "named_precedents": true,
+      "named_acts": true,
+      "prompt_version": "v4",
+      "evidence_complete_document_max_chunks": 8
+    },
+    "hardware": {
+      "machine": "aarch64",
+      "cpus": 10,
+      "python": "3.12.16"
+    }
+  },
+  "skipped_quarantine": [],
+  "include_quarantine": false,
+  "language": "hy",
+  "summary": {
+    "answers": {
+      "n": 14,
+      "score": 0.714,
+      "correct_rate": 0.643,
+      "grounded_rate": 0.643,
+      "critical_errors": 0,
+      "score_when_evidence_in_prompt": 0.714,
+      "answered_rate": 0.929,
+      "by_behavior": {
+        "answer": 0.714
+      },
+      "unsupported": 0,
+      "key_needs_review": 2,
+      "language_good_rate": 1.0,
+      "armenian_rate": 1.0,
+      "repair_rate": 0.0,
+      "invalid_output": 0
+    },
+    "retrieval": {
+      "n": 14,
+      "dense": {
+        "document_recall@5": 0.643,
+        "document_recall@10": 0.714,
+        "document_recall@20": 0.714,
+        "evidence_recall@5": 0.429,
+        "evidence_recall@10": 0.429,
+        "evidence_recall@20": 0.5,
+        "all_evidence@10": 0.429,
+        "mrr": 0.396
+      },
+      "lexical": {
+        "document_recall@5": 0.786,
+        "document_recall@10": 0.857,
+        "document_recall@20": 0.929,
+        "evidence_recall@5": 0.643,
+        "evidence_recall@10": 0.643,
+        "evidence_recall@20": 0.643,
+        "all_evidence@10": 0.643,
+        "mrr": 0.554
+      },
+      "hybrid": {
+        "document_recall@5": 0.929,
+        "document_recall@10": 1.0,
+        "document_recall@20": 1.0,
+        "evidence_recall@5": 0.5,
+        "evidence_recall@10": 0.714,
+        "evidence_recall@20": 0.714,
+        "all_evidence@10": 0.714,
+        "mrr": 0.443
+      },
+      "all_evidence_in_prompt": 1.0
+    },
+    "outcomes": {
+      "full": 9,
+      "wrong": 2,
+      "partial": 2,
+      "declined": 1
+    },
+    "failure_stages": {
+      "generation": 5
+    },
+    "errors": {},
+    "latency_seconds": {
+      "p50": 73.0,
+      "p95": 90.33
+    },
+    "tokens": {
+      "prompt_total": 132466,
+      "completion_total": 4052,
+      "calls": 14,
+      "provider_to_local_ratio_p50": 1.0,
+      "provider_to_local_ratio_max": 1.0
+    },
+    "answers_by": {
+      "topic": {
+        "precedent": {
+          "n": 9,
+          "score": 0.722,
+          "correct_rate": 0.667,
+          "grounded_rate": 0.667,
+          "critical_errors": 0,
+          "score_when_evidence_in_prompt": 0.722,
+          "answered_rate": 1.0,
+          "by_behavior": {
+            "answer": 0.722
+          },
+          "unsupported": 0,
+          "key_needs_review": 1,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        },
+        "regulation": {
+          "n": 5,
+          "score": 0.7,
+          "correct_rate": 0.6,
+          "grounded_rate": 0.6,
+          "critical_errors": 0,
+          "score_when_evidence_in_prompt": 0.7,
+          "answered_rate": 0.8,
+          "by_behavior": {
+            "answer": 0.7
+          },
+          "unsupported": 0,
+          "key_needs_review": 1,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        }
+      },
+      "language": {
+        "hy": {
+          "n": 14,
+          "score": 0.714,
+          "correct_rate": 0.643,
+          "grounded_rate": 0.643,
+          "critical_errors": 0,
+          "score_when_evidence_in_prompt": 0.714,
+          "answered_rate": 0.929,
+          "by_behavior": {
+            "answer": 0.714
+          },
+          "unsupported": 0,
+          "key_needs_review": 2,
+          "language_good_rate": 1.0,
+          "armenian_rate": 1.0,
+          "repair_rate": 0.0,
+          "invalid_output": 0
+        }
+      }
+    },
+    "retrieval_by": {
+      "topic": {
+        "precedent": {
+          "n": 9,
+          "dense": {
+            "document_recall@5": 0.889,
+            "document_recall@10": 1.0,
+            "document_recall@20": 1.0,
+            "evidence_recall@5": 0.667,
+            "evidence_recall@10": 0.667,
+            "evidence_recall@20": 0.778,
+            "all_evidence@10": 0.667,
+            "mrr": 0.617
+          },
+          "lexical": {
+            "document_recall@5": 0.667,
+            "document_recall@10": 0.778,
+            "document_recall@20": 0.889,
+            "evidence_recall@5": 0.667,
+            "evidence_recall@10": 0.667,
+            "evidence_recall@20": 0.667,
+            "all_evidence@10": 0.667,
+            "mrr": 0.667
+          },
+          "hybrid": {
+            "document_recall@5": 0.889,
+            "document_recall@10": 1.0,
+            "document_recall@20": 1.0,
+            "evidence_recall@5": 0.667,
+            "evidence_recall@10": 0.778,
+            "evidence_recall@20": 0.778,
+            "all_evidence@10": 0.778,
+            "mrr": 0.63
+          },
+          "all_evidence_in_prompt": 1.0
+        },
+        "regulation": {
+          "n": 5,
+          "dense": {
+            "document_recall@5": 0.2,
+            "document_recall@10": 0.2,
+            "document_recall@20": 0.2,
+            "evidence_recall@5": 0.0,
+            "evidence_recall@10": 0.0,
+            "evidence_recall@20": 0.0,
+            "all_evidence@10": 0.0,
+            "mrr": 0.0
+          },
+          "lexical": {
+            "document_recall@5": 1.0,
+            "document_recall@10": 1.0,
+            "document_recall@20": 1.0,
+            "evidence_recall@5": 0.6,
+            "evidence_recall@10": 0.6,
+            "evidence_recall@20": 0.6,
+            "all_evidence@10": 0.6,
+            "mrr": 0.35
+          },
+          "hybrid": {
+            "document_recall@5": 1.0,
+            "document_recall@10": 1.0,
+            "document_recall@20": 1.0,
+            "evidence_recall@5": 0.2,
+            "evidence_recall@10": 0.6,
+            "evidence_recall@20": 0.6,
+            "all_evidence@10": 0.6,
+            "mrr": 0.108
+          },
+          "all_evidence_in_prompt": 1.0
+        }
+      },
+      "language": {
+        "hy": {
+          "n": 14,
+          "dense": {
+            "document_recall@5": 0.643,
+            "document_recall@10": 0.714,
+            "document_recall@20": 0.714,
+            "evidence_recall@5": 0.429,
+            "evidence_recall@10": 0.429,
+            "evidence_recall@20": 0.5,
+            "all_evidence@10": 0.429,
+            "mrr": 0.396
+          },
+          "lexical": {
+            "document_recall@5": 0.786,
+            "document_recall@10": 0.857,
+            "document_recall@20": 0.929,
+            "evidence_recall@5": 0.643,
+            "evidence_recall@10": 0.643,
+            "evidence_recall@20": 0.643,
+            "all_evidence@10": 0.643,
+            "mrr": 0.554
+          },
+          "hybrid": {
+            "document_recall@5": 0.929,
+            "document_recall@10": 1.0,
+            "document_recall@20": 1.0,
+            "evidence_recall@5": 0.5,
+            "evidence_recall@10": 0.714,
+            "evidence_recall@20": 0.714,
+            "all_evidence@10": 0.714,
+            "mrr": 0.443
+          },
+          "all_evidence_in_prompt": 1.0
+        }
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "D007-02",
+      "suite": "lookup",
+      "topic": "precedent",
+      "task": "conclusion",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2009 թ. թիվ 7 նախադեպ — Ինչպե՞ս է ավարտվում գործի նկարագրությունը։ Ներկայացրու եզրափակիչ հատվածի հիմնական միտքը։",
+      "family": "D007-02",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            7
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            7
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        }
+      },
+      "seconds": 74.53,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "2009 թվականի թիվ 7 նախադեպի շրջանակներում Հաշտարարը կայացրել է Հաճախորդի պահանջի մերժման որոշում՝ հիմնավորելով այն նրանով, որ Կազմակերպությունը պահպանել է օրենսդրությամբ և պայմանագրով նախատեսված գույքի իրացման կանոնները։ [S3, S4]\nՀաշտարարը եզրակացրել է, որ քանի որ գրավադրված գույքը Կազմակերպությանը հանձնվել է ի սեփականություն և դրա սեփականության իրավունքը գրանցվել է, Կազմակերպությունը ազատ էր գույքը օտարել ցանկացած կերպ և ցանկացած գնով՝ առանց գրավատուին որևէ փոխհատուցում տրամադրելու պարտավորության։ [S3, S7]\nՀաշվի առնելով, որ Հաճախորդի Կազմակերպության հանդեպ պարտավորությունը կազմել է 3.708.850 ՀՀ դրամ, Հաշտարարը եզրակացրել է, որ Կազմակերպությունը Հաճախորդին որևէ գումար հանձնելու պարտավորություն չի կրում։ [S3, S8]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S3",
+          "title": "Նախադեպեր 2009 — Նախադեպ N 7.pdf",
+          "location": "էջեր 4–5, Հիմնական եզրահանգումների իրականացում"
+        },
+        {
+          "marker": "S4",
+          "title": "Նախադեպեր 2009 — Նախադեպ N 7.pdf",
+          "location": "էջ 3, Հիմնական եզրահանգումների իրականացում"
+        },
+        {
+          "marker": "S7",
+          "title": "Նախադեպեր 2009 — Նախադեպ N 7.pdf",
+          "location": "էջեր 4–5, Հիմնական եզրահանգումների իրականացում"
+        },
+        {
+          "marker": "S8",
+          "title": "Նախադեպեր 2009 — Նախադեպ N 7.pdf",
+          "location": "էջ 4, Հիմնական եզրահանգումների իրականացում"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 10304,
+      "completion_tokens": 549,
+      "prompt_tokens_local": 10304,
+      "judge": {
+        "id": "D007-02",
+        "reason": "The reference conclusion is that the Arbitrator rejected the Client's claim (Հաճախորդի պահանջի մերժման որոշում). The candidate states this rejection as its main conclusion. Its supporting points are in the cited passages: S4 supports the finding that the Organization followed the sale rules, S7 supports the ownership-based reasoning, and S8 supports the debt amount of 3,708,850 AMD and the conclusion that no payment was owed. The candidate does not quote the closing sentence, but it gives the same outcome and reasoning. No material error or unsupported claim found.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "D013-02",
+      "suite": "lookup",
+      "topic": "precedent",
+      "task": "reason",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2010 թ. թիվ 15 նախադեպ — Ի՞նչ պատճառ է նշվում այս պնդման համար՝ «Հաճախորդը գրավոր պահանջել է իրեն ցուցադրել բանկոմատի տեսագրությունը, սակայն չի ստացել որևէ պատասխան Բանկից: 26.11.2009թ-ին Հաճախորդը բողոք-պահանջ է ուղղել Բանկին, պահանջելով վերականգնել վերոնշյալ գումարը…»։",
+      "family": "D013-02",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            2
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        }
+      },
+      "seconds": 79.74,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "Այս պնդման հիմնական պատճառն այն է, որ հաճախորդը պնդում էր իր անմեղսությունը՝ նշելով, որ ոչ մի առնչություն չի ունեցել գումարի կանխիկացման հետ, և հետևաբար պահանջում էր վերականգնել իր հաշվից բացակայող 316,000 ՀՀ դրամը։ Սա տեղի է ունեցել այն փաստից հետո, երբ բանկի անվտանգության աշխատակիցները բանավոր տեղեկացրել էին, որ գումարը կանխիկացվել է հաճախորդի կողմից, և վերջինս գրավոր պահանջել էր տեսագրությունը, սակայն բանկը 10 աշխատանքային օրվա ընթացքում չէր տվել որևէ պատասխան։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2010 — Նախադեպ N 15.pdf",
+          "location": "էջ 1, ՔՆՆՎԱԾ ՊԱՀԱՆՋ Պահանջ-դիմում ուղղված ՀՀ-ում գործող բանկի դեմ"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 9050,
+      "completion_tokens": 353,
+      "prompt_tokens_local": 9050,
+      "judge": {
+        "id": "D013-02",
+        "reason": "The reference answer states the claimant's stated reason: he had no connection with the cash withdrawal, yet the bank gave no reply to his demand within 10 working days. The candidate says the reason was that the customer claimed innocence, saying he had no connection with the withdrawal, and demanded restoration of 316,000 AMD; this matches the core reason. It adds context (bank staff orally said the cash was withdrawn by the customer, and the bank did not provide footage or a reply within 10 working days). That context is supported by the cited excerpt. The candidate omits the explicit 10-working-day point? No, it includes it. The framing 'the main reason' is slightly more than the reference, but the cited text supports it. Citation S1 is valid and the Armenian is fluent.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "D035-02",
+      "suite": "lookup",
+      "topic": "precedent",
+      "task": "conclusion",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2011 թ. թիվ 11 նախադեպ — Ինչպե՞ս է ավարտվում գործի նկարագրությունը։ Ներկայացրու եզրափակիչ հատվածի հիմնական միտքը։",
+      "family": "D035-02",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            3
+          ],
+          "evidence_ranks": [
+            20
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            11
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            6
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        }
+      },
+      "seconds": 76.7,
+      "prompt_coverage": [
+        0.97
+      ],
+      "status": "answered",
+      "answer": "2011 թվականի թիվ 11 նախադեպը ավարտվել է հաշտությամբ։ Հաշտարարի միջնորդությամբ կողմերը համաձայնության են եկել, և Հաճախորդը գրավոր հրաժարվել է իր պահանջից։ Ընկերությունը համաձայնել է փոխհատուցել ապահովագրական դեպքի հետևանքով առաջացած նյութական վնասը՝ 357,200 ՀՀ դրամ, և այդ գումարը փոխանցել է Հաճախորդի հաշվեհամարին։ Քանի որ կողմերը գալիս են փոխհամաձայնության և Հաճախորդը հետ է կանչում պահանջը, գործը համարվում է փակված՝ առանց Հաշտարարի կողմից որոշման կայացման անհրաժեշտության։ [S4]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S4",
+          "title": "Նախադեպեր 2011 — Նախադեպ N 11.pdf",
+          "location": "էջեր 4–5, Հաշտարարի եզրահանգումները:"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 9286,
+      "completion_tokens": 371,
+      "prompt_tokens_local": 9286,
+      "judge": {
+        "id": "D035-02",
+        "reason": "The key's decisive conclusion is that the mediator decided to terminate examination of the Client's claim against the Company under VII part 6 and Article 13(4). The candidate instead says the case closed without any mediator decision, which contradicts that conclusion and the cited final paragraph. The settlement, the withdrawal of the claim and the 357,200 AMD payment are supported by the citation, but the candidate omits the required mediator decision and asserts its absence.",
+        "verdict": "wrong",
+        "critical": false,
+        "unsupported": false,
+        "citation": "invalid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "wrong",
+      "failure_stage": "generation"
+    },
+    {
+      "id": "D071-08",
+      "suite": "lookup",
+      "topic": "precedent",
+      "task": "basis",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2013 թ. թիվ 15 նախադեպ — Ի՞նչ է նշվում այս հիմքով՝ «Ընկերության կողմից մատնանշված Օրենքի 25-րդ հոդվածի 1-ին մասի 6-րդ կետի վերաբերյալ, որի համաձայն…»։",
+      "family": "D071-08",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        }
+      },
+      "seconds": 66.69,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "Հաշտարարը հանգել է այն եզրահանգման, որ ՀՀ քաղաքացիական օրենսգրքի 136-րդ հոդվածի համաձայն՝ ավտոմեքենան հանդիսանում է անբաժանելի գույք, քանի որ այն չի կարող բաժանվել առանց նշանակության փոփոխման։ Հետևաբար, Օրենքի 25-րդ հոդվածի 1-ին մասի 6-րդ կետում խոսքը գնում է ամբողջական գույքի և վերջինիս նկատմամբ պարտադիր ապահովագրության պահանջի չտարածման մասին, այլ ոչ թե գույքի անբաժանելի տարրի՝ որպես արվեստի գործ հանդիսանալու մասին, ինչպես փորձել էր մեկնաբանել Ընկերությունը։ [S2]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2013 — Նախադեպ N 15.pdf",
+          "location": "էջ 2, Պահանջի քննության գործընթացը"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 7707,
+      "completion_tokens": 382,
+      "prompt_tokens_local": 7707,
+      "judge": {
+        "id": "D071-08",
+        "reason": "The reference requires that the mandatory-insurance requirement does not extend to damage to art, expensive jewelry, stones or metals, as the mediator concluded under CC Article 136. The candidate omits this scope rule entirely. It instead reads Article 25(1)(6) as concerning whole property (the car) and presents that as the mediator's conclusion. The cited S2 text does support the indivisible-property statement, so the citation is valid, but the answer misses the required point and substitutes a different interpretation.",
+        "verdict": "wrong",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "wrong",
+      "failure_stage": "generation"
+    },
+    {
+      "id": "D071-10",
+      "suite": "lookup",
+      "topic": "precedent",
+      "task": "article",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2013 թ. թիվ 15 նախադեպ — Ո՞ր հոդվածին է հղումը՝ «Իսկ հոդված 18-ի 3-րդ մասը սահմանում է, որ Օրենքի […] սահմանված գույքի վնասվածքի վերականգման հետևանքով առաջացած ծախսեր են համարվում գույքի վերանորոգման հետ կապված ծախսերը,…»։",
+      "family": "D071-10",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        }
+      },
+      "seconds": 59.11,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "2013 թվականի թիվ 15 նախադեպում նշված է, որ հոդված 18-ի 3-րդ մասը հղում է կատարում Օրենքի 15-րդ հոդվածին։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2013 — Նախադեպ N 15.pdf",
+          "location": "էջ 2, Պահանջի քննության գործընթացը"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 7656,
+      "completion_tokens": 132,
+      "prompt_tokens_local": 7656,
+      "judge": {
+        "id": "D071-10",
+        "reason": "The reference asks which article Article 18(3) refers to, and the expected answer is Article 15 (15-րդ հոդված). The candidate answers that Article 18(3) refers to Article 15 of the Law, which matches the gold evidence quote on page 2. The S1 citation is from the same page and contains the quoted passage, so it supports the answer. The Armenian is understandable, with a slightly awkward phrasing but no material errors.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "D096-09",
+      "suite": "lookup",
+      "topic": "precedent",
+      "task": "amount",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2014 թ. թիվ 5 նախադեպ — Ո՞ր գումարն ու արժույթն են բաց թողնված՝ «…հարյուր) ԱՄՆ դոլար ավանդի գումար և 13.05 (տասներեք ամբողջ հինգ հարյուրերորդական) ԱՄՆ դոլար՝ որպես ավանդի դիմաց հաշվարկված […] տոկոսագումարի և պետական բյուջե վճարման ենթակա 1.44 ԱՄՆ դոլար եկամտային հարկի տարբերություն»։",
+      "family": "D096-09",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        }
+      },
+      "seconds": 89.12,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "2014 թվականի թիվ 5 նախադեպի համաձայն՝ բաց թողնված գումարներն ու արժույթը համապատասխանաբար «4,500 (չորս հազար հինգ հարյուր) ԱՄՆ դոլար» և «14.49 ԱՄՆ դոլար» են։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2014 — Նախադեպ N 5.pdf",
+          "location": "էջ 6, Հիմնական եզրահանգումների իրականացում"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 11538,
+      "completion_tokens": 163,
+      "prompt_tokens_local": 11538,
+      "judge": {
+        "id": "D096-09",
+        "reason": "The expected blanked amount is 14.49 USD, the accrued interest, which the candidate gives correctly with USD currency. The candidate also gives 4,500 USD for the deposit blank, which the cited page 6 text supports, so it is not an error. The citation S1 is on page 6 and contains both figures verbatim, so it is valid. The answer is in fluent Eastern Armenian.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "D122-10",
+      "suite": "lookup",
+      "topic": "precedent",
+      "task": "amount",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2015 թ. թիվ 9 նախադեպ — Ո՞ր գումարն ու արժույթն են բաց թողնված՝ «…Բանկին փոխհատուցելու Հաճախորդին Քաղաքացիական օրենսգրքի 17 հոդվածով նախատեսված բաց թողնված օգուտի գումարի առաջին մասը՝ […], իսկ Քաղաքացիական օրենսգրքի 17 հոդվածով նախատեսված բաց թողնված օգուտի մնացած մասի փոխհատուցման հարցը քննության չառնել և…»։",
+      "family": "D122-10",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        }
+      },
+      "seconds": 63.16,
+      "prompt_coverage": [
+        0.97
+      ],
+      "status": "answered",
+      "answer": "2015 թվականի թիվ 9 նախադեպի համաձայն՝ բաց թողնված օգուտի գումարի առաջին մասը, որը պարտավոր էր փոխհատուցել Բանկը, կազմում է 300 000 դրամ։ [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Նախադեպեր 2015 — Նախադեպ N 9.pdf",
+          "location": "էջ 3, Պահանջի բովանդակությունը:"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 10340,
+      "completion_tokens": 148,
+      "prompt_tokens_local": 10340,
+      "judge": {
+        "id": "D122-10",
+        "reason": "The candidate gives the correct amount and currency, 300 000 դրամ, which matches the expected answer and the cited text. However, the cited passage is the claimant's demand (Հաճախորդը պահանջել է), and the candidate presents it as a binding obligation of the Bank ('պարտավոր էր փոխհատուցել'), which overstates an allegation as an established outcome. The citation supports the figure but not that framing.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": true,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial",
+      "failure_stage": "generation"
+    },
+    {
+      "id": "D167-04",
+      "suite": "lookup",
+      "topic": "precedent",
+      "task": "request",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2023 թ. թիվ 4 նախադեպ — Ի՞նչ է խնդրվել կամ պահանջվել այս հատվածում՝ «Վերոգրյալի հիման վրա Ընկերությունը խնդրել է…»։",
+      "family": "D167-04",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            6
+          ]
+        }
+      },
+      "seconds": 51.41,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "2023 թվականի թիվ 4 նախադեպում «Վերոգրյալի հիման վրա Ընկերությունը խնդրել է…» արտահայտությունից հետո գալիս է՝ «մերժել Հաճախորդի պահանջը»։ [S2]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2023 — Նախադեպ N 4.pdf",
+          "location": "էջ 1, Ապահովագրական ընկերության առարկությունը"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 6419,
+      "completion_tokens": 143,
+      "prompt_tokens_local": 6419,
+      "judge": {
+        "id": "D167-04",
+        "reason": "The reference expects the requested item to be rejecting the client's claim (մերժել Հաճախորդի պահանջը). The candidate answers exactly that, quoting the sentence that follows the question phrase. The cited chunk (S2, page 1) contains the sentence 'Վերոգրյալի հիման վրա Ընկերությունը խնդրել է մերժել Հաճախորդի պահանջը' and supports the answer. The answer is in modern Eastern Armenian, concise, and correctly attributes the request to the Company (insurer), not to a legal rule. No critical error in reference; reference is usable.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "D177-01",
+      "suite": "lookup",
+      "topic": "precedent",
+      "task": "issue",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "2024 թ. թիվ 16 նախադեպ — Ո՞ր հարցին է նվիրված այս նախադեպը՝ ըստ վերնագրի։",
+      "family": "D177-01",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            null
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            2
+          ],
+          "evidence_ranks": [
+            2
+          ]
+        }
+      },
+      "seconds": 47.88,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "Այս նախադեպը նվիրված է պատահարի առաջացման պատճառների փորձաքննության իրականացման նպատակի վերաբերյալ հարցին։ [S2]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S2",
+          "title": "Նախադեպեր 2024 — Նախադեպ N 16.docx",
+          "location": "պարբերություններ 2–7"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 8497,
+      "completion_tokens": 116,
+      "prompt_tokens_local": 8497,
+      "judge": {
+        "id": "D177-01",
+        "reason": "The reference requires the title's subject: the purpose of the forensic examination of the causes of the incident. The candidate gives that same subject in fluent Eastern Armenian, and its citation S2 (paragraphs 2–7) contains the title text, so the citation supports the claim.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "D217-10",
+      "suite": "lookup",
+      "topic": "regulation",
+      "task": "application",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "21.02.2020 թ. թիվ 21-Ն որոշում — Ի՞նչ է ասվում այս դեպքի մասին՝ «Գործադիր մարմինը և խորհուրդը պարբերաբար պետք է քննարկեն ռազմավարական պլանավորման գործընթացի արդյունավետությունը և անհրաժեշտության դեպքում…»։",
+      "family": "D217-10",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            1
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            6
+          ]
+        }
+      },
+      "seconds": 89.83,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ 2020 թվականի փետրվարի 21-ի թիվ 21-Ն որոշման համաձայն՝ գործադիր մարմինը և խորհուրդը պարբերաբար պետք է քննարկեն ռազմավարական պլանավորման գործընթացի արդյունավետությունը և անհրաժեշտության դեպքում քայլեր ձեռնարկեն գործընթացը բարելավելու նպատակով՝ ապահովելով այդ գործընթացի արձանագրումը։ [S3]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S3",
+          "title": "Կանոնակարգեր — ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ ՈՐՈՇՈՒՄԸ «ԲԱՆԿԻ ՀԵՌԱՆԿԱՐԱՅԻՆ ԶԱՐԳԱՑՄԱՆ ԾՐԱԳՐԻ ՁԵՎԸ, ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿ ՆԵՐԿԱՅԱՑՄԱՆ ԿԱՐԳԸ ԵՎ ՀԱՃԱԽԱԿԱՆՈՒԹՅՈՒՆԸ» ՀԱՍՏԱՏԵԼՈՒ ԵՎ ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ 2003 ԹՎԱԿԱՆԻ ՆՈՅԵՄԲԵՐԻ 11-Ի ԹԻՎ.pdf",
+          "location": "էջ 3, ԳԼՈՒԽ 1. ԸՆԴՀԱՆՈՒՐ ԴՐՈՒՅԹՆԵՐ"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 11558,
+      "completion_tokens": 299,
+      "prompt_tokens_local": 11558,
+      "judge": {
+        "id": "D217-10",
+        "reason": "The candidate answer accurately reproduces the requested point: the executive body and board should periodically discuss the strategic planning process's effectiveness and, where necessary, take steps to improve it while ensuring the process is recorded. This matches the gold expected answer and quote. The cited S3 text (page 3, point 17) verbatim supports the claim. The answer attributes it to decision 21-Ն dated 21.02.2020 as stated in the question; the citation title names the Central Bank board decision on the development programme, which is the archive source, so the provenance is supported. Armenian is fluent and correct.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "D227-09",
+      "suite": "lookup",
+      "topic": "regulation",
+      "task": "subject",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "07.06.2013 թ. թիվ 142-Ն որոշում — Ի՞նչ է կարգավորում կամ հաստատում ակտը՝ ըստ պաշտոնական վերնագրի։",
+      "family": "D227-09",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            null
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            2
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        }
+      },
+      "seconds": 63.48,
+      "prompt_coverage": [
+        0.97
+      ],
+      "status": "answered",
+      "answer": "ՀՀ կենտրոնական բանկի խորհրդի 2013 թվականի հունիսի 7-ի թիվ 142-Ն որոշումը հաստատում է «ՀՀ պետական պարտատոմսերի պահառության գործունեության», «ՀՀ պետական պարտատոմսերի գրավի հետ կապված գործառնությունների իրականացման», «Պետական արժեթղթերի հաշվառման և հաշվարկների համակարգում կիրառվող հաշվեհամարների կոդավորման», «ՀՀ պետական պարտատոմսերի երկրորդային շուկայում շրջանառության», «Պետական պարտատոմսերով գործառնություններում կիրառվող փաստաթղթերի նվազագույն վավերապայմանների մասին» աճուրդի համակարգի օպերատորի միջոցով պետական պարտատոմսերի տեղաբաշխման, հետգնման և փոխանակման արդյունքում ՀՀ կենտրոնական բանկի կողմից վերջնահաշվարկի իրականացման կարգերը։ [S2]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S2",
+          "title": "Կանոնակարգեր — ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ ՈՐՈՇՈՒՄԸ «ՀՀ ՊԵՏԱԿԱՆ ՊԱՐՏԱՏՈՄՍԵՐԻ ՊԱՀԱՌՈՒԹՅԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ», «ՀՀ ՊԵՏԱԿԱՆ ՊԱՐՏԱՏՈՄՍԵՐԻ ԳՐԱՎԻ ՀԵՏ ԿԱՊՎԱԾ ԳՈՐԾԱՌՆՈՒԹՅՈՒՆՆԵՐԻ ԻՐԱԿԱՆԱՑՄԱՆ», «ՊԵՏԱԿԱՆ ԱՐԺԵԹՂԹԵՐԻ ՀԱՇՎԱՌՄԱՆ ԵՎ ՀԱՇՎԱՐԿՆԵՐԻ (1).pdf",
+          "location": "էջ 1"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 8765,
+      "completion_tokens": 450,
+      "prompt_tokens_local": 8765,
+      "judge": {
+        "id": "D227-09",
+        "reason": "The candidate correctly identifies the decision as approving the procedures for final settlement by the Central Bank in placement, redemption and exchange of state bonds through the auction operator, and gives the correct date, 7 June 2013. It omits a required point: the decision also recognizes as no longer in force the CBA Board decision No. 75-N of 30 March 2004. That omission is material, so the verdict is partial. The cited page 1 excerpt supports the approval claims, so citation is valid. The Armenian is fluent and correct.",
+        "verdict": "partial",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.5,
+      "outcome": "partial",
+      "failure_stage": "generation"
+    },
+    {
+      "id": "D243-02",
+      "suite": "lookup",
+      "topic": "regulation",
+      "task": "exception",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "09.07.2013 թ. թիվ 173-Ն որոշում — Ի՞նչ բացառություն է նախատեսված հետևյալ դրույթից՝ «Սույն կետում նշված պահանջները…»։",
+      "family": "D243-02",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            null
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            4
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        }
+      },
+      "seconds": 91.26,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "ՀՀ Կենտրոնական բանկի խորհրդի 09.07.2013 թ. թիվ 173-Ն որոշմամբ հաստատված կարգի համաձայն՝ «Սույն կետում նշված պահանջները…» դրույթից բացառություն են կազմում օգտագործողների գրանցման և իրավասությունների տրամադրման հարցերը։ [S2]\nՆշված բացառությամբ, կարգով նախատեսված մյուս պահանջները կարող են չկատարվել միայն հստակ և գրավոր ձևով պատճառաբանված հիմնավորման առկայության դեպքում։ [S2]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S2",
+          "title": "Կանոնակարգեր — ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ ՈՐՈՇՈՒՄԸ «ՏԵՂԵԿԱՏՎԱԿԱՆ ԱՆՎՏԱՆԳՈՒԹՅԱՆ ԱՊԱՀՈՎՄԱՆ ՆՎԱԶԱԳՈՒՅՆ ՊԱՀԱՆՋՆԵՐԻ ՍԱՀՄԱՆՄԱՆ ՎԵՐԱԲԵՐՅԱԼ ԿԱՐԳԸ» ՀԱՍՏԱՏԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 12, Գլուխ 11. Կազմակերպչական կառուցվածք"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 11177,
+      "completion_tokens": 327,
+      "prompt_tokens_local": 11177,
+      "judge": {
+        "id": "D243-02",
+        "reason": "The candidate correctly identifies the exception as user registration and granting of permissions, and states that the other requirements in the clause may be left unperformed only when there is a clear, written, reasoned justification. This matches the quoted text on page 12, which the cited S2 passage supports. The reference expected_answer is fragmentary, but its substance matches the candidate.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "D249-02",
+      "suite": "lookup",
+      "topic": "regulation",
+      "task": "condition",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "28.07.2009 թ. թիվ 229-Ն որոշում — Ի՞նչ պայման է նշվում այս հատվածում՝ «Oֆերտային վերաբերող սույն կետի դրույթները գործում են…»։",
+      "family": "D249-02",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            null
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            2
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            4
+          ]
+        }
+      },
+      "seconds": 71.47,
+      "prompt_coverage": [
+        1.0
+      ],
+      "status": "answered",
+      "answer": "«Oֆերտային վերաբերող սույն կետի դրույթները գործում են, եթե կրեդիտավորողը այլ ձևաչափով օֆերտայի տրամադրում չի սահմանել» (S1): [S1]",
+      "limitations": [],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Կանոնակարգեր — ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ ՈՐՈՇՈՒՄԸ «ՖԻՆԱՆՍԱԿԱՆ ԿԱԶՄԱԿԵՐՊՈՒԹՅՈՒՆՆԵՐԻ ԳՈՐԾԱՐԱՐ ՎԱՐՎԵԼԱԿԵՐՊԻ ԿԱՆՈՆՆԵՐԸ» ԿԱՆՈՆԱԿԱՐԳ 8_05-Ը ՀԱՍՏԱՏԵԼՈՒ ՄԱՍԻՆ.pdf",
+          "location": "էջ 16, (վերնագիրը լրաց. 27.05.19 թիվ 74-Ն)"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 11349,
+      "completion_tokens": 143,
+      "prompt_tokens_local": 11349,
+      "judge": {
+        "id": "D249-02",
+        "reason": "The candidate quotes the sentence from S1, which states the condition asked for: the offer provisions apply if the creditor has not set the offer in another format. This matches the expected answer. The answer is a verbatim quote rather than a restatement, but the condition is clearly identified in the cited page 16 text, so the citation is valid.",
+        "verdict": "full",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": false,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": true,
+      "grounded": true,
+      "points": 1.0,
+      "outcome": "full"
+    },
+    {
+      "id": "D262-03",
+      "suite": "lookup",
+      "topic": "regulation",
+      "task": "inference",
+      "language": "hy",
+      "behavior": "answer",
+      "question": "23.07.2013 թ. թիվ 178-Ն որոշում — Ի՞նչ հետևություն է արվում այս հանգամանքից՝ «Այսպիսով, հավասարումը տեղի ունենալ չի կարող…»։",
+      "family": "D262-03",
+      "mode": "e2e",
+      "retrieval": {
+        "dense": {
+          "document_ranks": [
+            null
+          ],
+          "evidence_ranks": [
+            null
+          ]
+        },
+        "lexical": {
+          "document_ranks": [
+            1
+          ],
+          "evidence_ranks": [
+            4
+          ]
+        },
+        "hybrid": {
+          "document_ranks": [
+            2
+          ],
+          "evidence_ranks": [
+            8
+          ]
+        }
+      },
+      "seconds": 78.39,
+      "prompt_coverage": [
+        0.94
+      ],
+      "status": "insufficient_evidence",
+      "answer": "Տրված աղբյուրներում բացակայում է 23.07.2013 թ. թիվ 178-Ն որոշումը։ Չնայած աղբյուրներում (S1, S2, S3) նշված է, որ «հավասարումը տեղի ունենալ չի կարող» հետևանքով սխալը միարժեքորեն բացահայտվում է, սակայն այդ տեքստը վերաբերում է ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ որոշմանը հաշվեհամարների կոդավորման մասին, և ոչ թե 23.07.2013 թ. թիվ 178-Ն որոշմանը։ Քանի որ հարցում նշված կոնկրետ որոշումը աղբյուրներում բացակայում է, հնարավոր չէ պատասխանել հենց այդ փաստաթղթի հիման վրա։ [S1, S2, S3]",
+      "limitations": [
+        "Պատասխանը հիմնված է միայն տրված աղբյուրների վրա, որոնք չեն պարունակում 23.07.2013 թ. թիվ 178-Ն որոշումը։"
+      ],
+      "citations": [
+        {
+          "marker": "S1",
+          "title": "Կանոնակարգեր — ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ ՈՐՈՇՈՒՄԸ ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ՎՃԱՐԱՀԱՇՎԱՐԿԱՅԻՆ ՀԱՄԱԿԱՐԳԻ ԿԱՄ ՏԵՂԵԿԱՏՎԱԿԱՆ ՀԱՄԱԿԱՐԳԵՐԻ ՄԱՍՆԱԿԻՑՆԵՐԻ ԿՈԴԱՎՈՐՄԱՆ ԿԱՌՈՒՑՎԱԾՔԸ, ԻՆՉՊԵՍ ՆԱԵՎ ՀԱՃԱԽՈՐԴՆԵՐԻ ԴՐԱՄԱԿԱՆ ՀԱՇՎԵՀԱՄԱՐՆԵՐԻ ԿԱՌՈՒՑՎԱԾՔԸ ՍԱ.pdf",
+          "location": "էջ 17, (8b1-b2) - (8a1- a2)=20 (n-m)"
+        },
+        {
+          "marker": "S2",
+          "title": "Կանոնակարգեր — ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ ՈՐՈՇՈՒՄԸ ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ՎՃԱՐԱՀԱՇՎԱՐԿԱՅԻՆ ՀԱՄԱԿԱՐԳԻ ԿԱՄ ՏԵՂԵԿԱՏՎԱԿԱՆ ՀԱՄԱԿԱՐԳԵՐԻ ՄԱՍՆԱԿԻՑՆԵՐԻ ԿՈԴԱՎՈՐՄԱՆ ԿԱՌՈՒՑՎԱԾՔԸ, ԻՆՉՊԵՍ ՆԱԵՎ ՀԱՃԱԽՈՐԴՆԵՐԻ ԴՐԱՄԱԿԱՆ ՀԱՇՎԵՀԱՄԱՐՆԵՐԻ ԿԱՌՈՒՑՎԱԾՔԸ ՍԱ.pdf",
+          "location": "էջ 16, (Xi - Xi')=10(n-m),"
+        },
+        {
+          "marker": "S3",
+          "title": "Կանոնակարգեր — ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ԽՈՐՀՐԴԻ ՈՐՈՇՈՒՄԸ ՀՀ ԿԵՆՏՐՈՆԱԿԱՆ ԲԱՆԿԻ ՎՃԱՐԱՀԱՇՎԱՐԿԱՅԻՆ ՀԱՄԱԿԱՐԳԻ ԿԱՄ ՏԵՂԵԿԱՏՎԱԿԱՆ ՀԱՄԱԿԱՐԳԵՐԻ ՄԱՍՆԱԿԻՑՆԵՐԻ ԿՈԴԱՎՈՐՄԱՆ ԿԱՌՈՒՑՎԱԾՔԸ, ԻՆՉՊԵՍ ՆԱԵՎ ՀԱՃԱԽՈՐԴՆԵՐԻ ԴՐԱՄԱԿԱՆ ՀԱՇՎԵՀԱՄԱՐՆԵՐԻ ԿԱՌՈՒՑՎԱԾՔԸ ՍԱ.pdf",
+          "location": "էջ 16, (a1 +a2)- (b1 +b2 )=10 (n-m)"
+        }
+      ],
+      "text_is_canned": false,
+      "invalid_output": false,
+      "repair_attempted": false,
+      "armenian": true,
+      "prompt_tokens": 8820,
+      "completion_tokens": 476,
+      "prompt_tokens_local": 8820,
+      "judge": {
+        "id": "D262-03",
+        "reason": "The reference expects the conclusion from the quoted passage: the equation cannot hold, so a single-digit error (c=1) is uniquely detected, and for c=2 a check-digit equation applies. The candidate declined to answer and gave no conclusion, although its cited S1–S3 passages contain the required statement. The decision number in the question (178-Ն) does not match the source title in the evidence, so the reference's link between them needs human review; the candidate's reason for declining is a reasonable reading of that mismatch but does not supply the requested conclusion.",
+        "verdict": "wrong",
+        "critical": false,
+        "unsupported": false,
+        "citation": "valid",
+        "review": true,
+        "language": "good"
+      },
+      "critical": false,
+      "correct": false,
+      "grounded": false,
+      "points": 0.0,
+      "outcome": "declined",
+      "failure_stage": "generation"
+    }
+  ]
+}

@@ -4,7 +4,9 @@
 2. Usable native pages are parsed by Docling (layout, headings, tables, provenance) with OCR off;
    if Docling is not installed or fails, a pdfium line-based parser is used and a warning recorded.
 3. Unusable/scanned pages are rendered (~300 DPI, pixel-capped) and OCR'd with Tesseract `hye`.
+   Docling table structure is then run on those pages so scanned tables keep their cells.
 4. Blocks are merged in original page order: one route per page, so no duplicate native+OCR text.
+   A first-page running header is kept when it carries a document title.
 """
 
 from __future__ import annotations
@@ -121,6 +123,7 @@ class PdfExtractor:
         self.docling_artifacts_path = docling_artifacts_path
         self.docling_batch_pages = max(1, docling_batch_pages)
         self._docling_converter: Any = None
+        self._docling_ocr_converter: Any = None
 
     @property
     def fingerprint(self) -> str:
@@ -151,6 +154,7 @@ class PdfExtractor:
 
         pages: list[ExtractedPage] = []
         raw_blocks: list[_RawBlock] = []
+        ocr_pages: list[int] = []
         for probe in probes:
             if should_cancel():
                 raise JobCancelled()
@@ -170,6 +174,7 @@ class PdfExtractor:
                 )
             elif probe.route is PageMethod.OCR:
                 page, blocks = self._ocr_page(blob_path, probe, dpi=self.ocr_dpi, languages=self.ocr_languages)
+                ocr_pages.append(probe.number)
             else:
                 page = ExtractedPage(
                     page_number=probe.number,
@@ -183,6 +188,34 @@ class PdfExtractor:
                 blocks = []
             pages.append(page)
             raw_blocks.extend(blocks)
+
+        if ocr_pages and self.engine == "docling":
+            try:
+                table_blocks = self._docling_ocr_tables(blob_path, set(ocr_pages), should_cancel)
+            except ImportError:
+                warnings.append("docling_unavailable_skipped_ocr_tables")
+                table_blocks = {}
+            except Exception as exc:  # noqa: BLE001 - parser failures on untrusted input
+                log.warning("docling OCR tables failed: %s", type(exc).__name__)
+                warnings.append(f"docling_ocr_tables_failed:{type(exc).__name__}")
+                table_blocks = {}
+            if table_blocks:
+                raw_blocks.extend(block for page_no in sorted(table_blocks) for block in table_blocks[page_no])
+                raw_blocks.sort(key=lambda b: b.page)
+                pages = [
+                    ExtractedPage(
+                        page_number=page.page_number,
+                        method=page.method,
+                        text="\n\n".join(b.text for b in raw_blocks if b.page == page.page_number),
+                        printed_label=page.printed_label,
+                        quality=page.quality,
+                        warnings=page.warnings,
+                        needs_review=page.needs_review,
+                    )
+                    if page.page_number in table_blocks
+                    else page
+                    for page in pages
+                ]
 
         if not any(b.text.strip() for b in raw_blocks):
             if any(p.needs_review for p in pages):
@@ -211,6 +244,22 @@ class PdfExtractor:
     ) -> tuple[ExtractedPage, list[ExtractedBlock]]:
         probes = self._probe(blob_path, only=page_number)
         page, raw = self._ocr_page(blob_path, probes[0], dpi=dpi, languages=languages)
+        if self.engine == "docling":
+            try:
+                tables = self._docling_ocr_tables(blob_path, {page_number}).get(page_number, [])
+            except Exception:  # noqa: BLE001 - keep the Tesseract page if table parsing fails
+                tables = []
+            if tables:
+                raw = [*raw, *tables]
+                page = ExtractedPage(
+                    page_number=page.page_number,
+                    method=page.method,
+                    text="\n\n".join(b.text for b in raw),
+                    printed_label=page.printed_label,
+                    quality=page.quality,
+                    warnings=page.warnings,
+                    needs_review=page.needs_review,
+                )
         return page, assign_sections(raw)
 
     # ------------------------------------------------------------------ probing
@@ -264,6 +313,63 @@ class PdfExtractor:
             )
         return self._docling_converter
 
+    def _ocr_table_converter(self) -> Any:
+        if self._docling_ocr_converter is None:
+            from docling.datamodel.base_models import InputFormat
+            from docling.datamodel.pipeline_options import PdfPipelineOptions
+            from docling.document_converter import DocumentConverter, PdfFormatOption
+
+            options = PdfPipelineOptions()
+            options.do_ocr = True
+            options.do_table_structure = True
+            options.enable_remote_services = False
+            if self.docling_artifacts_path:
+                options.artifacts_path = self.docling_artifacts_path
+            self._docling_ocr_converter = DocumentConverter(
+                format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=options)}
+            )
+        return self._docling_ocr_converter
+
+    def _docling_ocr_tables(
+        self, path: str, pages: set[int], should_cancel: Callable[[], bool] = lambda: False
+    ) -> dict[int, list[_RawBlock]]:
+        """Table cells from scanned pages. Tesseract alone drops most rating-scale grids."""
+        import gc
+
+        from docling_core.types.doc import TableItem
+
+        out: dict[int, list[_RawBlock]] = {}
+        ordered = sorted(pages)
+        batches: list[tuple[int, int]] = []
+        for page in ordered:
+            if batches and page == batches[-1][1] + 1 and page - batches[-1][0] < self.docling_batch_pages:
+                batches[-1] = (batches[-1][0], page)
+            else:
+                batches.append((page, page))
+        converter = self._ocr_table_converter()
+        for start, end in batches:
+            if should_cancel():
+                raise JobCancelled()
+            result = converter.convert(path, raises_on_error=True, page_range=(start, end))
+            for item, _level in result.document.iterate_items():
+                if not isinstance(item, TableItem):
+                    continue
+                prov = getattr(item, "prov", None) or []
+                if not prov:
+                    continue
+                page_no = int(prov[0].page_no)
+                if page_no not in pages:
+                    continue
+                table = _docling_table(item, result.document)
+                if table["rows"] or table["header"]:
+                    text = "\n".join(" | ".join(r) for r in [table["header"], *table["rows"]] if r)
+                    bbox = prov[0].bbox
+                    box = (float(bbox.l), float(bbox.t), float(bbox.r), float(bbox.b)) if bbox is not None else None
+                    out.setdefault(page_no, []).append(_RawBlock(BlockKind.TABLE, text, page_no, None, box, table))
+            del result
+            gc.collect()
+        return out
+
     def _docling_blocks(
         self, path: str, pages: set[int], should_cancel: Callable[[], bool] = lambda: False
     ) -> dict[int, list[_RawBlock]]:
@@ -297,7 +403,15 @@ class PdfExtractor:
             if not prov:
                 continue
             page_no = int(prov[0].page_no)
-            if page_no not in pages or getattr(item, "label", None) in skip:
+            label = getattr(item, "label", None)
+            if page_no not in pages:
+                continue
+            if label in skip:
+                text = clean_source_text(getattr(item, "text", "") or "")
+                if page_no == 1 and label == DocItemLabel.PAGE_HEADER and sum(ch.isalpha() for ch in text) >= 8:
+                    bbox = prov[0].bbox
+                    box = (float(bbox.l), float(bbox.t), float(bbox.r), float(bbox.b)) if bbox is not None else None
+                    out.setdefault(page_no, []).append(_RawBlock(BlockKind.PARAGRAPH, text, page_no, None, box))
                 continue
             bbox = prov[0].bbox
             box = (float(bbox.l), float(bbox.t), float(bbox.r), float(bbox.b)) if bbox is not None else None

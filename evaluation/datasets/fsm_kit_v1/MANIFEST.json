@@ -1,0 +1,19 @@
+{
+  "version": "fsm_kit_v1.1",
+  "corpus": "pdf_examples/FSM-docs",
+  "published_docs": 281,
+  "chunks": 10535,
+  "headline_language": "hy",
+  "scored": {
+    "scenarios": "scenarios.jsonl",
+    "lookup_sample": "lookup_sample.jsonl",
+    "fresh_client": "fresh_client.jsonl",
+    "fresh_lookup": "fresh_lookup.jsonl"
+  },
+  "tuning": {"tune_lookup": "tune_lookup.jsonl"},
+  "diagnostic": {
+    "lookup": "lookup.jsonl",
+    "lookup_500": "lookup_500.jsonl"
+  },
+  "quarantine": "quarantine.jsonl"
+}

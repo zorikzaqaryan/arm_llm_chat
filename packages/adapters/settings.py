@@ -121,8 +121,10 @@ class Settings(BaseSettings):
     rag_armenian_query_enabled: bool = True
     # A case named by year/number is searched first; an answer resting on another case is rejected.
     rag_named_precedents_enabled: bool = True
+    # A decision or law named by number is searched first. Titles usually omit the number; the opening chunk has it.
+    rag_named_acts_enabled: bool = True
     # v2 is kept for rollback.
-    rag_prompt_version: Literal["v2", "v3"] = "v3"
+    rag_prompt_version: Literal["v2", "v3", "v4"] = "v3"
 
     # --- embedding
     embedding_base_url: str = "http://embedding:8001"
@@ -267,6 +269,7 @@ class Settings(BaseSettings):
             "query_terms": self.rag_query_terms_enabled,
             "armenian_query": self.rag_armenian_query_enabled,
             "named_precedents": self.rag_named_precedents_enabled,
+            "named_acts": self.rag_named_acts_enabled,
             "prompt_version": self.rag_prompt_version,
             "evidence_complete_document_max_chunks": self.evidence_complete_document_max_chunks,
         }

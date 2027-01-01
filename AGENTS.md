@@ -52,7 +52,8 @@ Private RAG chat over Armenian/English PDF and DOCX documents. Answers are in Ea
   budgets use it). Default OpenRouter: `qwen/qwen3.5-35b-a3b` with `Qwen/Qwen3.5-9B`. Ayb needs
   `Metric-AI/Ayb-0.5-9B` as the tokenizer (extra Armenian tokens); see `docs/operations.md`.
   Candidates must be open weight and light enough to self-host. Benchmark of 2026-12-30: `qwen/qwen3.6-27b`, tied with
-  `qwen4-35b-a3b`, `qwen3.8-27b` and `qwen3.5-27b` (`DATA_REIMPORT.md`); the owner has not switched yet. Qwen3.5, 3.6, 3.8 and 4 share one vocabulary.
+  `qwen4-35b-a3b`, `qwen3.8-27b` and `qwen3.5-27b` (`DATA_REIMPORT.md`). Live chat and tests now use local
+  `qwen3.6:27b`; do not switch back to Ayb. Qwen3.5, 3.6, 3.8 and 4 share one vocabulary.
 - User-facing text is Armenian. Never log or print secrets, `.env` values or document text.
 - Never `git commit` or `git push`; the owner commits.
 

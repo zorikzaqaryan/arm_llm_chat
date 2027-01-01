@@ -37,7 +37,7 @@ SOURCES = {
     "deposits": ("ավանդ", 6, 2),
     "records": ("վարկային տեղեկատվ|գաղտնիք|բողոք", 5, 0),
     "bank_cases": ("նախադեպ", 7, 0),
-    "insurance": ("ապահովագր|ապպա", 6, 1),
+    "insurance": ("ապահովագր|ԱՊՊԱ|ԿԱՍԿՈ|ապպա", 6, 1),
 }
 LATIN_EVERY = 4  # every fourth answerable question is also asked in Latin letters
 MISSING_PRECEDENTS = 8
@@ -77,6 +77,23 @@ def _order(value: str) -> str:
     return hashlib.sha256(f"fresh-{value}".encode()).hexdigest()
 
 
+def insurance_title(name: str) -> bool:
+    """True for an insurance document title. Insolvency titles that contain ապահովագր are excluded."""
+    lowered = name.lower()
+    if "սնանկ" in lowered:
+        return False
+    return bool(re.search(SOURCES["insurance"][0], name, re.IGNORECASE))
+
+
+def role_conflict(answer: str, quote: str) -> bool:
+    """Gold answers must not swap borrower and creditor against the quote."""
+    if re.search(r"բանկը\s*\(\s*կրեդիտառու", answer, re.IGNORECASE):
+        return True
+    if "կրեդիտառուի համաձայնությամբ" in quote and "բանկի համաձայնությամբ" in answer and "կրեդիտառու" not in answer:
+        return True
+    return False
+
+
 def _uses(text: str, quotes: list[set[tuple[str, ...]]]) -> bool:
     """The passage holds a good part of a quote the scenarios already use."""
     own = shingles(text)
@@ -111,12 +128,19 @@ def _client_items(ctx: KitContext, used_quotes: list[str]) -> list[KitItem]:
         except EvalLLMError as exc:
             print(f"{topic}: {exc}", file=sys.stderr)
             return row, None
-        ok = out["usable"] and coverage(out["quote"], [row.raw_text]) >= 0.95 and len(out["quote"]) >= 40
+        ok = (
+            out["usable"]
+            and coverage(out["quote"], [row.raw_text]) >= 0.95
+            and len(out["quote"]) >= 40
+            and not role_conflict(out["expected_answer"], out["quote"])
+        )
         return row, out if ok else None
 
     for topic, (pattern, answers, clarifies) in SOURCES.items():
         rx = re.compile(pattern, re.IGNORECASE)
         pool = [r for r in passages if rx.search(r.display_name)]
+        if topic == "insurance":
+            pool = [r for r in pool if insurance_title(r.display_name)]
         pool = [r for r in pool if not _uses(r.raw_text, used)]
         per_doc: Counter[Any] = Counter()
         spread = []
@@ -239,9 +263,14 @@ def main(argv: list[str] | None = None) -> int:
     ctx = KitContext(args.username, None)
     used = [e.quote for i in load_items(out / "scenarios.jsonl") for e in i.evidence]
     client = _client_items(ctx, used) + _missing_precedents(ctx)
+    wanted_clarify = sum(clarifies for _pattern, _answers, clarifies in SOURCES.values())
+    got_clarify = sum(1 for item in client if item.behavior == "clarify" and item.language == "hy")
     for name, items in {"fresh_lookup": fresh, "tune_lookup": rest[:500], "fresh_client": client}.items():
         (out / f"{name}.jsonl").write_text("".join(i.model_dump_json() + "\n" for i in items), encoding="utf-8")
         print(name, len(items), dict(Counter((i.topic, i.behavior, i.language) for i in items)))
+    if got_clarify < wanted_clarify:
+        print(f"clarify count {got_clarify} is below the requested {wanted_clarify}", file=sys.stderr)
+        return 1
     return 0
 
 

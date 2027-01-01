@@ -23,16 +23,21 @@ from haystack import Pipeline, component
 
 from application.query_terms import (
     PrecedentRef,
+    disambiguate_acts,
     legal_wording,
     missing_precedents,
+    named_acts,
     named_precedents,
     needs_armenian_query,
+    opening_matches_act,
+    quoted_span,
     title_precedent,
 )
 from application.rag import (
     MISSING_CASE_TEXT,
     NO_EVIDENCE_TEXT,
     REWRITE_SCHEMA,
+    EvidenceGroup,
     InvalidModelOutput,
     PromptSet,
     answer_schema,
@@ -59,6 +64,7 @@ from domain.models import (
     FusedHit,
     GenerationOptions,
     LLMMessage,
+    Passage,
     Principal,
     RankedPassage,
     SearchHit,
@@ -102,6 +108,7 @@ class RagSettings:
     query_terms: bool = False  # also search with the wording of the law («վարկ» -> «կրեդիտ»)
     armenian_query: bool = False  # the model writes an Armenian query for questions in another script
     named_precedents: bool = False  # search a case named by year/number first and check that it is the one cited
+    named_acts: bool = False  # search a decision or law named by number first
     complete_document_max_chunks: int = 0
 
 
@@ -414,6 +421,7 @@ class HaystackRagEngine:
     ) -> None:
         self.uow = uow
         self.embedder = embedder
+        self.lexical = lexical
         self.model = model
         self.prompts = prompts
         self.settings = settings
@@ -553,13 +561,20 @@ class HaystackRagEngine:
         terms = legal_wording(armenian or question) if self.settings.query_terms else None
         if terms:
             queries.append(terms)
+        quoted = quoted_span(armenian or question)
+        if quoted:
+            queries.append(quoted)
         diagnostics["rewritten_query_used"] = bool(rewritten)
         diagnostics["armenian_query_used"] = bool(armenian)
         diagnostics["legal_wording_used"] = bool(terms)
+        diagnostics["quoted_span_used"] = bool(quoted)
 
         refs: tuple[PrecedentRef, ...] = ()
         missing: tuple[PrecedentRef, ...] = ()
         named: list[RankedPassage] = []
+        named_versions: list[UUID] = []
+        act_versions: list[UUID] = []
+        act_docs: list[UUID] = []
         if self.settings.named_precedents:
             refs = named_precedents(armenian or question)
         if refs:
@@ -574,14 +589,86 @@ class HaystackRagEngine:
             if wanted:
                 out = self._search(scope.narrowed_to(wanted), profile, queries, [], {})
                 named = out["rerank"]["passages"]
+                named_versions = list(dict.fromkeys(rp.passage.document_version_id for rp in named))
             diagnostics["named_precedents"] = {"asked": len(refs), "found": len(wanted), "missing": len(missing)}
         if missing and not named:
             return Retrieved([], (), refs, missing, diagnostics)
 
+        if self.settings.named_acts:
+            acts = named_acts(armenian or question)
+            if acts:
+                with self.uow() as uow:
+                    openings = uow.chunks.document_openings(scope)
+                for act in acts:
+                    hits = [
+                        (doc_id, title, opening)
+                        for doc_id, title, opening in openings
+                        if "նախադեպ" not in title.lower() and opening_matches_act(act, title, opening)
+                    ]
+                    if act.year:
+                        dated = [
+                            hit
+                            for hit in hits
+                            if str(act.year) in f"{hit[1]} {hit[2]}"
+                        ]
+                        if dated:
+                            hits = dated
+                    act_docs.extend(disambiguate_acts(act, hits))
+                act_docs = list(dict.fromkeys(act_docs))
+                diagnostics["named_acts"] = {"asked": len(acts), "found": len(act_docs)}
+                if act_docs:
+                    out = self._search(scope.narrowed_to(act_docs), profile, queries, [], {})
+                    named = [*named, *out["rerank"]["passages"]]
+                    act_versions = list(
+                        dict.fromkeys(rp.passage.document_version_id for rp in out["rerank"]["passages"])
+                    )
+
         out = self._search(scope, profile, queries, named, diagnostics)
         diagnostics["dense_hits"] = len(out["dense"]["hits"])
         diagnostics["lexical_hits"] = len(out["lexical"]["hits"])
-        return Retrieved(out["expand"]["evidence"], tuple(out["rerank"]["degraded"]), refs, missing, diagnostics)
+        evidence = out["expand"]["evidence"]
+        # One named case: keep its title and its ruling. A year alone can match several cases;
+        # adding every opening and closing then crowds the answering passage out of the prompt.
+        if len(named_versions) == 1:
+            with self.uow() as uow:
+                ends = uow.chunks.document_ends(scope, named_versions[0])
+            evidence = self._evidence_with_ends(evidence, ends)
+            diagnostics["named_ends"] = len(ends)
+        # A regulation title can run past the first chunk. Keep the opening when the question asks for it.
+        if len(act_versions) == 1 and "վերնագր" in question:
+            with self.uow() as uow:
+                prefix = uow.chunks.load_neighbors(scope, act_versions[0], [0, 1, 2])
+            evidence = self._evidence_with_ends(evidence, prefix)
+            diagnostics["named_act_opening"] = len(prefix)
+        # Fusion can bury the one chunk that contains a pasted clause. Pin that lexical hit.
+        if quoted:
+            pin_scope = scope.narrowed_to(act_docs) if act_docs else scope
+            hits = self.lexical.search(pin_scope, quoted, 2)
+            if hits:
+                with self.uow() as uow:
+                    loaded = {
+                        p.chunk_id: p
+                        for p in uow.chunks.load_authorized_passages(pin_scope, [h.chunk_id for h in hits])
+                    }
+                pinned = [loaded[h.chunk_id] for h in hits if h.chunk_id in loaded]
+                if pinned and not evidence:
+                    evidence = build_evidence([EvidenceGroup((p,), 0) for p in pinned])
+                else:
+                    evidence = self._evidence_with_ends(evidence, pinned)
+                diagnostics["quoted_pins"] = len(pinned)
+        return Retrieved(evidence, tuple(out["rerank"]["degraded"]), refs, missing, diagnostics)
+
+    def _evidence_with_ends(self, evidence: list[Evidence], ends: Sequence[Passage]) -> list[Evidence]:
+        """Insert missing first/last chunks of a named case just after the first source."""
+        if not evidence or not ends:
+            return evidence
+        present = {cid for ev in evidence for cid in ev.chunk_ids}
+        extra = [p for p in ends if p.chunk_id not in present]
+        if not extra:
+            return evidence
+        added = build_evidence([EvidenceGroup((p,), 0) for p in extra])
+        # Keep every previously selected source. Packing drops what does not fit the token budget.
+        return [evidence[0], *added, *evidence[1:]]
 
     # ------------------------------------------------------------------ answer
     def answer(self, request: RagRequest, principal: Principal, progress: ProgressCallback) -> Answer:

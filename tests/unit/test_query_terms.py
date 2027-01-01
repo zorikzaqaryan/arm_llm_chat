@@ -5,12 +5,17 @@ import uuid
 import pytest
 
 from application.query_terms import (
+    ActRef,
     PrecedentRef,
+    disambiguate_acts,
     foreign_precedents,
     legal_wording,
     missing_precedents,
+    named_acts,
     named_precedents,
     needs_armenian_query,
+    opening_matches_act,
+    quoted_span,
     title_precedent,
 )
 from domain.models import Evidence
@@ -40,9 +45,23 @@ def cited(title: str) -> Evidence:
         ("2025-ի թիվ 3 և 4 գործերի համեմատությամբ", [(2025, 3), (2025, 4)]),
         ("Ինչո՞ւ 2023-ի թիվ 2 և 2024-ի թիվ 10 գործերով տարբեր եզրակացություններ եղան", [(2023, 2), (2024, 10)]),
         ("2025 թ. ԿԱՍԿՈ-ի գործով ինչքա՞ն վճարեցին", [(2025, None)]),
+        ("Համեմատիր 2023 և 2024 թվականների երկու հակադիր դեպքերը", [(2023, None), (2024, None)]),
+        ("2023-ի զեղծարարության գործում ինչո՞ւ", [(2023, None)]),
         ("2025 թ. հունվարի 5-ին վթար եղավ, իմ գործով ի՞նչ անեմ", []),
         ("2017 թվականին գործող կարգով տոկոսը", []),
         ("2008 թ. թիվ 5 որոշումը", []),
+        ("19.01.2021 թ. թիվ 2-Ն որոշում — Այն դեպքում, երբ հարաբերակցությունը գերազանցում է", []),
+        ("20.07.2018 թ. թիվ 118-Ն որոշում — Ի՞նչ է ասվում այս դեպքի մասին", []),
+        (
+            "21.02.2020 թ. թիվ 21-Ն որոշում — Ի՞նչ է ասվում այս դեպքի մասին՝ "
+            "«պլանավորման գործընթացի արդյունավետությունը և անհրաժեշտության դեպքում»",
+            [],
+        ),
+        (
+            "28.07.2009 թ. թիվ 229-Ն որոշում — Ի՞նչ պայման է նշվում՝ "
+            "«սույն կետի դրույթները գործում են»",
+            [],
+        ),
     ],
 )
 def test_named_precedents(question, refs):
@@ -79,6 +98,53 @@ def test_legal_wording():
     assert legal_wording("վարկառուն և վարկային պայմանագիրը") == "կրեդիտառուն եվ կրեդիտային պայմանագիրը"
     assert legal_wording("վարկային պատմությունս ուր է") is None
     assert legal_wording("Ավանդ ունեմ") is None
+
+
+def test_named_acts_reads_decision_and_law_numbers():
+    assert named_acts("20.07.2018 թ. թիվ 118-Ն որոշում — Ո՞ր ամսաթիվն է") == (
+        ActRef("decision", "118-ն", 2018, "20.07.2018"),
+    )
+    assert named_acts("16.08.2005 թ. N 422-Ն որոշում") == (ActRef("decision", "422-ն", 2005, "16.08.2005"),)
+    assert named_acts("31.05.2001 թ. թիվ 146 որոշում") == (ActRef("decision", "146", 2001, "31.05.2001"),)
+    assert named_acts("ԿԲ նախագահի 19.06.2023 թ. թիվ 1/302 Լ որոշում") == (
+        ActRef("decision", "1/302", 2023, "19.06.2023"),
+    )
+    assert named_acts("17.06.2008 թ. ՀՕ-124-Ն օրենք — Ի՞նչ է կարգավորում") == (
+        ActRef("law", "հօ-124-ն", 2008, "17.06.2008"),
+    )
+    assert named_acts("2015 թ. թիվ 16 նախադեպ — Ի՞նչ է խնդրվել") == ()
+    assert named_acts("Սպառողական վարկի ժամկետը") == ()
+
+
+def test_opening_matches_act_uses_the_number_in_the_opening_chunk():
+    act = ActRef("decision", "118-ն", 2018, "20.07.2018")
+    assert opening_matches_act(act, "Կանոնակարգեր — որոշում.pdf", "20.07.2018 թ. թիվ 118-Ն որոշում")
+    assert not opening_matches_act(act, "Կանոնակարգեր — որոշում.pdf", "թիվ 119-Ն որոշում")
+    law = ActRef("law", "հօ-124-ն", 2008, None)
+    assert opening_matches_act(law, "Օրենքներ — օրենք.pdf", "ՀՕ-124-Ն")
+    bare = ActRef("decision", "146", 2001, None)
+    assert opening_matches_act(bare, "որոշում.pdf", "թիվ 146 որոշում")
+    assert not opening_matches_act(bare, "որոշում.pdf", "թիվ 1460 որոշում")
+
+
+def test_disambiguate_acts_prefers_the_date_in_the_question():
+    a, b = uuid.uuid4(), uuid.uuid4()
+    act = ActRef("decision", "39-ն", 2021, "30.03.2021")
+    matches = [
+        (a, "a.pdf", "30.03.2021 թիվ 39-Ն"),
+        (b, "b.pdf", "09.02.2007 թիվ 39-Ն"),
+    ]
+    assert disambiguate_acts(act, matches) == [a]
+
+
+def test_quoted_span_drops_the_blank_and_keeps_the_clause():
+    question = (
+        "21.02.2020 թ. թիվ 21-Ն որոշում — Ի՞նչ է ասվում՝ "
+        "«Գործադիր մարմինը և խորհուրդը պարբերաբար պետք է քննարկեն […] գործընթացը…»։"
+    )
+    assert quoted_span(question) == "Գործադիր մարմինը և խորհուրդը պարբերաբար պետք է քննարկեն գործընթացը"
+    assert quoted_span("Սպառողական վարկի ժամկետը") is None
+    assert quoted_span("Ի՞նչ է ասվում՝ «կարճ»։") is None
 
 
 def test_needs_armenian_query():

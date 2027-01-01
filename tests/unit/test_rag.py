@@ -19,6 +19,7 @@ from application.rag import (
     prefer_named,
     rrf_fuse,
     select_evidence,
+    with_document_ends,
 )
 from domain.models import AnswerStatus, Evidence, Passage, RankedPassage, SearchHit
 from tests.fakes import FakeCounter
@@ -224,6 +225,16 @@ def test_prefer_named_puts_the_named_case_first_and_keeps_room_for_others():
     general = [named[0], *(RankedPassage(passage(), 0.5, i) for i in range(2, 6))]
     out = prefer_named(named, general, target=6, maximum=8)
     assert out == [*named[:6], *general[1:3]]
+
+
+def test_document_ends_are_kept_and_other_documents_are_dropped_first():
+    doc, ver = uuid.uuid4(), uuid.uuid4()
+    chunks = [passage(doc, ver, ordinal=i) for i in range(6)]
+    other = passage()
+    selected = [RankedPassage(p, 1.0, i) for i, p in enumerate([chunks[2], chunks[3], other], 1)]
+    out = [rp.passage for rp in with_document_ends(selected, [chunks[0], chunks[5]], maximum=4)]
+    assert out[0] == chunks[2] and chunks[0] in out and chunks[5] in out
+    assert other not in out
 
 
 def test_complete_document_adds_the_rest_of_a_small_best_document():

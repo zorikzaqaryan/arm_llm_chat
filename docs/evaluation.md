@@ -6,17 +6,33 @@
 `lookup` (2,800 fact questions) and `lookup_sample` (120 of them). Evidence is keyed by file SHA-256, so it
 survives a re-import. Report the two suites separately. The answers have no legal sign-off.
 
+Answer quality is `scenarios` plus held-out `fresh_client`, Armenian letters only. `fresh_client` has 61
+reviewed Armenian items after the P2 coverage add. `lookup`, `tune_lookup`, `lookup_sample` and
+`fresh_lookup` measure search. A paid lookup e2e run is optional and must be labeled extractive lookup;
+never average it with scenarios. Continuation items are dropped from scored and tuned lookup runs.
+`lookup_500.jsonl` is a diagnostic subset of `lookup` (overlaps `tune_lookup` by 102 ids).
+The live corpus is 281 published documents and 10,535 chunks. Quarantine is empty: the last three
+lookup quotes were rewritten to the indexed table rows. Headline Armenian scores on local
+`qwen3.6:27b`, measured before the later lookup fixes, are 0.869 on 65 scenarios (0 critical) and
+0.672 on 61 `fresh_client` items (9 critical). A 2027-01-01 extractive lookup run of 100 new random
+Armenian questions scored 0.895, with 1 critical error. That lookup run is a search diagnostic, not
+the headline answer-quality score.
+
 ```bash
 D=evaluation/datasets/fsm_kit_v1; R=evaluation/results/local
 ./scripts/eval-qa.sh kit --mode retrieval --dataset $D/lookup.jsonl --out $R/retrieval.json      # search only, no LLM
 ./scripts/eval-qa.sh kit --mode oracle --dataset $D/scenarios.jsonl --generator-model qwen/<m> --out $R/o.json
-./scripts/eval-qa.sh kit --mode e2e --dataset $D/scenarios.jsonl --generator-model qwen/<m> --concurrency 8 --out $R/e.json
+EVAL_LOCAL_GENERATOR=1 ./scripts/eval-qa.sh kit --mode e2e --dataset $D/scenarios.jsonl --concurrency 1 --out $R/e.json
 EVAL_LIVE_CODE=1 ./scripts/eval-qa.sh kit-ablation --out evaluation/results/local/step1/ablation.json # search settings, working tree
 ./scripts/eval-qa.sh kit-fusion --help                                                          # fusion weights
 .venv/bin/python -m evaluation.kit_compare --baseline qwen/qwen3.5-35b-a3b $R/a.json $R/b.json    # significance
 ```
 
 - `oracle` gives the model the right text (model quality only), `e2e` is the real chat.
+- Current generator for tests: local Ollama `qwen3.6:27b` (`EVAL_LOCAL_GENERATOR=1`). Do not switch the live chat back to Ayb.
+- Headline scores use `--language hy` (the default). `--language all` keeps Latin-letter and Russian rows as diagnostics.
+- Quarantined ids in `quarantine.jsonl` are skipped unless `--include-quarantine`. Validate first with `python -m evaluation.kit_validate`.
+- Before a scored run, drop items whose gold document is not published, or whose expected answer is not in that document.
 - `--resume` retries failed rows; `--rejudge <rows.jsonl> --judge-model <m>` grades stored answers again. Try a new
   judge on 5 answers and read `cost_usd` first: one cost about $9 for 203 usable grades.
 - `.rows.jsonl` files hold document excerpts: keep them in `evaluation/results/local/`.

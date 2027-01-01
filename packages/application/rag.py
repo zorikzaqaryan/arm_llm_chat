@@ -204,6 +204,51 @@ def prefer_named(
     return selected
 
 
+def with_document_ends(
+    selected: Sequence[RankedPassage],
+    ends: Sequence[Passage],
+    *,
+    maximum: int,
+) -> list[RankedPassage]:
+    """Keep the first and last chunk of a named document. Conclusions and titles sit there, and the
+    top-ranked passages of a long case often skip them. Extra passages from other documents are dropped
+    first so the prompt stays within ``maximum``."""
+    if not selected or not ends:
+        return list(selected)
+    seen = {rp.passage.chunk_id for rp in selected}
+    last = selected[-1]
+    extra = [
+        RankedPassage(p, last.score, last.fused_rank + i)
+        for i, p in enumerate((p for p in ends if p.chunk_id not in seen), 1)
+    ]
+    if not extra:
+        return list(selected)
+    # Ends go just after the first hit, so packing drops later extras before the title or the ruling.
+    merged = [selected[0], *extra, *selected[1:]]
+    if len(merged) <= maximum:
+        return merged
+    keep_ids = {rp.passage.chunk_id for rp in extra} | {selected[0].passage.chunk_id}
+    named_versions = {p.document_version_id for p in ends}
+    trimmed: list[RankedPassage] = []
+    for rp in merged:
+        if len(trimmed) >= maximum and rp.passage.chunk_id not in keep_ids:
+            continue
+        trimmed.append(rp)
+    if len(trimmed) <= maximum:
+        return trimmed
+    # Still over: drop trailing passages that are not the named document's ends.
+    out: list[RankedPassage] = []
+    for rp in trimmed:
+        if len(out) >= maximum and not (
+            rp.passage.chunk_id in keep_ids or rp.passage.document_version_id in named_versions
+        ):
+            continue
+        if len(out) >= maximum:
+            break
+        out.append(rp)
+    return out[:maximum]
+
+
 def complete_document(
     selected: Sequence[RankedPassage],
     load_ordinals: Callable[[UUID, Sequence[int]], Sequence[Passage]],

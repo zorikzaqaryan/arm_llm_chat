@@ -66,7 +66,9 @@ def test_chunks_do_not_cross_sections_and_keep_section_path():
     assert [d.section_path for d in drafts] == [("Հոդված 1",), ("Հոդված 2",)]
     assert drafts[0].parent_key != drafts[1].parent_key
     assert "Օրենք" in drafts[0].retrieval_text and "Հոդված 1" in drafts[0].retrieval_text
-    assert "Օրենք" not in drafts[0].raw_text  # header is retrieval context, not source text
+    assert "Օրենք" not in drafts[0].raw_text  # document title is retrieval context, not source text
+    assert drafts[0].raw_text.startswith("Հոդված 1")
+    assert "Հոդված 2" in drafts[1].raw_text
 
 
 def test_overlap_is_sentence_level_and_recorded():

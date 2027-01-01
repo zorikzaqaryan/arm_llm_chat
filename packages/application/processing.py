@@ -10,8 +10,8 @@ import hashlib
 import json
 from dataclasses import asdict, dataclass
 
-CHUNKER_VERSION = "armchunk-1"
-EXTRACTOR_VERSION = "extract-1"
+CHUNKER_VERSION = "armchunk-2"
+EXTRACTOR_VERSION = "extract-2"
 
 
 @dataclass(frozen=True, slots=True)

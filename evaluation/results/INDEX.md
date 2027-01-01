@@ -7,6 +7,9 @@ chat. Never average the two datasets. Comparisons with significance tests: `kit_
 
 | Report | Generator | Dataset | Mode | Items | Score | Correct | Grounded | Critical | p50 s | USD/1000 | Date |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| `kit_e2e-fresh-client-hy-p2-qwen3_6-27b.json` | qwen3.6:27b | fresh_client.jsonl | e2e | 61 | 0.672 | 0.508 | 0.475 | 9 | 70.960 | – | 2027-01-01 |
+| `kit_e2e-lookup-misses-14-final-qwen3_6-27b.json` | qwen3.6:27b | lookup_misses_14.jsonl | e2e | 14 | 0.714 | 0.643 | 0.643 | 0 | 73.000 | – | 2027-01-01 |
+| `kit_e2e-lookup-random-100-p2-qwen3_6-27b.json` | qwen3.6:27b | lookup_random_100_p2.jsonl | e2e | 100 | 0.895 | 0.860 | 0.850 | 1 | 58.410 | – | 2027-01-01 |
 | `kit_e2e-lookup-qwen4-max.json` | qwen4-max | lookup_sample.jsonl | e2e | 120 | 0.879 | 0.867 | 0.867 | 0 | 6.180 | 13.700 | 2026-12-30 |
 | `kit_e2e-lookup-qwen3_8-flash.json` | qwen3.8-flash | lookup_sample.jsonl | e2e | 120 | 0.838 | 0.808 | 0.800 | 2 | 4.460 | 1.340 | 2026-12-30 |
 | `kit_e2e-lookup-qwen3_6-27b.json` | qwen3.6-27b | lookup_sample.jsonl | e2e | 120 | 0.800 | 0.767 | 0.758 | 2 | 3.330 | 4.540 | 2026-12-30 |
@@ -16,6 +19,7 @@ chat. Never average the two datasets. Comparisons with significance tests: `kit_
 | `kit_e2e-lookup-qwen3_5-27b.json` | qwen3.5-27b | lookup_sample.jsonl | e2e | 120 | 0.758 | 0.742 | 0.742 | 1 | 7.240 | 3.270 | 2026-12-30 |
 | `kit_e2e-lookup-qwen3_5-35b-a3b.json` | qwen3.5-35b-a3b | lookup_sample.jsonl | e2e | 120 | 0.713 | 0.708 | 0.683 | 1 | 2.650 | 1.400 | 2026-12-30 |
 | `kit_e2e-lookup-qwen3_5-9b.json` | qwen3.5-9b | lookup_sample.jsonl | e2e | 120 | 0.654 | 0.583 | 0.542 | 17 | 6.240 | 0.740 | 2026-12-30 |
+| `kit_e2e-scenarios-hy-p2-qwen3_6-27b.json` | qwen3.6:27b | scenarios.jsonl | e2e | 65 | 0.869 | 0.800 | 0.800 | 0 | 67.430 | – | 2027-01-01 |
 | `kit_e2e-qwen4-max.json` | qwen4-max | scenarios.jsonl | e2e | 72 | 0.778 | 0.708 | 0.694 | 1 | 8.800 | 14.860 | 2026-12-30 |
 | `kit_e2e-qwen3_5-27b.json` | qwen3.5-27b | scenarios.jsonl | e2e | 72 | 0.694 | 0.653 | 0.611 | 2 | 9.160 | 3.620 | 2026-12-30 |
 | `kit_e2e-qwen4-35b-a3b.json` | qwen4-35b-a3b | scenarios.jsonl | e2e | 72 | 0.694 | 0.611 | 0.569 | 4 | 3.350 | 0.680 | 2026-12-30 |

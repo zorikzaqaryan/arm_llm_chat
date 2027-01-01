@@ -45,6 +45,7 @@ from domain.models import Answer, AnswerStatus, Evidence
 from domain.ports import RagRequest
 from domain.text import armenian_ratio
 from evaluation.kit import PROMPT_COVERAGE, KitItem, coverage, is_hit, load_items
+from evaluation.kit_validate import load_quarantine, scored_items
 from evaluation.qa_common import DEFAULT_EVAL_MODEL, EvalLLM, EvalLLMError, make_eval_llm, percentile, rate
 from evaluation.qa_evaluate import Context, _cost, _prices
 from evaluation.runner import _environment
@@ -418,6 +419,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--concurrency", type=int, default=4)
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--include-quarantine", action="store_true", help="score quarantined ids too; the report marks them")
+    p.add_argument(
+        "--language",
+        choices=["hy", "all"],
+        default="hy",
+        help="headline language; all keeps Latin and Russian",
+    )
     args = p.parse_args(argv)
     configure_logging("WARNING")
     if args.generator_model:
@@ -427,6 +435,21 @@ def main(argv: list[str] | None = None) -> int:
     items = load_items(dataset)
     if args.mode == "oracle":
         items = [i for i in items if i.evidence]
+    quarantined = load_quarantine(dataset)
+    before = len(items)
+    skipped = [] if args.include_quarantine else [i.id for i in items if i.id in quarantined]
+    items = scored_items(
+        items,
+        language=args.language,
+        quarantined=quarantined,
+        include_quarantine=args.include_quarantine,
+        skip_continuation=any(item.suite == "lookup" for item in items),
+    )
+    if len(items) != before:
+        print(
+            f"scoring {len(items)} of {before} items (language={args.language}, skipped quarantine {len(skipped)})",
+            file=sys.stderr,
+        )
     items = items[: args.limit or None]
     use_judge = args.mode != "retrieval" and not args.no_judge
     judge = make_eval_llm(get_settings(), args.judge_model, "EVAL_JUDGE_MODEL") if use_judge else None
@@ -493,6 +516,9 @@ def main(argv: list[str] | None = None) -> int:
             else None,
         },
         "environment": _environment(ctx.container(), dataset),
+        "skipped_quarantine": skipped,
+        "include_quarantine": args.include_quarantine,
+        "language": args.language,
         "summary": summary,
         "items": [
             {**r, "citations": [{k: v for k, v in c.items() if k != "text"} for c in r.get("citations", [])]}

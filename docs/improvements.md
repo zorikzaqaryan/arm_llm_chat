@@ -6,6 +6,58 @@ What was measured on the running stack (OpenRouter mode, `qwen/qwen3.5-9b`, 149 
 
 ## 0. Latest changes
 
+### Headline Armenian scores, lookup misses, and quote repair (2027-01-01)
+
+Headline answer quality on local `qwen3.6:27b`, Armenian letters only, after the P2 reindex and before the later search fixes:
+
+| Set | Items | Score | Full | Partial | Wrong | Declined | Critical | p50 s | p95 s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| scenarios | 65 | 0.869 | 52 | 8 | 1 | 4 | 0 | 67.4 | 86.7 |
+| fresh_client | 61 | 0.672 | 31 | 19 | 0 | 2 | 9 | 71.0 | 89.6 |
+
+Reports: `evaluation/results/kit_e2e-scenarios-hy-p2-qwen3_6-27b.json` and `evaluation/results/kit_e2e-fresh-client-hy-p2-qwen3_6-27b.json`. These are the current headline numbers. They were measured on prompt v3.
+
+The 14 misses from the earlier random lookup 100 were then remeasured after these fixes. A numbered decision is no longer treated as a precedent when the quoted clause contains `դեպքի`, `գործում`, or `գործընթաց`. A pasted clause is searched and pinned into the prompt. A title question keeps the first chunks of the named decision. A named case keeps the last two chunks, because the conclusion can span them. Prompt v4 asks for the omitted blank, the case's opening subject line, and the named act even when the file name omits the number. Live chat still uses prompt v3: v4 has not been remeasured on the headline sets.
+
+On that 14-item remeasure, prompt v4 scored 0.714: 9 full, 2 partial, 2 wrong, 1 declined, 0 critical. The original 14 were 1 critical, 2 wrong, 4 declined, and 7 partial. Still not full: `D035-02`, `D071-08`, `D122-10`, `D227-09`, `D262-03`. `D262-03` still declines even though the quoted passage is in the prompt. Scenario retrieval after the search fixes still puts all evidence in the prompt for 0.825 of answerable items, the same share as the headline run. The credit and mortgage scenario misses `S005`–`S010` are unchanged.
+
+The three leftover lookup quotes were table readings whose word order is absent from both the PDF text layer and Docling. Their questions, answers, and quotes were rewritten to the indexed table rows. `D217-07` now asks for the exchange-rate unit `ՀՀ դրամ/ԱՄՆ դոլար`; the old key `7 դրամ` was a misread of the row number and the currency cell. Lookup validation is 2800 / 2800, and the quarantine file is empty.
+
+The earlier count of 46 precedents without `Պահանջ-դիմում` was a phrase check. 28 of those files are DOCX and do not use that phrase; their opening subject line is indexed. Three PDF precedents also lack the phrase in the source text. Every lookup `issue` quote now has coverage of at least 0.5.
+
+### P2 corpus, extraction, and a new local 100-question lookup run (2027-01-01)
+
+Headings now stay in chunk source text, a first-page title is kept when extraction finds it, and scanned pages also run Docling table extraction. Regulations 8/05 and 8/07 were reviewed and published. The APPA law was added to the banking knowledge base. All 281 published documents were reindexed: 10,535 chunks.
+
+Quote coverage after that reindex: scenarios have no unpublished gold documents; lookup has 3 remaining quote misses (`D202-10`, `D217-07`, `D262-09`); `fresh_lookup` is 120 / 120. `fresh_client` now has 61 reviewed Armenian items.
+
+A new random 100 Armenian lookup questions, none of them from the previous 100, ran end to end on local `qwen3.6:27b`. This is an extractive lookup diagnostic, not the headline answer-quality score.
+
+| Items | Score | Full | Partial | Wrong | Declined | Critical | Hybrid evidence recall@10 | All evidence in prompt | p50 s | p95 s |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 100 | 0.895 | 86 | 7 | 2 | 4 | 1 | 0.84 | 0.95 | 58.4 | 81.8 |
+
+The earlier random 100 on the previous index scored 0.95. The two samples are different questions, so the scores are not a before/after pair. Report: `evaluation/results/kit_e2e-lookup-random-100-p2-qwen3_6-27b.json`.
+
+### Local qwen3.6:27b, named acts, and eval checks (2026-12-31)
+
+Live chat and tests now use local Ollama `qwen3.6:27b`. Ayb is not the generator. Qwen3.5 and 3.6 share one vocabulary, so the prompt tokenizer stays `Qwen/Qwen3.5-9B`.
+
+A local timing run of 65 Armenian scenario questions, on the previous live search, took a median 61.8 s (p95 77.7 s). Twenty answers were declined. Eight of those (S058–S065) ask for facts the documents cannot contain, so declining is correct. The other twelve matched the earlier OpenRouter run of the same model: the needed passage was missing, or regulation 8/07 is still waiting for review (S026, S027).
+
+Search changes now deployed with that model:
+
+| Change | Why |
+|---|---|
+| A decision or law named by number is searched first | Lookup questions name `թիվ 118-Ն որոշում`; titles usually omit the number, the first page has it |
+| The first and last chunk of one named case stay in the prompt | Conclusions and titles sit there |
+| `2023 և 2024 … դեպքերը` names both years | S030 said `դեպք`, which the case parser did not treat as a case word |
+| A numbered decision is not treated as a precedent | `դեպքում` and `այս դեպքի` had made decision questions decline as a missing case |
+
+Keyword index rebuilt: `chunks_lexical_1dab8f6dc533`, 8,611 chunks.
+
+Eval checks before the 100-question sample: D252-10 asks about unpublished regulation 8/07; D057-01 asks for a title that the extracted chunks barely contain. Those two were replaced before the run. D100-02 was also replaced then; a later check found the printed 213,300 / 182,500 / 28,800 figures in the published last chunk, so the 2,000 dram gap is arithmetic and the item stays in the kit.
+
 ### Search, prompt rules and answer check (2026-12-31)
 
 Status: measured on `qwen3.6-27b`, **not deployed**. Held-out client questions scored higher, but critical

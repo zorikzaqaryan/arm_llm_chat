@@ -114,6 +114,9 @@ class ArmenianChunker:
                 flush()
                 current = _Section(path=path or (text,), key=_section_key(len(sections), path or (text,)))
                 sections.append(current)
+                # Keep the heading in source text so cover lines and article titles stay searchable.
+                page = [block.page] if block.page is not None else []
+                current.units.append(_Unit(text, page, [block.anchor]))
                 continue
             if current is None or path != current.path:
                 flush()

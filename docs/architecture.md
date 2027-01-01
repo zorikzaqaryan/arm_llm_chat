@@ -67,7 +67,8 @@ cases against those ports only. Vendor SDKs are imported only in `packages/adapt
    **PostgreSQL re-check of every candidate** (ACL, active published version, processing revision,
    tombstones) before any text is loaded → optional rerank → selection with per-document cap →
    same-section neighbour expansion. Underfilled results retry with 80 then 160 candidates; never
-   without filters.
+   without filters. A pasted clause is also searched and pinned, and a numbered decision is not
+   treated as a precedent.
 7. Generation pipeline: exact token budget with the generator's own template
    (`context − output − safety`), evidence reduced at block boundaries if needed, JSON-schema output
    whose `source_ids` enum is the supplied markers, Pydantic validation and allowlist, one repair,
@@ -90,7 +91,9 @@ vectors, keyword points and blobs, and purges expired tombstones.
 PDF pages are routed individually: pdfium inspects the text layer (density, replacement
 characters, legacy-font mojibake, character plausibility, ink coverage); usable pages go through
 Docling (layout, headings, tables; OCR off) with a pdfium fallback, unusable pages through
-Tesseract `hye` at 300 DPI (pixel-capped). One route per page, merged in page order. Low OCR
+Tesseract `hye` at 300 DPI (pixel-capped). Scanned pages also run Docling table extraction so
+rating grids keep their cells. A first-page running header is kept when it carries a document
+title. Headings stay in chunk source text. One route per page, merged in page order. Low OCR
 confidence marks the version `needs_review`; nothing is published until a manager acknowledges.
 
 ## Decisions and deviations from the specification

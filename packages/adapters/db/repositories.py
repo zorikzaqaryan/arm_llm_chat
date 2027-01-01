@@ -845,6 +845,59 @@ class ChunkRepo(_Repo):
         rows = self.c.execute(text(_PASSAGE_SQL + first_chunk + extra + " ORDER BY d.display_name"), params)
         return [(r.document_id, r.display_name) for r in rows]
 
+    def document_openings(self, scope: AuthorizedScope) -> list[tuple[UUID, str, str]]:
+        """Readable published documents: id, title, and first-page text. Decision numbers sit on page 1,
+        often above the first chunk."""
+        if scope.is_empty:
+            return []
+        params: dict[str, Any] = {
+            "ws": scope.workspace_id,
+            "kbs": [str(k) for k in scope.knowledge_base_ids],
+            "docs": None if scope.document_ids is None else [str(d) for d in scope.document_ids],
+        }
+        rows = self.c.execute(
+            text(
+                "SELECT d.id, d.display_name, p.text "
+                "FROM documents d "
+                "JOIN document_versions v ON v.id = d.current_version_id AND v.workspace_id = d.workspace_id "
+                "JOIN document_pages p ON p.version_id = v.id AND p.page_number = 1 "
+                "JOIN knowledge_bases k ON k.id = d.knowledge_base_id AND k.workspace_id = d.workspace_id "
+                "WHERE d.workspace_id = :ws AND d.knowledge_base_id = ANY(CAST(:kbs AS uuid[])) "
+                "AND d.deleted_at IS NULL AND v.index_status = 'published' AND k.status = 'active' "
+                "AND (CAST(:docs AS uuid[]) IS NULL OR d.id = ANY(CAST(:docs AS uuid[]))) "
+                "ORDER BY d.display_name"
+            ),
+            params,
+        )
+        return [(r.id, r.display_name, r.text) for r in rows]
+
+    def document_ends(self, scope: AuthorizedScope, version_id: UUID) -> list[Passage]:
+        """First chunk and the last two authorized chunks of one version.
+
+        A case conclusion often spans the final two chunks, so the last chunk alone can miss it.
+        Empty when the version is outside the scope.
+        """
+        if scope.is_empty:
+            return []
+        extra, params = _scope_params(scope)
+        params["ver"] = version_id
+        first = self.c.execute(
+            text(_PASSAGE_SQL + " AND c.version_id = :ver" + extra + " ORDER BY c.ordinal ASC LIMIT 1"),
+            params,
+        )
+        last = self.c.execute(
+            text(_PASSAGE_SQL + " AND c.version_id = :ver" + extra + " ORDER BY c.ordinal DESC LIMIT 2"),
+            params,
+        )
+        ends: list[Passage] = []
+        seen: set[UUID] = set()
+        for row in (*first, *reversed(list(last))):
+            passage = _passage(row)
+            if passage.chunk_id not in seen:
+                seen.add(passage.chunk_id)
+                ends.append(passage)
+        return ends
+
     def load_message_excerpts(self, chunk_ids: Sequence[UUID]) -> dict[UUID, ChunkRecord]:
         if not chunk_ids:
             return {}

@@ -1,8 +1,9 @@
 # Architecture diagrams
 
 Companion to [architecture.md](architecture.md) (decisions and invariants). These diagrams describe the
-code as of 2026-12-06 and the stack as it runs in OpenRouter mode (`./scripts/up-openrouter.sh`).
-Latencies quoted are measured on this deployment (M1 Max, Docker Desktop), not targets.
+code as of 2026-12-06. The current Mac stack uses native Ollama `qwen3.6:27b` (`./scripts/up-mac.sh`);
+OpenRouter remains an optional hosted mode. Latencies quoted in later sections include older OpenRouter
+runs; live 2027-01-02 chat is dominated by local 27B generation (~84 s p50), not by search.
 
 **Downloadable PNG/SVG flows** (ingest + hybrid chat): [diagrams/](diagrams/).
 
@@ -27,8 +28,8 @@ flowchart LR
     subgraph host["Single host (Docker Compose)"]
         app["Armenian Document Chat<br/>UI + API + workers + stores"]
     end
-    openrouter[("OpenRouter<br/>qwen/qwen3.5-9b generator")]
-    ollama[("Local Ollama<br/>armenian-chat-v1 (default mode)")]
+    openrouter[("OpenRouter<br/>optional hosted generator")]
+    ollama[("Local Ollama<br/>qwen3.6:27b on the current Mac stack")]
     hf[("Hugging Face / Ollama registry<br/>model download, setup only")]
 
     manager -- "browser, 127.0.0.1:8501" --> app
@@ -117,7 +118,8 @@ flowchart LR
 
 ## 4. Chat request: sequence and measured latency
 
-Measured on the last OpenRouter run (`chat_runs.details.timings`): total 5.1 s, of which the LLM call is 4.6 s (90%).
+Older OpenRouter measurement (`chat_runs.details.timings`): total 5.1 s, of which the LLM call is 4.6 s (90%).
+On 2027-01-02 with local `qwen3.6:27b`, LLM generate p50 is ~84 s and retrieval stays in tens of milliseconds.
 
 ```mermaid
 sequenceDiagram

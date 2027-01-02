@@ -39,24 +39,24 @@ Harness usage stays in [docs/evaluation.md](../docs/evaluation.md). Measured pro
 - PostgreSQL is the source of truth. Unpublished documents are invisible to chat, so items that need
   them are corpus-blocked, not model failures.
 
-## Audit snapshot (2026-12-31)
+## Audit snapshot (2026-12-31, refreshed 2027-01-02)
 
 ### Live corpus vs `pdf_examples`
 
 | Fact | Value |
 |---|---|
-| Files under `pdf_examples/` | 294 = 293 in `FSM-docs/` + 1 stray PDF at `pdf_examples/` root |
-| `FSM-docs` mix | 197 precedents, 83 banking, 13 business-practice; 265 PDF, 28 DOCX |
+| Files under `pdf_examples/` | 294 in `FSM-docs/` after the ԱՊՊԱ law copy, plus the original stray PDF at `pdf_examples/` root |
+| `FSM-docs` mix | 197 precedents, 84 banking files after the ԱՊՊԱ law, 13 business-practice; 28 DOCX |
 | Imported documents | 287 current rows: 281 published + 6 same-text duplicates with no current version |
 | Published / pending review / same-text duplicate | 281 / 0 unpublished current versions / 6 |
 | Pending | None unpublished. 8/05 and 8/07 are published and still carry 8 review pages from the earlier OCR pass. |
-| Active knowledge bases | `Բանկային գործունեություն`, `Գործարար Սովորույթներ`, `Նախադեպեր` |
+| Active knowledge bases | `Բանկային գործունեություն` (78 published), `Գործարար Սովորույթներ` (13), `Նախադեպեր` (190) |
 | Archived knowledge bases still named in old evals | `FSM-docs`, `Օրենքներ` |
-| Stray root PDF | `aRWYQ7pReVYa4ac__ՀՀՕՐԵՆՔԸԱՎՏՈՏՐԱՆՍՊՈՐՏԱՅԻՆ…ԱՊԱՀՈՎԱԳՐՈՒԹՅԱՆՄԱՍԻՆ.pdf` (APPA law). Byte-identical to nothing in `FSM-docs`. Not indexed. |
-| Scan with almost no table text | `վարկանիշային կազմակերպություններ.pdf` (kit `D271`): 3 chunks, 1,397 characters. Rating-scale cells are garbled. |
+| Stray root PDF | Original ԱՊՊԱ law download. A copy is published in `FSM-docs/.../Օրենքներ/`. The stored law is behind ARLIS 2026 amendments ՀՕ-104-Ն, ՀՕ-160-Ն, ՀՕ-378-Ն. |
+| Ratings scan | `վարկանիշային կազմակերպություններ.pdf` (kit `D271`): 5 chunks after Docling table extraction. |
 
-Lookup hashes cover every imported file: 278 published + 2 pending + 6 duplicate aliases. Duplicate
-aliases resolve to the published original (`D227-*`).
+Checked again on 2027-01-02: 281 published documents, 10,535 chunks, quarantine empty, lookup quote
+coverage 2800 / 2800. Duplicate aliases resolve to the published original (`D227-*`).
 
 ### Datasets now in `evaluation/datasets/`
 
@@ -608,19 +608,19 @@ Noise: differences under ~5 points on ~65 scenario items are not a product chang
 
 ## Suggested order for the next agent
 
-1. 0.1 validator
-2. 0.3 + 0.4 quarantine sidecar
-3. 0.2 language filter
-4. 0.5 manifest
-5. 1.3 `fresh_client` gold fixes (small, high severity)
-6. 1.1 scenario review, starting with S051 / S026 / S027
-7. 1.2 known lookup keys
-8. 3.2 docs
-9. 2.1–2.3 corpus/extraction, then re-validate
-10. 3.1 archive stale files
+P0–P2 kit cleanup is done. Remaining evaluation work:
 
-Stop after each P0 item and re-run the validator. Do not regenerate the whole kit from
-`FSM-Eval-Kit` unless hashes changed.
+1. Remeasure official headline e2e on live `qwen3.6:27b` / prompt v3: `scenarios` (now 66 Armenian
+   items including `S073`) and held-out `fresh_client`. The 2027-01-01 scores 0.869 / 0.672 predate
+   later search fixes.
+2. Diagnose remaining `fresh_client` misses. On the 2027-01-01 run: 16 retrieval failures, 14
+   generation failures, 9 critical (`F002`, `F007`, `F016`, `F019`, `F020`, `F034`, `F036`, `F046`,
+   `F049`). Weak topics: deposits 0.417, mortgage 0.500, records 0.500, credit 0.571.
+3. Keep lookup as a search diagnostic. Do not pool it with client scores.
+4. 3.5 HTTP and multi-turn eval, then judge calibration and specialist legal review.
+5. After any corpus or extraction change, rerun `kit-validate` and refresh `MANIFEST.json`.
+
+Do not regenerate the whole kit from `FSM-Eval-Kit` unless hashes changed. Do not tune on `fresh_*`.
 
 ## Out of scope
 

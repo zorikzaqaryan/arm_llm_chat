@@ -13,7 +13,7 @@ flowchart TD
     R --> E["Embedding service (ATE-2-large)"]
     R --> Q["Qdrant (scoped dense + sparse keyword search)"]
     R --> P
-    R --> L["Ollama: armenian-chat-v1 (qwen3.5:9b)"]
+    R --> L["Ollama: qwen3.6:27b (Mac native) / armenian-chat-v1 in default Compose"]
     P --> D["Outbox dispatcher"]
     D --> B["Redis / Celery"]
     B --> W["Ingest worker: Docling + Tesseract hye"]
@@ -25,8 +25,10 @@ flowchart TD
 ```
 
 Only the UI port is published (127.0.0.1). Runtime services share the `backend` network, which is
-`internal: true` (no outbound internet). Ollama additionally joins `egress` so `model-init` can pull
-the pinned model; see [security.md](security.md) to remove it after provisioning.
+`internal: true` (no outbound internet). In the default Compose mode, Ollama additionally joins `egress`
+so `model-init` can pull the pinned model; see [security.md](security.md) to remove it after
+provisioning. The current Mac stack uses native host Ollama `qwen3.6:27b` through
+`compose.mac-external.yaml`.
 
 ## Layering and replaceability
 

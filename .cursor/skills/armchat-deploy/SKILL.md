@@ -18,15 +18,16 @@ Code is baked into images; editing files does nothing until the image is rebuilt
 | `.env`, `compose*.yaml` only | none | services whose config changed |
 | `evaluation/**` | none (mounted by `scripts/eval-qa.sh`) | none |
 
-## 2. Run (OpenRouter mode; keep both -f flags)
+## 2. Run (current Mac mode)
 
 ```bash
-docker compose -f compose.yaml -f compose.openrouter.yaml build api worker   # only the images you need
-./scripts/up-openrouter.sh            # rebuilds api, recreates app services, waits until chat is ready
+docker compose -f compose.yaml -f compose.mac-external.yaml build api worker   # only the images you need
+./scripts/up-mac.sh                   # recreates app services against host Ollama, waits until chat is ready
 ```
 
-For embedding or ui: `docker compose -f compose.yaml -f compose.openrouter.yaml up -d --build embedding ui`.
+For embedding or ui: `docker compose -f compose.yaml -f compose.mac-external.yaml up -d --build embedding ui`.
 If a migration was added: `docker compose run --rm migrate` before starting the api.
+OpenRouter mode remains `./scripts/up-openrouter.sh` with `-f compose.openrouter.yaml`.
 
 ## 3. Verify
 
@@ -39,6 +40,7 @@ For retrieval or generation changes, also run a quick eval (skill `armchat-eval`
 
 ## Pitfalls
 
-- `docker compose up -d api` without `-f compose.openrouter.yaml` switches the api back to Ollama mode.
+- `docker compose up -d api` without the Mac or OpenRouter override drops the live generator wiring.
 - Containers older than the image keep old code; `status.sh` shows uptime per service.
 - `./scripts/up-openrouter.sh` refuses to start without `OPENROUTER_API_KEY` in `.env`.
+- Live chat on this Mac is `qwen3.6:27b`. Confirm that model in `status.sh` after a restart.

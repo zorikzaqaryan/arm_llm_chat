@@ -5,6 +5,12 @@ running stack. Projections extrapolate measured per-unit costs linearly and are 
 The phased work plan built from this analysis, with status, effort and exit criteria per item, is in
 [ROADMAP.md](../ROADMAP.md).
 
+**Current corpus (2027-01-02):** 281 published documents, 10,535 chunks, 2,574 native pages, 85 OCR pages,
+28 DOCX pages. Qdrant uses 877 MiB of a 1 GiB limit, with live dense + lexical collections of 10,535
+points, a stale lexical collection of 8,611 points, and an empty `star_charts` collection. Live chat
+answer time is dominated by local `qwen3.6:27b` generation (p50 ~84 s), not by search. The unit-cost
+table below is still the 2026-12-07 measurement on 2,801 chunks unless a later note says otherwise.
+
 ## Measured unit costs
 
 | Quantity | Value |
@@ -49,8 +55,10 @@ Projected break points, extrapolating linearly:
 - PostgreSQL FTS keyword search exceeds 1 s at ~25k chunks (~0.5 GB of PDFs). It hits the 30 s statement
   timeout at ~800k chunks (~15 GB of PDFs). It broke first; since 2026-12-07 it is replaced by Qdrant sparse
   search (`LEXICAL_PROVIDER=qdrant`, recommendation 1) — **done**; see [ROADMAP.md](../ROADMAP.md).
-- **Next break:** Qdrant runs out of memory at ~140k points (~2.5 GB of PDFs) with the current 1 GiB
-  container limit and float32-in-RAM (roadmap item 2.1 quantization).
+- **Next break:** Qdrant memory. The 2026-12-07 estimate was OOM at ~140k points (~2.5 GB of PDFs) with
+  the 1 GiB container limit and float32-in-RAM. On 2027-01-02 the same limit was already at 877 MiB with
+  10,535 live points plus a stale lexical collection. Treat quantization (roadmap item 2.1), leftover
+  collection cleanup, and a higher memory cap as current work, not a future 2.5 GB problem.
 - Ingestion and re-embedding on CPU become impractical beyond a few GB.
 
 Dense vector search itself scales well. HNSW cost grows roughly logarithmically, and the `workspace_id` tenant

@@ -1,8 +1,11 @@
 # Improvement review (2026-12-06)
 
-What was measured on the running stack (OpenRouter mode, `qwen/qwen3.5-9b`, 149 published documents,
-2,801 chunks), what it shows, and what to change, in priority order. Diagrams:
-[architecture-diagrams.md](architecture-diagrams.md). Harness: [evaluation.md](evaluation.md).
+Section 0 is the current measured log. Live stack on 2027-01-02: Mac native Ollama `qwen3.6:27b`,
+281 published documents, 10,535 chunks, prompt v3. Sections 1–5 below are the original review of the
+removed English FSM corpus (OpenRouter `qwen/qwen3.5-9b`, 149 published documents, 2,801 chunks) and
+are not the current baseline. Diagrams: [architecture-diagrams.md](architecture-diagrams.md).
+Harness: [evaluation.md](evaluation.md). Current work plans: [ROADMAP.md](../ROADMAP.md),
+[evaluation/EVAL_ROADMAP.md](../evaluation/EVAL_ROADMAP.md).
 
 ## 0. Latest changes
 

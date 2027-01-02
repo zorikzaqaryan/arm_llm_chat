@@ -9,7 +9,7 @@ description: Measures answer accuracy, retrieval recall and latency of the Armen
 
 ```bash
 cat evaluation/results/INDEX.md                    # one line per report
-jq '.summary.overall' evaluation/results/<report>.json
+jq '.summary.answers' evaluation/results/<report>.json   # kit reports; archived QA uses .summary.overall
 sed -n '1,60p' evaluation/results/<report>.md      # headline, outcomes, retrieval tables
 ```
 
@@ -46,7 +46,8 @@ All commands run in the api container; prefix long runs with `caffeinate -i -s` 
 
 ## Interpret
 
-- Headline: `accuracy` (correct 1, partial 0.5), `strict_accuracy`, `faithful_rate`, hybrid `recall@10`, latency p50.
+- Headline kit score: full 1, partial 0.5, wrong or critical 0. Report `critical_errors` next to the score.
+  Archived generated-QA reports still use `accuracy`, `strict_accuracy`, `faithful_rate`.
 - `failure_stage`: `retrieval` (evidence not in hybrid top 10) or `generation`.
 - `generator_tokens.provider_to_local_ratio_p50` should be ~1.0 (Qwen3.5 tokenizer budget is exact).
 - Differences under ~5 points on 75 items are noise. Bursts of `inference_unavailable` usually mean the host

@@ -127,7 +127,7 @@ updating the Qdrant keyword index, so run `rebuild-lexical` before switching bac
 | Vector database | Implement `VectorIndex`; populate with `rebuild-vectors`; compare scoped search results before switching. |
 | Lexical backend | `LEXICAL_PROVIDER=qdrant` (default) or `postgres` (FTS). Another engine: implement `LexicalIndex` + `LexicalStore`; rebuild from `chunks.lexical_text`; re-run exact-ID and inflection evaluation items. |
 | Keyword encoder | Compare configurations with `./scripts/eval-qa.sh tune-sparse --config '{...}'` (temporary collections, no LLM cost); change the defaults in `application/sparse.py`; deploy as in "Keyword index" above. |
-| Fusion weights | `RRF_LEXICAL_WEIGHT` (0.6) and `LEXICAL_TRIGRAM_ENABLED` (false, `postgres` provider and the reference branch) take effect on API restart. Measure first with `./scripts/eval-qa.sh sweep`. |
+| Fusion weights | `RRF_LEXICAL_WEIGHT` (1.0) and `LEXICAL_TRIGRAM_ENABLED` (false, `postgres` provider and the reference branch) take effect on API restart. Measure first with kit retrieval / `kit-ablation`. |
 | Blob storage | Copy with checksums, implement `BlobStore`, verify reads, keep the old data for the rollback window. |
 | Authentication (OIDC) | Implement `IdentityProvider`; validate issuer/audience/signature/expiry; map roles server-side; revoke existing sessions. |
 | Schema | `docker compose run --rm migrate` (Alembic, migration credential, never from API workers). |

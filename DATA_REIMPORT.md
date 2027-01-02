@@ -80,9 +80,14 @@ The default model was **not** changed: this is the owner's decision.
 
 ## 7. Import and search results
 
-- 293 files: 278 published (8,611 chunks), 7 same-bytes and 6 same-text duplicates, 2 waiting for review, 0 missing,
-  0 failed. PostgreSQL and Qdrant agree. Backup of the old state: `/backups/20261230T165558Z`.
-- Waiting for review: 8/07 (only page 18, an empty table form) and 8/05 (7 scanned pages with low OCR confidence).
+- 2026-12-30 import: 293 files, 278 published (8,611 chunks), 7 same-bytes and 6 same-text duplicates, 2
+  waiting for review, 0 missing, 0 failed. PostgreSQL and Qdrant agree. Backup of the old state:
+  `/backups/20261230T165558Z`.
+- 2027-01-02 live corpus: 281 published documents, 10,535 chunks, 6 same-text duplicates unpublished.
+  8/05 and 8/07 are published and still carry 8 OCR review pages. The ԱՊՊԱ law is published in the
+  banking knowledge base.
+- Waiting for review at first import: 8/07 (only page 18, an empty table form) and 8/05 (7 scanned pages
+  with low OCR confidence).
 - Keyword search: exact references that fill the whole result list (a year, a common name) are now ignored, and
   `RRF_LEXICAL_WEIGHT` is 0.6 instead of 0.3. Lookup evidence@10 0.763 → 0.809 (2,800 questions); scenarios
   0.706 → 0.703, unchanged within noise.

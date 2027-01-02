@@ -12,13 +12,15 @@ Private RAG chat over Armenian/English PDF and DOCX documents. Answers are in Ea
 3. **Database facts**: `./scripts/agent/dbq.sh` lists named read-only queries (`docs`, `doc <name>`, `review`,
    `jobs`, `chat`, `timings`, `tables`, `sql "<select>"`). Schema: `migrations/sql/0001_initial.sql`.
 4. **Evaluation results**: [evaluation/results/INDEX.md](evaluation/results/INDEX.md). Never read the report
-   `.json` files whole (0.2–1.6 MB); use `jq '.summary.overall' <file>`.
+   `.json` files whole (0.2–1.6 MB); use `jq '.summary.answers' <file>` for kit reports and
+   `jq '.summary.overall' <file>` for the archived generated-QA reports.
 5. **Why things are the way they are**: [docs/architecture.md](docs/architecture.md) (decisions),
    [docs/improvements.md](docs/improvements.md) (measured findings, section 0 = latest changes),
    [docs/operations.md](docs/operations.md) (runbooks), [docs/evaluation.md](docs/evaluation.md),
    [docs/security.md](docs/security.md), [docs/architecture-diagrams.md](docs/architecture-diagrams.md),
    [docs/scaling.md](docs/scaling.md) (capacity limits and the plan for large corpora),
-   [ROADMAP.md](ROADMAP.md) (phased, verifiable work plan to 300 GB, with status per item).
+   [ROADMAP.md](ROADMAP.md) (phased, verifiable work plan to 300 GB, with status per item),
+   [evaluation/EVAL_ROADMAP.md](evaluation/EVAL_ROADMAP.md) (eval-kit cleanup and remaining quality checks).
 6. Hidden from search on purpose (see `.ignore`): evaluation reports and datasets, `uv.lock`, `pdf_examples/`,
    and `armenian_language_chat.md` (original 80 KB spec; `rg -n '^#' armenian_language_chat.md` for its outline).
 
@@ -49,11 +51,11 @@ Private RAG chat over Armenian/English PDF and DOCX documents. Answers are in Ea
 - Model output must match the JSON schema; cited ids must be in the supplied `S1..Sn` allowlist.
 - PostgreSQL is the source of truth; Qdrant is rebuildable. Jobs are lease-fenced and idempotent.
 - Generator must be a **Qwen3.5-family** model, and `LLM_TOKENIZER_REPO` must match that checkpoint (prompt
-  budgets use it). Default OpenRouter: `qwen/qwen3.5-35b-a3b` with `Qwen/Qwen3.5-9B`. Ayb needs
-  `Metric-AI/Ayb-0.5-9B` as the tokenizer (extra Armenian tokens); see `docs/operations.md`.
-  Candidates must be open weight and light enough to self-host. Benchmark of 2026-12-30: `qwen/qwen3.6-27b`, tied with
-  `qwen4-35b-a3b`, `qwen3.8-27b` and `qwen3.5-27b` (`DATA_REIMPORT.md`). Live chat and tests now use local
-  `qwen3.6:27b`; do not switch back to Ayb. Qwen3.5, 3.6, 3.8 and 4 share one vocabulary.
+  budgets use it). Live chat and tests use local `qwen3.6:27b` with tokenizer `Qwen/Qwen3.5-9B`. Do not
+  switch back to Ayb. Candidates must be open weight and light enough to self-host. Benchmark of
+  2026-12-30: `qwen/qwen3.6-27b`, tied with `qwen4-35b-a3b`, `qwen3.8-27b` and `qwen3.5-27b`
+  (`DATA_REIMPORT.md`). Qwen3.5, 3.6, 3.8 and 4 share one vocabulary. OpenRouter remains an optional
+  hosted path; the current Mac stack uses native Ollama (`./scripts/up-mac.sh`).
 - User-facing text is Armenian. Never log or print secrets, `.env` values or document text.
 - Never `git commit` or `git push`; the owner commits.
 

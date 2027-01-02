@@ -9,7 +9,7 @@ service, PostgreSQL (canonical state + exact-reference search), Qdrant (rebuilda
 (transport and limits) and local Ollama inference. No cloud model or OCR API is ever called.
 
 - Architecture and decisions: [docs/architecture.md](docs/architecture.md); diagrams: [docs/architecture-diagrams.md](docs/architecture-diagrams.md)
-- Q&A accuracy harness (OpenRouter): [docs/evaluation.md](docs/evaluation.md); latest review and recommendations: [docs/improvements.md](docs/improvements.md)
+- Q&A accuracy harness: [docs/evaluation.md](docs/evaluation.md); latest review and recommendations: [docs/improvements.md](docs/improvements.md)
 - Security, privacy and deletion limits: [docs/security.md](docs/security.md)
 - Operations, backups, migrations and runbooks: [docs/operations.md](docs/operations.md)
 - What was actually verified, with measured numbers: [docs/verification-report.md](docs/verification-report.md)
@@ -18,9 +18,10 @@ service, PostgreSQL (canonical state + exact-reference search), Qdrant (rebuilda
 ## Requirements
 
 - Docker Engine / Docker Desktop with Compose v2.24+.
-- Memory: the default generator `qwen3.5:9b` (Q4_K_M, ~6.6 GB) plus the embedding model (~2.3 GB),
+- Memory: the Compose default generator `qwen3.5:9b` (Q4_K_M, ~6.6 GB) plus the embedding model (~2.3 GB),
   Docling worker and databases need **≥16 GB available to Docker**. With 8 GB the generator cannot
-  load next to the other services.
+  load next to the other services. The current Mac stack uses native Ollama `qwen3.6:27b`, which needs
+  more host memory than the 9B default.
 - Disk: ~25 GB for images, models and caches, plus your documents.
 - Network access only during image build and `model-init`. Runtime services sit on an internal
   Docker network without outbound internet.
@@ -54,8 +55,9 @@ maintenance queue runs in its own `worker-maintenance` service so OCR never bloc
 On an Apple M1 Max with Docker Desktop (10 vCPU, CPU only) a 37-page native-text PDF indexed in
 about 5 minutes, retrieval takes ~0.5 s, and a full answer with ~6,900 prompt tokens took 7–8
 minutes because long-prompt evaluation runs at roughly 15 tokens/s on CPU. Set
-`LLM_TIMEOUT_SECONDS=600` (or higher) on CPU-only hosts. Use the GPU mode or `./scripts/up-mac.sh` (Mac native Ollama, ~30 s per answer measured) for
-interactive speed.
+`LLM_TIMEOUT_SECONDS=600` (or higher) on CPU-only hosts. Use the GPU mode or `./scripts/up-mac.sh`
+(Mac native Ollama) for interactive speed. Current Mac measurements with `qwen3.6:27b` are about
+67–84 s per answer.
 
 ## Deployment modes
 

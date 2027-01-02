@@ -6,8 +6,9 @@ alwaysApply: false
 
 # Deployment
 
-- Current mode is OpenRouter: always pass `-f compose.yaml -f compose.openrouter.yaml` (or use
-  `./scripts/up-openrouter.sh`). Plain `docker compose up api` would drop the OpenRouter env and egress.
+- Current Mac mode is native Ollama: use `./scripts/up-mac.sh` or
+  `-f compose.yaml -f compose.mac-external.yaml`. OpenRouter remains optional via
+  `./scripts/up-openrouter.sh`. Plain `docker compose up api` drops the Mac/OpenRouter override.
 - Images: `armchat-backend` (api, dispatcher, worker-maintenance, ops, migrate), `armchat-worker` (ingest worker,
   Docling/torch, tests base), `armchat-embedding`, `armchat-ui`. Code is baked in: rebuild the image that runs
   the code you changed (skill `armchat-deploy`).
@@ -15,4 +16,5 @@ alwaysApply: false
   other ports except through `compose.debug.yaml`.
 - Secrets come from `./secrets/*.txt` as Docker secrets; never echo them or `.env` values.
 - Services run read-only with `cap_drop: ALL`; write paths are volumes or tmpfs only.
-- After compose edits: `docker compose -f compose.yaml -f compose.openrouter.yaml config --quiet`.
+- After compose edits: `docker compose -f compose.yaml -f compose.mac-external.yaml config --quiet`
+  on the current Mac stack, or the matching OpenRouter files when that mode is in use.

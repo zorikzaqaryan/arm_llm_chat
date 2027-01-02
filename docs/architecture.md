@@ -68,7 +68,8 @@ cases against those ports only. Vendor SDKs are imported only in `packages/adapt
    tombstones) before any text is loaded → optional rerank → selection with per-document cap →
    same-section neighbour expansion. Underfilled results retry with 80 then 160 candidates; never
    without filters. A pasted clause is also searched and pinned, and a numbered decision is not
-   treated as a precedent.
+   treated as a precedent. Everyday wording is also searched in the law's terms, and a law named
+   by a short name such as ԱՊՊԱ is searched in that document first.
 7. Generation pipeline: exact token budget with the generator's own template
    (`context − output − safety`), evidence reduced at block boundaries if needed, JSON-schema output
    whose `source_ids` enum is the supplied markers, Pydantic validation and allowlist, one repair,

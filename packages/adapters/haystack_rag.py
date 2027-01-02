@@ -24,14 +24,17 @@ from haystack import Pipeline, component
 from application.query_terms import (
     PrecedentRef,
     disambiguate_acts,
+    fled_scene,
     legal_wording,
     list_item_ref,
     missing_precedents,
     named_acts,
     named_precedents,
+    named_short_laws,
     needs_armenian_query,
     opening_matches_act,
     quoted_span,
+    title_matches_short_law,
     title_precedent,
 )
 from application.rag import (
@@ -623,6 +626,32 @@ class HaystackRagEngine:
                     act_versions = list(
                         dict.fromkeys(rp.passage.document_version_id for rp in out["rerank"]["passages"])
                     )
+            shorts = named_short_laws(armenian or question)
+            if shorts:
+                with self.uow() as uow:
+                    openings = uow.chunks.document_openings(scope)
+                short_docs = [
+                    doc_id
+                    for doc_id, title, _opening in openings
+                    if "նախադեպ" not in title.lower()
+                    and any(title_matches_short_law(needle, title) for needle in shorts)
+                ]
+                short_docs = list(dict.fromkeys(short_docs))
+                diagnostics["named_short_laws"] = {"asked": len(shorts), "found": len(short_docs)}
+                if short_docs:
+                    out = self._search(scope.narrowed_to(short_docs), profile, queries, [], {})
+                    # Keep a few law passages, not the whole evidence budget: a CASCO
+                    # question can mention ԱՊՊԱ and still need the precedent.
+                    named = [*named, *out["rerank"]["passages"][:3]]
+                    act_docs = list(dict.fromkeys([*act_docs, *short_docs]))
+                    act_versions = list(
+                        dict.fromkeys(
+                            [
+                                *act_versions,
+                                *(rp.passage.document_version_id for rp in out["rerank"]["passages"]),
+                            ]
+                        )
+                    )
 
         out = self._search(scope, profile, queries, named, diagnostics)
         diagnostics["dense_hits"] = len(out["dense"]["hits"])
@@ -671,6 +700,28 @@ class HaystackRagEngine:
                 else:
                     evidence = self._evidence_with_ends(evidence, pinned)
                 diagnostics["quoted_pins"] = len(pinned)
+        # Leaving the scene is «պատահարի վայր» in the law, and an unidentified vehicle is paid
+        # from the Guarantee Fund. Those clauses share few words with the client question.
+        if act_docs and fled_scene(armenian or question):
+            pin_scope = scope.narrowed_to(act_docs)
+            pinned = []
+            with self.uow() as uow:
+                for phrase in (
+                    "լքել պատահարի վայրը",
+                    "անհայտ ավտոտրանսպորտային միջոց",
+                    "եռամսյա ժամկետում",
+                ):
+                    hits = self.lexical.search(pin_scope, phrase, 2)
+                    loaded = {
+                        p.chunk_id: p
+                        for p in uow.chunks.load_authorized_passages(pin_scope, [h.chunk_id for h in hits])
+                    }
+                    pinned.extend(loaded[h.chunk_id] for h in hits if h.chunk_id in loaded)
+            if pinned and not evidence:
+                evidence = build_evidence([EvidenceGroup((p,), 0) for p in pinned])
+            else:
+                evidence = self._evidence_with_ends(evidence, pinned)
+            diagnostics["fled_scene_pins"] = len(pinned)
         return Retrieved(evidence, tuple(out["rerank"]["degraded"]), refs, missing, diagnostics)
 
     def _evidence_with_ends(self, evidence: list[Evidence], ends: Sequence[Passage]) -> list[Evidence]:

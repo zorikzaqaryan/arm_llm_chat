@@ -8,15 +8,18 @@ from application.query_terms import (
     ActRef,
     PrecedentRef,
     disambiguate_acts,
+    fled_scene,
     foreign_precedents,
     legal_wording,
     list_item_ref,
     missing_precedents,
     named_acts,
     named_precedents,
+    named_short_laws,
     needs_armenian_query,
     opening_matches_act,
     quoted_span,
+    title_matches_short_law,
     title_precedent,
 )
 from domain.models import Evidence
@@ -99,6 +102,22 @@ def test_legal_wording():
     assert legal_wording("վարկառուն և վարկային պայմանագիրը") == "կրեդիտառուն եվ կրեդիտային պայմանագիրը"
     assert legal_wording("վարկային պատմությունս ուր է") is None
     assert legal_wording("Ավանդ ունեմ") is None
+    assert legal_wording("լքել դեպքի վայրը") == "լքել պատահարի վայրը"
+    assert legal_wording("այս դեպքի մասին") is None
+
+
+def test_named_short_laws_reads_appa_but_not_the_study_file():
+    assert named_short_laws("հատուցում ստանալ ԱՊՊԱ-ի շրջանակներում") == ("պարտադիր ապահովագրության",)
+    assert named_short_laws("ԱՊՊԱ-ով մեկ տուժողի անձնական վնաս") == ("պարտադիր ապահովագրության",)
+    assert named_short_laws("ԱՊՊԱ-ից գումար ստացել եմ") == ("պարտադիր ապահովագրության",)
+    assert named_short_laws("«Ապպա-2» ուսումնասիրության մեջ") == ()
+    assert named_short_laws("Սպառողական վարկի ժամկետը") == ()
+    assert title_matches_short_law(
+        "պարտադիր ապահովագրության",
+        "ՀՀ ՕՐԵՆՔԸ ... ՊԱՐՏԱԴԻՐ ԱՊԱՀՈՎԱԳՐՈՒԹՅԱՆ ՄԱՍԻՆ.pdf",
+    )
+    assert fled_scene("վարորդը լքել է դեպքի վայրը")
+    assert not fled_scene("ԱՊՊԱ պայմանագրի ժամկետը")
 
 
 def test_named_acts_reads_decision_and_law_numbers():

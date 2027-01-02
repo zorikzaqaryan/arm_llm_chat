@@ -49,3 +49,4 @@ prompt (rule `prompts`).
 ## Known weak spots (docs/improvements.md)
 
 Monthly and quarterly statistics tables (lost column headers, near-identical months) and duplicate PDFs.
+Client accident wording can miss the ԱՊՊԱ law: «դեպքի վայր» versus «պատահարի վայր», and a title that omits ԱՊՊԱ.

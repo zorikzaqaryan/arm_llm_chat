@@ -6,6 +6,14 @@ What was measured on the running stack (OpenRouter mode, `qwen/qwen3.5-9b`, 149 
 
 ## 0. Latest changes
 
+### APPA hit-and-run question missed the law (2027-01-02)
+
+A client asked whether a victim can still get ԱՊՊԱ compensation after the driver hit a person and left the scene. The live answer declined and cited only a 2016 precedent. The ԱՊՊԱ law was published in the banking knowledge base, native text, 37 pages. Articles 20, 27 and 49 were indexed. Retrieval packed eight precedent chunks. The law first appeared at fused rank 13, and article 27 at rank 77. Article 49 was outside the top 160.
+
+The miss is wording and ranking, not a missing file. Clients say «դեպքի վայր»; the law says «պատահարի վայր». The file title and page 1 omit ԱՊՊԱ. Precedents use the client's accident language and outrank the statute. The stored PDF is also behind the current ARLIS incorporation (2026 amendments ՀՕ-104-Ն, ՀՕ-160-Ն, ՀՕ-378-Ն). Those amendments are not why this question failed: articles 20, 27 and 49 are in the local text.
+
+The chat now searches with the law's scene wording, finds the ԱՊՊԱ law when the question uses that acronym, keeps three law passages, and pins the leaving-the-scene, unknown-vehicle and three-month application clauses. «Ապպա-2» is not treated as the law. On the original 65 Armenian scenarios, all evidence in the prompt stays 0.825. Scenario `S073` records this question. Its three gold quotes are in the prompt. On local `qwen3.6:27b`, `S073` now answers that the victim can still be paid and cites articles 27, 49 and 20. The judge scored it partial: the answer omitted that an unknown vehicle is paid only for personal injury, and it treated an insurer's failure to pay as a Guarantee Fund ground. `S048` returned to `needs_clarification`, the same partial outcome as the previous headline run. `S054` and `S062` stayed full. Headline e2e of the full scenario and `fresh_client` sets was not rerun.
+
 ### Random 200 lookup run, gold repairs, and list-item pinning (2027-01-02)
 
 Live corpus is 281 published documents and 10,535 chunks. Dense and lexical Qdrant collections each hold 10,535 points. The evaluation manifest now stores a corpus fingerprint built from published file hashes and ordered chunk text, plus dataset SHA-256 values. Official kit runs execute preflight.

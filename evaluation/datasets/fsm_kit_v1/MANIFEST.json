@@ -42,10 +42,10 @@
   "datasets": {
     "scenarios.jsonl": {
       "role": "scored",
-      "sha256": "e6d33c36e1fc6412166d99a303635695245e93078c16f3b18ef42aca3937af2c",
-      "rows": 72,
-      "hy": 65,
-      "eligible": 65,
+      "sha256": "5e9870c1e5c1fe7b148da8038c89b2b3fa0311ceaf030f3e391fb7e85301c3bd",
+      "rows": 73,
+      "hy": 66,
+      "eligible": 66,
       "continuation": 0,
       "out_of_scope_language": 7
     },

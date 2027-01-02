@@ -24,6 +24,8 @@ _TERMS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(rf"\bվարկային\b{_KEEP_VARKAYIN}"), "կրեդիտային"),
     (re.compile(r"\bվարկ(?=(?:ս|դ|ը|ն|ի|ին|ից|ով|եր\w*|իս|իդ|ում)?\b)"), "կրեդիտ"),
     (re.compile(r"\bապառիկ"), "սպառողական կրեդիտ"),
+    # Clients say «դեպքի վայր»; the APPA law says «պատահարի վայր».
+    (re.compile(r"դեպքի\s+վայր"), "պատահարի վայր"),
 )
 
 
@@ -55,7 +57,7 @@ def quoted_span(question: str) -> str | None:
 
 
 def legal_wording(question: str) -> str | None:
-    """The question with everyday credit words replaced by the terms of the law; None when nothing changes."""
+    """The question with everyday words replaced by the terms of the law; None when nothing changes."""
     text = lexical_text(question)
     out = text
     for pattern, term in _TERMS:
@@ -175,6 +177,28 @@ _DECISION = re.compile(
 )
 _DATE = re.compile(r"(?<!\d)(\d{2}\.\d{2}\.((?:19|20)\d{2}))(?!\d)")
 _YEAR_IN = re.compile(r"(?<!\d)((?:19|20)\d{2})(?!\d)")
+
+
+# Clients name the compulsory motor insurance law by its acronym. The file title and page 1 omit ԱՊՊԱ.
+# Case endings use a hyphen (ԱՊՊԱ-ի); a study file such as Ապպա-2 does not.
+_APPA = re.compile(r"(?<![\w-])ապպա(?:-(?!\d)\w*)?(?![\w-])")
+_APPA_TITLE = "պարտադիր ապահովագրության"
+
+
+def named_short_laws(question: str) -> tuple[str, ...]:
+    """Title needles of laws the question names by a short name, not by ՀՕ-number."""
+    return (_APPA_TITLE,) if _APPA.search(lexical_text(question)) else ()
+
+
+def title_matches_short_law(needle: str, title: str) -> bool:
+    """The short-law needle appears in the document title."""
+    return needle in lexical_text(title)
+
+
+def fled_scene(question: str) -> bool:
+    """The question says the driver left the scene of the accident."""
+    text = lexical_text(question)
+    return bool(re.search(r"լք\w*", text) and "վայր" in text)
 
 
 def named_acts(question: str) -> tuple[ActRef, ...]:

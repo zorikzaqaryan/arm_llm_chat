@@ -551,6 +551,8 @@ def _safe_diagnostics(diag: Mapping[str, Any]) -> dict[str, Any]:
         "evidence_supplied",
         "usage",
         "repair_attempted",
+        "named_short_laws",
+        "fled_scene_pins",
     }
     out = {k: v for k, v in diag.items() if k in allowed or k.startswith("retrieval_attempt_")}
     return out

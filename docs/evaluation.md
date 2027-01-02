@@ -2,7 +2,7 @@
 
 ## FSM kit: the current evaluation (since 2026-12-30)
 
-`evaluation/datasets/fsm_kit_v1/`: `scenarios` (72 realistic questions, some to be declined or clarified),
+`evaluation/datasets/fsm_kit_v1/`: `scenarios` (73 realistic questions, some to be declined or clarified),
 `lookup` (2,800 fact questions) and `lookup_sample` (120 of them). Evidence is keyed by file SHA-256, so it
 survives a re-import. Report the two suites separately. The answers have no legal sign-off.
 
@@ -20,6 +20,7 @@ marks the report non-official. Local samples under `evaluation/results/local/` a
 `fresh_lookup` is held out from `lookup_sample` and `tune_lookup`; every one of its 120 rows is also
 in `lookup.jsonl`. Headline Armenian scores on local `qwen3.6:27b`, measured before the later lookup
 fixes, are 0.869 on 65 scenarios (0 critical) and 0.672 on 61 `fresh_client` items (9 critical).
+`scenarios.jsonl` now has 66 Armenian items after `S073`; those headline scores were not rerun.
 Those headline runs used the questions as they stood on 2027-01-01. S035 was later corrected because
 the question used `8,582.19`, which is not in the source. A 2027-01-01 extractive lookup run of 100
 new random Armenian questions scored 0.895, with 1 critical error. A later random 200 scored 0.927, with

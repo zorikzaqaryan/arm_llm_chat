@@ -204,7 +204,7 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `PolicyAuthorizationService` L40-105  
   methods: resolve_scope 44, resolve_scope_in 54, readable_document 91, source_readability 99
 
-### `packages/application/chat.py` (557 lines): Chat use cases: owner-only conversations, idempotent runs, final release checks, redacted history.
+### `packages/application/chat.py` (559 lines): Chat use cases: owner-only conversations, idempotent runs, final release checks, redacted history.
 - class `ChatSettings` L47-55
 - class `SourceView` L59-68
 - class `MessageView` L72-83
@@ -250,22 +250,25 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `EmbeddingProfiles` L43-88  
   methods: ensure_active 49, active_for_query 75
 
-### `packages/application/query_terms.py` (241 lines): What a question says about *where* to look: client words versus the words of the law, the script it is
-- def `list_item_ref` L34-39: A lookup that names a page and a numbered list item, such as page 3 item 5).
-- def `quoted_span` L42-54: The passage a question quotes, without the blank or the trailing ellipsis.
-- def `legal_wording` L57-63: The question with everyday credit words replaced by the terms of the law; None when nothing changes.
-- def `needs_armenian_query` L73-77: Armenian written in Latin letters. The multilingual embedder already matches Russian questions,
-- class `PrecedentRef` L84-93  
-  methods: matches 88, label 92
-- def `named_precedents` L114-135: Precedents the question names: by year and number, or by year alone («2025-ի ԿԱՍԿՈ-ի գործով»).
-- def `title_precedent` L138-141: «Նախադեպեր 2025 — Նախադեպ N 12.docx» -> 2025, 12.
-- def `missing_precedents` L144-147: Named by year and number, but no such document among ``titles``.
-- class `ActRef` L157-169  
-  methods: label 164
-- def `named_acts` L180-195: Decisions and laws the question names by number. Precedent numbers are left to ``named_precedents``.
-- def `opening_matches_act` L198-207: The act number appears in the document title or its first page.
-- def `disambiguate_acts` L210-222: When several openings share a number, keep those whose opening also has the question's date or year.
-- def `foreign_precedents` L225-240: Titles of cited precedents the question did not name, when no named one is cited beside them.
+### `packages/application/query_terms.py` (265 lines): What a question says about *where* to look: client words versus the words of the law, the script it is
+- def `list_item_ref` L36-41: A lookup that names a page and a numbered list item, such as page 3 item 5).
+- def `quoted_span` L44-56: The passage a question quotes, without the blank or the trailing ellipsis.
+- def `legal_wording` L59-65: The question with everyday words replaced by the terms of the law; None when nothing changes.
+- def `needs_armenian_query` L75-79: Armenian written in Latin letters. The multilingual embedder already matches Russian questions,
+- class `PrecedentRef` L86-95  
+  methods: matches 90, label 94
+- def `named_precedents` L116-137: Precedents the question names: by year and number, or by year alone («2025-ի ԿԱՍԿՈ-ի գործով»).
+- def `title_precedent` L140-143: «Նախադեպեր 2025 — Նախադեպ N 12.docx» -> 2025, 12.
+- def `missing_precedents` L146-149: Named by year and number, but no such document among ``titles``.
+- class `ActRef` L159-171  
+  methods: label 166
+- def `named_short_laws` L188-190: Title needles of laws the question names by a short name, not by ՀՕ-number.
+- def `title_matches_short_law` L193-195: The short-law needle appears in the document title.
+- def `fled_scene` L198-201: The question says the driver left the scene of the accident.
+- def `named_acts` L204-219: Decisions and laws the question names by number. Precedent numbers are left to ``named_precedents``.
+- def `opening_matches_act` L222-231: The act number appears in the document title or its first page.
+- def `disambiguate_acts` L234-246: When several openings share a number, keep those whose opening also has the question's date or year.
+- def `foreign_precedents` L249-264: Titles of cited precedents the question did not name, when no named one is cited beside them.
 
 ### `packages/application/rag.py` (557 lines): Framework-free RAG stage logic: fusion, selection, expansion, packing, prompting, validation.
 - class `PromptSet` L42-61  
@@ -448,33 +451,33 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `PdfiumPageRenderer` L93-108  
   methods: render_png 94
 
-### `packages/adapters/haystack_rag.py` (733 lines): Haystack-backed RagEngine. Components wrap project ports; no Haystack type leaves this module.
-- class `RagSettings` L91-113
-- class `Retrieved` L117-122
-- class `QueryEmbedder` L154-162  
-  methods: run 159
-- class `DenseRetriever` L166-185  
-  methods: run 171
-- class `LexicalRetriever` L189-199  
-  methods: run 194
-- class `RankFuser` L203-210  
-  methods: run 209
-- class `AuthorizedPassageLoader` L214-233: Re-checks every candidate against PostgreSQL ACLs, active versions and tombstones  
-  methods: run 222
-- class `RerankStep` L237-250  
-  methods: run 242
-- class `EvidenceSelector` L254-263  
-  methods: run 259
-- class `ContextExpander` L267-284  
-  methods: run 274
-- class `EvidencePacker` L288-300  
-  methods: run 295
-- class `StructuredGenerator` L304-330  
-  methods: run 310
-- class `AnswerValidator` L334-403: Pydantic validation + source allowlist; at most one repair attempt, then safe abstention.  
-  methods: run 343
-- class `HaystackRagEngine` L409-732  
-  methods: retrieve 547, answer 689
+### `packages/adapters/haystack_rag.py` (784 lines): Haystack-backed RagEngine. Components wrap project ports; no Haystack type leaves this module.
+- class `RagSettings` L94-116
+- class `Retrieved` L120-125
+- class `QueryEmbedder` L157-165  
+  methods: run 162
+- class `DenseRetriever` L169-188  
+  methods: run 174
+- class `LexicalRetriever` L192-202  
+  methods: run 197
+- class `RankFuser` L206-213  
+  methods: run 212
+- class `AuthorizedPassageLoader` L217-236: Re-checks every candidate against PostgreSQL ACLs, active versions and tombstones  
+  methods: run 225
+- class `RerankStep` L240-253  
+  methods: run 245
+- class `EvidenceSelector` L257-266  
+  methods: run 262
+- class `ContextExpander` L270-287  
+  methods: run 277
+- class `EvidencePacker` L291-303  
+  methods: run 298
+- class `StructuredGenerator` L307-333  
+  methods: run 313
+- class `AnswerValidator` L337-406: Pydantic validation + source allowlist; at most one repair attempt, then safe abstention.  
+  methods: run 346
+- class `HaystackRagEngine` L412-783  
+  methods: retrieve 550, answer 740
 
 ### `packages/adapters/hf_tokenizers.py` (145 lines): Pinned Hugging Face tokenizers (tokenizers + jinja2, no PyTorch).
 - class `HFEmbeddingTokenizer` L38-70  
@@ -822,7 +825,7 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - `tests/unit/test_merged_structure.py`: 3 tests
 - `tests/unit/test_policy_and_settings.py`: 13 tests
 - `tests/unit/test_qa_eval.py`: 7 tests
-- `tests/unit/test_query_terms.py`: 11 tests
+- `tests/unit/test_query_terms.py`: 12 tests
 - `tests/unit/test_rag.py`: 22 tests
 - `tests/unit/test_reconcile_schedule.py`: 2 tests
 - `tests/unit/test_sparse.py`: 14 tests

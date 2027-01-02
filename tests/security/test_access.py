@@ -174,6 +174,16 @@ def test_revocation_during_generation_discards_answer_and_history(c, world):
     assert [x.role for x in msgs] == ["user"]  # nothing released or persisted
 
 
+def test_ask_after_revocation_does_not_search_revoked_kb(c, world):
+    m, a = world["m"], world["a"]
+    conv = c.chat.create_conversation(a, [world["kb_a"].id], "")
+    answer_of(ask(c, a, conv.id, "Ո՞րն է Ալֆա ծրագրի գաղտնի ծածկագիրը"))
+    c.admin.revoke(m, world["kb_a"].id, a.user_id)
+    with pytest.raises(NotFound) as exc:
+        ask(c, login(c, "client-a"), conv.id, "Ո՞րն է Ալֆա ծրագրի գաղտնի ծածկագիրը")
+    assert exc.value.code == "conversation_scope_unavailable"
+
+
 def test_history_is_redacted_after_revocation(c, world):
     m, a = world["m"], world["a"]
     conv = c.chat.create_conversation(a, [world["kb_a"].id], "")

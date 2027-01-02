@@ -69,7 +69,7 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `Permission` L13-25
 - def `permissions_for` L55-60
 
-### `packages/domain/ports.py` (538 lines): Ports (interfaces). Adapters implement these; application code depends only on them.
+### `packages/domain/ports.py` (539 lines): Ports (interfaces). Adapters implement these; application code depends only on them.
 - class `ChatModel` L59-62  
   methods: capabilities 60, generate 62
 - class `TokenCounter` L65-71  
@@ -136,18 +136,18 @@ Private names (`_x`) are omitted; tests are listed at the end.
   methods: create 392, get 403, get_by_dedupe_key 404, payload 405, claim 406, assert_lease 407, heartbeat 408, set_stage 409, finish 410, release_for_retry 418, mark_queued 419, request_cancel 420, is_cancel_requested 421, recover_expired_leases 422, stale_queued 423, due_retries 424, active_for_version 425, latest_for_version 426, prune_finished 427
 - class `OutboxRepo` L430-436  
   methods: add 431, claim_pending 432, mark_published 433, mark_failed 434, count_pending 435, prune_published 436
-- class `ConversationRepo` L439-444  
-  methods: create 440, get_owned 441, list_owned 442, delete 443, touch 444
-- class `ChatRunRepo` L447-472  
-  methods: get_by_key 448, get_owned 449, create 450, finish 460, fail_stale_running 469, record_timings 470, timings_for 471, timings_since 472
-- class `MessageRepo` L475-488  
-  methods: add 476, add_sources 485, list_for_conversation 486, get_in_conversation 487, get_owned 488
-- class `FeedbackRepo` L491-495  
-  methods: upsert 492, list_own 495
-- class `AuditRepo` L498-509  
-  methods: add 499
-- class `UnitOfWork` L512-534  
-  methods: commit 533, rollback 534
+- class `ConversationRepo` L439-445  
+  methods: create 440, get_owned 441, list_owned 442, delete 443, touch 444, set_kb_ids 445
+- class `ChatRunRepo` L448-473  
+  methods: get_by_key 449, get_owned 450, create 451, finish 461, fail_stale_running 470, record_timings 471, timings_for 472, timings_since 473
+- class `MessageRepo` L476-489  
+  methods: add 477, add_sources 486, list_for_conversation 487, get_in_conversation 488, get_owned 489
+- class `FeedbackRepo` L492-496  
+  methods: upsert 493, list_own 496
+- class `AuditRepo` L499-510  
+  methods: add 500
+- class `UnitOfWork` L513-535  
+  methods: commit 534, rollback 535
 
 ### `packages/domain/records.py` (191 lines): Canonical persisted records as returned by repositories (project-owned, framework-free).
 - class `WorkspaceRecord` L16-21
@@ -204,13 +204,13 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `PolicyAuthorizationService` L40-105  
   methods: resolve_scope 44, resolve_scope_in 54, readable_document 91, source_readability 99
 
-### `packages/application/chat.py` (559 lines): Chat use cases: owner-only conversations, idempotent runs, final release checks, redacted history.
+### `packages/application/chat.py` (599 lines): Chat use cases: owner-only conversations, idempotent runs, final release checks, redacted history.
 - class `ChatSettings` L47-55
 - class `SourceView` L59-68
 - class `MessageView` L72-83
 - class `RunView` L87-90
-- class `ChatService` L98-540  
-  methods: create_conversation 118, list_conversations 128, get_conversation 138, delete_conversation 146, get_run 152, feedback 164, validate_question 265, ask 276, get_timings 418
+- class `ChatService` L98-580  
+  methods: create_conversation 118, list_conversations 128, get_conversation 178, delete_conversation 186, get_run 192, feedback 204, validate_question 305, ask 316, get_timings 458
 
 ### `packages/application/chunking.py` (291 lines): Structure-aware, tokenizer-bounded chunker for Armenian documents.
 - class `ArmenianChunker` L65-290  
@@ -378,7 +378,7 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - class `PostgresLexicalIndex` L33-141: ``fts=False, min_ref_len=3`` keeps only the exact-reference branch: the mode used next to the  
   methods: analyze 56, search 75
 
-### `packages/adapters/db/repositories.py` (1714 lines): PostgreSQL repository implementations (SQLAlchemy Core). Vendor types stay in this module.
+### `packages/adapters/db/repositories.py` (1721 lines): PostgreSQL repository implementations (SQLAlchemy Core). Vendor types stay in this module.
 - class `WorkspaceRepo` L78-122  
   methods: get 79, get_by_name 83, create 87, bump_revision 95, set_active_profile 105, count 110, list_all 113, storage_used_bytes 116
 - class `UserRepo` L137-182  
@@ -407,16 +407,16 @@ Private names (`_x`) are omitted; tests are listed at the end.
   methods: create 1064, get 1099, get_by_dedupe_key 1103, payload 1107, claim 1110, assert_lease 1148, heartbeat 1164, set_stage 1176, finish 1186, release_for_retry 1207, mark_queued 1233, request_cancel 1243, is_cancel_requested 1256, recover_expired_leases 1259, stale_queued 1289, due_retries 1299, active_for_version 1309, latest_for_version 1316, prune_finished 1323
 - class `OutboxRepo` L1338-1371  
   methods: add 1339, claim_pending 1344, mark_published 1355, mark_failed 1360, count_pending 1364, prune_published 1368
-- class `ConversationRepo` L1389-1432  
-  methods: create 1390, get_owned 1407, list_owned 1414, delete 1425, touch 1428
-- class `ChatRunRepo` L1452-1551  
-  methods: get_by_key 1453, get_owned 1462, create 1469, finish 1500, fail_stale_running 1522, record_timings 1531, timings_for 1536, timings_since 1543
-- class `MessageRepo` L1568-1649  
-  methods: add 1569, add_sources 1594, list_for_conversation 1623, get_in_conversation 1633, get_owned 1639
-- class `FeedbackRepo` L1652-1687  
-  methods: upsert 1653, list_own 1673
-- class `AuditRepo` L1690-1713  
-  methods: add 1691
+- class `ConversationRepo` L1389-1439  
+  methods: create 1390, get_owned 1407, list_owned 1414, delete 1425, touch 1428, set_kb_ids 1434
+- class `ChatRunRepo` L1459-1558  
+  methods: get_by_key 1460, get_owned 1469, create 1476, finish 1507, fail_stale_running 1529, record_timings 1538, timings_for 1543, timings_since 1550
+- class `MessageRepo` L1575-1656  
+  methods: add 1576, add_sources 1601, list_for_conversation 1630, get_in_conversation 1640, get_owned 1646
+- class `FeedbackRepo` L1659-1694  
+  methods: upsert 1660, list_own 1680
+- class `AuditRepo` L1697-1720  
+  methods: add 1698
 
 ### `packages/adapters/db/tables.py` (327 lines): SQLAlchemy Core table definitions mirroring migrations/sql. Used for queries only;
 
@@ -631,30 +631,30 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - def `ready` L55-58
 - def `rerank` L72-84
 
-### `apps/ui/app.py` (680 lines): Streamlit UI: login, chat with sources, documents, users/access, account.
-- def `safe_md` L71-73: Escape Markdown so model/source text cannot inject links, images or HTML.
-- def `api` L79-82
-- def `reset_session` L85-90
-- def `show_error` L93-96
-- def `handle_auth_loss` L99-103
-- def `login_screen` L109-121
-- def `password_change_screen` L124-145
-- def `sidebar` L151-187
-- def `render_sources` L193-219
-- def `render_message` L222-245
-- def `render_timings` L252-278
-- def `run_question` L289-316: Stream progress, show one validated answer. Interrupted streams recover via run ID.
-- def `chat_page` L331-365
-- def `documents_page` L371-458
-- def `review_panel` L470-501
-- def `users_page` L507-568
-- def `performance_page` L574-622
-- def `account_page` L628-643
-- def `main` L649-676
+### `apps/ui/app.py` (749 lines): Streamlit UI: login, chat with sources, documents, users/access, account.
+- def `safe_md` L73-75: Escape Markdown so model/source text cannot inject links, images or HTML.
+- def `api` L81-84
+- def `reset_session` L87-92
+- def `show_error` L95-98
+- def `handle_auth_loss` L101-105
+- def `login_screen` L111-123
+- def `password_change_screen` L126-147
+- def `sidebar` L153-217
+- def `render_sources` L223-249
+- def `render_message` L252-275
+- def `render_timings` L282-308
+- def `run_question` L319-348: Stream progress, show one validated answer. Interrupted streams recover via run ID.
+- def `chat_page` L363-418
+- def `documents_page` L424-511
+- def `review_panel` L523-554
+- def `users_page` L560-621
+- def `performance_page` L627-675
+- def `account_page` L681-696
+- def `main` L702-745
 
-### `apps/ui/client.py` (263 lines): Typed backend client used by the Streamlit UI.
+### `apps/ui/client.py` (270 lines): Typed backend client used by the Streamlit UI.
 - class `ApiError` L40-47
-- class `ApiClient` L50-262  
+- class `ApiClient` L50-269  
   methods: authenticated 57, close 87, login 91, logout 97, change_password 105, me 109, knowledge_bases 113, create_kb 116, update_kb 120, grants 124, grant 127, revoke 131, users 134, create_user 137, update_user 141, documents 145, document 151, versions 154, upload 158, upload_version 168, reindex 174, delete_document 177, pages_text 180, page_png 184, source_bytes 189, acknowledge_review 192, retry_ocr 195, job 202, cancel_job 205, conversations 209, create_conversation 212, conversation 218, delete_conversation 221, run 224, feedback 227, my_feedback 234, chat_latency 237, ask_stream 241
 
 ### `apps/worker/celery_app.py` (48 lines): Celery entrypoint. Tasks carry only job IDs; the runner loads scope/state from PostgreSQL.
@@ -809,8 +809,8 @@ Private names (`_x`) are omitted; tests are listed at the end.
 - `tests/e2e/test_ui_apptest.py`: 3 tests
 - `tests/integration/test_corpus.py`: 7 tests
 - `tests/integration/test_lexical_qdrant.py`: 6 tests
-- `tests/integration/test_pipeline.py`: 14 tests
-- `tests/security/test_access.py`: 23 tests
+- `tests/integration/test_pipeline.py`: 16 tests
+- `tests/security/test_access.py`: 24 tests
 - `tests/unit/test_agent_docs.py`: 4 tests
 - `tests/unit/test_blobstore.py`: 4 tests
 - `tests/unit/test_chat_template.py`: 1 tests

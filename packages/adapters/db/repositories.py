@@ -1431,6 +1431,13 @@ class ConversationRepo(_Repo):
             values["title"] = title
         self.c.execute(update(t.conversations).where(t.conversations.c.id == conversation_id).values(**values))
 
+    def set_kb_ids(self, conversation_id: UUID, kb_ids: Sequence[UUID]) -> None:
+        self.c.execute(
+            update(t.conversations)
+            .where(t.conversations.c.id == conversation_id)
+            .values(knowledge_base_ids=[str(k) for k in kb_ids], updated_at=_now())
+        )
+
 
 def _run(row: Row[Any]) -> ChatRunRecord:
     return ChatRunRecord(

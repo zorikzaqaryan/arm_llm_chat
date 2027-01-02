@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID
 
-from application.authorization import PolicyAuthorizationService, require
+from application.authorization import PolicyAuthorizationService, readable_kb_ids, require
 from application.profiles import EmbeddingProfiles
 from application.rag import HELP_TEXT, NO_EVIDENCE_TEXT, is_smalltalk
 from application.timing import RunTimer, bind, summarize
@@ -134,6 +134,46 @@ class ChatService:
         if conv is None:
             raise NotFound("Զրույցը չի գտնվել։", code="conversation_not_found")
         return conv
+
+    def _conversation_kb_ids(
+        self,
+        uow: UnitOfWork,
+        principal: Principal,
+        conv: ConversationRecord,
+        kb_ids: Sequence[UUID] | None,
+    ) -> list[UUID]:
+        """Keep a conversation on knowledge bases the caller can still read.
+
+        Archived or revoked bases are dropped. If none remain (corpus replaced, grant lost),
+        the conversation is rebound to the requested readable bases, or to every readable base.
+        A live conversation cannot be widened to bases it was not created with.
+        """
+        readable = readable_kb_ids(uow, principal)
+        live = [k for k in conv.knowledge_base_ids if k in readable]
+        if kb_ids:
+            wanted = list(dict.fromkeys(kb_ids))
+            if live:
+                if not set(wanted) <= set(conv.knowledge_base_ids):
+                    raise NotFound("Գիտելիքների բազան չի գտնվել։", code="knowledge_base_not_found")
+                chosen = [k for k in wanted if k in readable]
+            else:
+                chosen = [k for k in wanted if k in readable]
+                if chosen:
+                    uow.conversations.set_kb_ids(conv.id, chosen)
+        elif live:
+            chosen = live
+            if set(live) != set(conv.knowledge_base_ids):
+                uow.conversations.set_kb_ids(conv.id, live)
+        else:
+            chosen = sorted(readable, key=str)
+            if chosen:
+                uow.conversations.set_kb_ids(conv.id, chosen)
+        if not chosen:
+            raise NotFound(
+                "Այս զրույցի գիտելիքների բազաներն այլևս հասանելի չեն։ Ընտրեք հասանելի բազա։",
+                code="conversation_scope_unavailable",
+            )
+        return chosen
 
     def get_conversation(
         self, principal: Principal, conversation_id: UUID, limit: int = 100
@@ -295,9 +335,9 @@ class ChatService:
             self._replay(principal, existing, emit)
             return
 
-        requested = list(kb_ids) if kb_ids else list(conv.knowledge_base_ids)
-        if kb_ids and not set(kb_ids) <= set(conv.knowledge_base_ids):
-            raise NotFound("Գիտելիքների բազան չի գտնվել։", code="knowledge_base_not_found")
+        with self.uow() as uow:
+            requested = self._conversation_kb_ids(uow, principal, conv, kb_ids)
+            uow.commit()
         with self.uow() as uow:
             scope = PolicyAuthorizationService.resolve_scope_in(uow, principal, requested, document_ids)
         if self.embedder.count_tokens("query", [question])[0] > self.settings.embedding_max_tokens:

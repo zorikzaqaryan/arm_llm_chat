@@ -305,6 +305,44 @@ def test_failed_replacement_keeps_previous_version_live(c, fixtures, monkeypatch
     assert c.lexical.search(c.authz.resolve_scope(manager), "ժամկետը", 5)
 
 
+def test_delete_conversation_removes_messages_runs_and_feedback(c, fixtures):
+    _ws, manager = bootstrap(c)
+    kb = _kb(c, manager)
+    upload(c, manager, kb.id, fixtures["text.pdf"])
+    drain_jobs(c)
+    conv = c.chat.create_conversation(manager, [kb.id], "")
+    msg = answer_of(ask(c, manager, conv.id, "Որքա՞ն է պայմանագրի նվազագույն ժամկետը"))
+    c.chat.feedback(manager, msg.id, 1, None, None)
+    c.chat.delete_conversation(manager, conv.id)
+    with pytest.raises(NotFound):
+        c.chat.get_conversation(manager, conv.id)
+    with c.uow() as uow:
+        assert uow.conversations.get_owned(manager.workspace_id, manager.user_id, conv.id) is None
+        assert uow.messages.list_for_conversation(conv.id, 10) == []
+        assert uow.feedback.list_own(manager.user_id, 0, 10) == []
+
+
+def test_ask_rebinds_conversation_after_knowledge_base_is_archived(c, fixtures):
+    _ws, manager = bootstrap(c)
+    old = _kb(c, manager, "Հին")
+    upload(c, manager, old.id, fixtures["text.pdf"])
+    drain_jobs(c)
+    conv = c.chat.create_conversation(manager, [old.id], "")
+    answer_of(ask(c, manager, conv.id, "Որքա՞ն է պայմանագրի նվազագույն ժամկետը"))
+    c.admin.update_kb(manager, old.id, title=None, description=None, status="archived")
+    current = _kb(c, manager, "Նոր")
+    upload(c, manager, current.id, fixtures["text.pdf"])
+    drain_jobs(c)
+    _conv, views = c.chat.get_conversation(manager, conv.id)
+    assistant = next(v for v in views if v.role == "assistant")
+    assert assistant.redacted
+    msg = answer_of(ask(c, manager, conv.id, "Որքա՞ն է պայմանագրի նվազագույն ժամկետը"))
+    assert msg.answer_status == "answered"
+    rebound, _views = c.chat.get_conversation(manager, conv.id)
+    assert current.id in rebound.knowledge_base_ids
+    assert old.id not in rebound.knowledge_base_ids
+
+
 def test_stale_chat_runs_are_marked_failed(c):
     _ws, manager = bootstrap(c)
     kb = c.admin.create_kb(manager, "K", "")

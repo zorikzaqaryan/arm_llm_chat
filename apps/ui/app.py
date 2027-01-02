@@ -44,6 +44,8 @@ ERROR_LABELS = {
     "search_unavailable": "Որոնման ծառայությունը ժամանակավորապես անհասանելի է։",
     "busy": "Համակարգը զբաղված է։ Փորձեք մի փոքր ուշ։",
     "scope_changed": "Ձեր մուտքի իրավունքները կամ աղբյուրները փոխվեցին պատասխանի ընթացքում։ Կրկնեք հարցը։",
+    "conversation_scope_unavailable": "Այս զրույցի գիտելիքների բազաներն այլևս հասանելի չեն։ Ընտրեք հասանելի բազա։",
+    "knowledge_base_not_found": "Գիտելիքների բազան չի գտնվել։",
 }
 TIMING_LABELS = {
     "prepare": "Նախապատրաստում",
@@ -168,19 +170,47 @@ def sidebar() -> list[Any]:
         if not kbs:
             st.info("Ձեզ հասանելի գիտելիքների բազաներ չկան։")
         selected = st.multiselect(
-            "Գիտելիքների բազաներ", options=kbs, format_func=lambda k: k.title, default=kbs[:1], key="kb_select"
+            "Գիտելիքների բազաներ", options=kbs, format_func=lambda k: k.title, default=list(kbs), key="kb_select"
         )
+        if st.session_state.get("pending"):
+            st.info("Պատասխանը պատրաստվում է… Կարող եք անցնել այլ ներդիր, գործընթացը կշարունակվի։")
         if st.button("Նոր զրույց", use_container_width=True, disabled=not selected):
             st.session_state.conversation_id = None
             st.session_state.pending = None
+            st.session_state.open_chat = True
             st.rerun()
         st.caption("Իմ զրույցները")
         try:
             for conv in api().conversations()[:30]:
                 label = conv.title or conv.created_at.astimezone().strftime("%Y-%m-%d %H:%M")
-                if st.button(label[:40], key=f"conv-{conv.id}", use_container_width=True):
+                open_col, delete_col = st.columns([5, 1])
+                if open_col.button(label[:40], key=f"conv-{conv.id}", use_container_width=True):
                     st.session_state.conversation_id = conv.id
                     st.session_state.pending = None
+                    st.session_state.confirm_delete_id = None
+                    st.session_state.open_chat = True
+                    st.rerun()
+                if delete_col.button("✕", key=f"del-{conv.id}", help="Ջնջել զրույցը"):
+                    st.session_state.confirm_delete_id = conv.id
+                    st.rerun()
+            pending_delete = st.session_state.get("confirm_delete_id")
+            if pending_delete is not None:
+                st.warning("Ջնջե՞լ այս զրույցը։ Այն կհեռացվի նաև տվյալների բազայից։")
+                yes, no = st.columns(2)
+                if yes.button("Ջնջել", key="confirm-del", type="primary", use_container_width=True):
+                    try:
+                        api().delete_conversation(pending_delete)
+                    except ApiError as exc:
+                        handle_auth_loss(exc)
+                        show_error(exc)
+                    else:
+                        if st.session_state.get("conversation_id") == pending_delete:
+                            st.session_state.conversation_id = None
+                            st.session_state.pending = None
+                        st.session_state.confirm_delete_id = None
+                        st.rerun()
+                if no.button("Չեղարկել", key="cancel-del", use_container_width=True):
+                    st.session_state.confirm_delete_id = None
                     st.rerun()
         except ApiError as exc:
             show_error(exc)
@@ -286,13 +316,15 @@ def _feedback(message_id: UUID, rating: int, category: str | None = None) -> Non
         show_error(exc)
 
 
-def run_question(conversation_id: UUID, question: str, key: UUID) -> None:
+def run_question(conversation_id: UUID, question: str, key: UUID, kb_ids: list[UUID] | None = None) -> None:
     """Stream progress, show one validated answer. Interrupted streams recover via run ID."""
     run_id: UUID | None = None
+    with st.chat_message("user"):
+        st.markdown(safe_md(question))
     st.caption("Պատասխանի ձևավորումը կարող է տևել մեկ րոպեից (GPU) մինչև 10 րոպե (միայն CPU)։ Մի՛ փակեք էջը։")
-    with st.status(STAGE_LABELS["accepted"], expanded=False) as status:
+    with st.spinner("Պատասխանը պատրաստվում է…"), st.status(STAGE_LABELS["accepted"], expanded=True) as status:
         try:
-            for event in api().ask_stream(conversation_id, question, key):
+            for event in api().ask_stream(conversation_id, question, key, knowledge_base_ids=kb_ids):
                 if event.run_id:
                     run_id = event.run_id
                     st.session_state.pending["run_id"] = event.run_id
@@ -331,35 +363,56 @@ def _recover(run_id: UUID) -> None:
 def chat_page() -> None:
     selected = st.session_state.get("kb_select") or []
     conv_id: UUID | None = st.session_state.get("conversation_id")
+    pending = st.session_state.get("pending")
+    stale_scope = False
     st.title("Զրույց փաստաթղթերի հետ")
     if conv_id:
         try:
             detail = api().conversation(conv_id)
-            for m in detail.messages:
+            active_ids = {k.id for k in api().knowledge_bases() if k.status == "active"}
+            stale_scope = not (set(detail.conversation.knowledge_base_ids) & active_ids)
+            if stale_scope:
+                st.info(
+                    "Այս զրույցի գիտելիքների բազաներն այլևս հասանելի չեն։ "
+                    "Նախկին պատասխանները թաքցված են, եթե աղբյուրները ջնջվել են։ "
+                    "Նոր հարցերը կորոնվեն ընտրված բազաներում։"
+                )
+            messages = list(detail.messages)
+            if pending and pending.get("conversation_id") == conv_id:
+                for i in range(len(messages) - 1, -1, -1):
+                    if messages[i].role == "user" and messages[i].text == pending.get("question"):
+                        del messages[i]
+                        break
+            for m in messages:
                 render_message(m)
         except ApiError as exc:
             handle_auth_loss(exc)
             show_error(exc)
             st.session_state.conversation_id = None
+            conv_id = None
     elif not selected:
         st.info("Ընտրեք գիտելիքների բազա ձախ վահանակում։")
-    err = st.session_state.pop("last_error", None)
-    if err is not None:
-        show_error(err)
-    pending = st.session_state.get("pending")
-    if pending and pending.get("conversation_id"):
-        run_question(pending["conversation_id"], pending["question"], pending["key"])
-        st.rerun()
     limit = st.session_state.me.limits.get("max_question_characters", 2000)
-    question = st.chat_input("Գրեք ձեր հարցը հայերենով…", max_chars=limit, disabled=not (conv_id or selected))
+    can_ask = bool(selected) if (conv_id is None or stale_scope) else True
+    question = st.chat_input(
+        "Գրեք ձեր հարցը հայերենով…", max_chars=limit, disabled=not can_ask or bool(pending)
+    )
     if question:
         try:
+            kb_ids: list[UUID] | None = None
             if conv_id is None:
                 conv = api().create_conversation([k.id for k in selected], title=question[:80])
                 st.session_state.conversation_id = conv.id
                 conv_id = conv.id
+            elif stale_scope:
+                kb_ids = [k.id for k in selected]
             # The idempotency key is created once per question and survives Streamlit reruns.
-            st.session_state.pending = {"conversation_id": conv_id, "question": question, "key": uuid.uuid4()}
+            st.session_state.pending = {
+                "conversation_id": conv_id,
+                "question": question,
+                "key": uuid.uuid4(),
+                "kb_ids": kb_ids,
+            }
             st.rerun()
         except ApiError as exc:
             show_error(exc)
@@ -665,7 +718,8 @@ def main() -> None:
         password_change_screen(forced=True)
         return
     sidebar()
-    pages = [st.Page(chat_page, title="Զրույց", url_path="chat", default=True)]
+    chat = st.Page(chat_page, title="Զրույց", url_path="chat", default=True)
+    pages = [chat]
     if "document:write" in me.permissions:
         pages.append(st.Page(documents_page, title="Փաստաթղթեր", url_path="documents"))
     if "user:manage" in me.permissions:
@@ -673,7 +727,22 @@ def main() -> None:
     if "metrics:read" in me.permissions:
         pages.append(st.Page(performance_page, title="Արագագործություն", url_path="performance"))
     pages.append(st.Page(account_page, title="Հաշիվ", url_path="account"))
-    st.navigation(pages).run()
+    nav = st.navigation(pages)
+    if st.session_state.pop("open_chat", False):
+        st.switch_page(chat)
+    nav.run()
+    err = st.session_state.pop("last_error", None)
+    if err is not None:
+        show_error(err)
+    pending = st.session_state.get("pending")
+    if pending and pending.get("conversation_id"):
+        run_question(
+            pending["conversation_id"],
+            pending["question"],
+            pending["key"],
+            pending.get("kb_ids"),
+        )
+        st.rerun()
 
 
 main()

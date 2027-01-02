@@ -239,11 +239,18 @@ class ApiClient:
         return ChatLatencyOut.model_validate(resp.json())
 
     def ask_stream(
-        self, conversation_id: UUID, question: str, idempotency_key: UUID, document_ids: list[UUID] | None = None
+        self,
+        conversation_id: UUID,
+        question: str,
+        idempotency_key: UUID,
+        document_ids: list[UUID] | None = None,
+        knowledge_base_ids: list[UUID] | None = None,
     ) -> Iterator[ChatEvent]:
         body: dict[str, Any] = {"question": question, "idempotency_key": str(idempotency_key)}
         if document_ids:
             body["document_ids"] = [str(d) for d in document_ids]
+        if knowledge_base_ids:
+            body["knowledge_base_ids"] = [str(k) for k in knowledge_base_ids]
         try:
             with self._http.stream(
                 "POST",

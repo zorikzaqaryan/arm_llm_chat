@@ -23,8 +23,8 @@
 {"id": "S023", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
 {"id": "S024", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
 {"id": "S025", "review_status": "accepted", "note": "missing fact is absent from the question; source states the conditions"}
-{"id": "S026", "review_status": "quarantined", "note": "needs unpublished regulation 8/07"}
-{"id": "S027", "review_status": "quarantined", "note": "needs unpublished regulation 8/07"}
+{"id": "S026", "review_status": "accepted", "note": "regulation 8/07 is published; quote coverage is in published chunks"}
+{"id": "S027", "review_status": "accepted", "note": "regulation 8/07 is published; quote coverage is in published chunks"}
 {"id": "S028", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
 {"id": "S029", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
 {"id": "S030", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
@@ -32,7 +32,7 @@
 {"id": "S032", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
 {"id": "S033", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
 {"id": "S034", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
-{"id": "S035", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
+{"id": "S035", "review_status": "rewritten", "note": "The source and published chunks print 9,000, 8,582 and 417.81. The previous question used 8,582.19, which is not in the source. 9,000 − 8,582 = 418, which is not the printed loss, so the expected answer is the printed 417.81 rather than a reconstructed subtraction."}
 {"id": "S036", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
 {"id": "S037", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}
 {"id": "S038", "review_status": "accepted", "note": "expected answer grounded in published evidence quotes"}

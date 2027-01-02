@@ -130,10 +130,11 @@ def load_corpus(username: str) -> tuple[dict[str, set[UUID]], dict[UUID, list[st
     """Published document ids by file hash, and published chunk texts by document id."""
     from sqlalchemy import text
 
-    from evaluation.qa_evaluate import Context
+    from adapters.wiring import Container
+    from api.cli import _principal
 
-    ctx = Context(username, None)
-    container = ctx.container()
+    container = Container()
+    principal = _principal(container, username)
     published_for_hash: dict[str, set[UUID]] = {}
     texts_for_doc: dict[UUID, list[str]] = {}
     with container.engine.connect() as conn:
@@ -147,7 +148,7 @@ def load_corpus(username: str) -> tuple[dict[str, set[UUID]], dict[UUID, list[st
                 "JOIN document_versions pub ON pub.id = pd.current_version_id "
                 "WHERE d.workspace_id = :ws AND d.deleted_at IS NULL AND pd.deleted_at IS NULL"
             ),
-            {"ws": ctx.principal.workspace_id},
+            {"ws": principal.workspace_id},
         ).all()
         for row in rows:
             if row.index_status != "published":

@@ -17,7 +17,7 @@ Never read report `.json` files whole (0.2–1.6 MB).
 
 ## Run the FSM kit (current corpus; use this by default)
 
-Datasets `evaluation/datasets/fsm_kit_v1/{scenarios,fresh_client,lookup_sample,lookup}.jsonl`. Commands: `docs/evaluation.md`, first section.
+Datasets `evaluation/datasets/fsm_kit_v1/{scenarios,fresh_client,lookup_sample,lookup}.jsonl`. Commands: `docs/evaluation.md`, first section. Official runs read `MANIFEST.json` and execute preflight.
 
 | Goal | Mode | Time / cost |
 |---|---|---|
@@ -35,8 +35,8 @@ All commands run in the api container; prefix long runs with `caffeinate -i -s` 
 
 | Goal | Command | Time / cost |
 |---|---|---|
-| Quick check after a change | `./scripts/eval-qa.sh evaluate --dataset evaluation/datasets/generated/qa_fsm_laws_v1.jsonl --split heldout --language hy --out evaluation/results/local/check.json` | ~2 min, <$0.10 |
-| Full baseline | same without `--split/--language`, `--concurrency 6` | ~10 min, ~$0.40 |
+| Quick check after a change | `EVAL_LOCAL_GENERATOR=1 ./scripts/eval-qa.sh kit --mode retrieval --dataset evaluation/datasets/fsm_kit_v1/lookup_sample.jsonl --out evaluation/results/local/check.json` | a few minutes, $0 |
+| Full baseline | `EVAL_LOCAL_GENERATOR=1 ./scripts/eval-qa.sh kit --mode e2e --dataset evaluation/datasets/fsm_kit_v1/scenarios.jsonl --concurrency 1 --out evaluation/results/local/e2e_scenarios_hy.json` | local `qwen3.6:27b`, concurrency 1 |
 | Compare a generator (OpenRouter) | add `--generator-model qwen/<model>` (Qwen3.5 family only) | as above |
 | Compare a local Ollama generator | `EVAL_LOCAL_GENERATOR=1` + Mac Ollama model (skill `armchat-local-generator`) | slower; concurrency 1 |
 | Retrieval only | `./scripts/eval-qa.sh sweep --dataset ... --out evaluation/results/local/sweep.json` | ~3 min, $0 (`--with-trigram`: ~20 min) |

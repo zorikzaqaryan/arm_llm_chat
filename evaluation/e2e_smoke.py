@@ -2,7 +2,7 @@
 
     docker compose run --rm -v "$PWD/secrets/bootstrap_password.txt:/run/secrets/pw:ro" api \
         python -m evaluation.e2e_smoke --username manager --password-file /run/secrets/pw \
-        --kb "Օրենքներ" --question "..." --expect-text "..."
+        --kb "Բանկային գործունեություն" --question "..." --expect-text "..."
 
 Reports which path ran (REAL_STACK). Never prints the password or token.
 """

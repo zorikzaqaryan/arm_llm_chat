@@ -25,6 +25,7 @@ from application.query_terms import (
     PrecedentRef,
     disambiguate_acts,
     legal_wording,
+    list_item_ref,
     missing_precedents,
     named_acts,
     named_precedents,
@@ -634,6 +635,20 @@ class HaystackRagEngine:
                 ends = uow.chunks.document_ends(scope, named_versions[0])
             evidence = self._evidence_with_ends(evidence, ends)
             diagnostics["named_ends"] = len(ends)
+        # A page-and-item lookup names the decision, not the list text. Pin the matching page chunk.
+        item_ref = list_item_ref(question)
+        if item_ref and act_versions:
+            page, marker = item_ref
+            pinned: list[Passage] = []
+            with self.uow() as uow:
+                for version_id in act_versions:
+                    pinned.extend(
+                        p for p in uow.chunks.document_page_chunks(scope, version_id, page) if marker in p.text
+                    )
+            # Several decisions can share a number. Pin only when one of them has this page item.
+            if pinned and len({p.document_id for p in pinned}) == 1:
+                evidence = self._evidence_with_ends(evidence, pinned)
+                diagnostics["list_item_pins"] = len(pinned)
         # A regulation title can run past the first chunk. Keep the opening when the question asks for it.
         if len(act_versions) == 1 and "վերնագր" in question:
             with self.uow() as uow:

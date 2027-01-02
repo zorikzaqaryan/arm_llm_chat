@@ -10,6 +10,8 @@ chat. Never average the two datasets. Comparisons with significance tests: `kit_
 | `kit_e2e-fresh-client-hy-p2-qwen3_6-27b.json` | qwen3.6:27b | fresh_client.jsonl | e2e | 61 | 0.672 | 0.508 | 0.475 | 9 | 70.960 | – | 2027-01-01 |
 | `kit_e2e-lookup-misses-14-final-qwen3_6-27b.json` | qwen3.6:27b | lookup_misses_14.jsonl | e2e | 14 | 0.714 | 0.643 | 0.643 | 0 | 73.000 | – | 2027-01-01 |
 | `kit_e2e-lookup-random-100-p2-qwen3_6-27b.json` | qwen3.6:27b | lookup_random_100_p2.jsonl | e2e | 100 | 0.895 | 0.860 | 0.850 | 1 | 58.410 | – | 2027-01-01 |
+| `kit_e2e-lookup-random-200-qwen3_6-27b.json` | qwen3.6:27b | lookup_random_200.jsonl | e2e | 200 | 0.927 | 0.885 | 0.870 | 2 | 66.860 | – | 2027-01-02 |
+| `kit_retrieval-lookup-random-200.json` | None | lookup_random_200.jsonl | retrieval | 0 | – | – | – | None | – | – | 2027-01-01 |
 | `kit_e2e-lookup-qwen4-max.json` | qwen4-max | lookup_sample.jsonl | e2e | 120 | 0.879 | 0.867 | 0.867 | 0 | 6.180 | 13.700 | 2026-12-30 |
 | `kit_e2e-lookup-qwen3_8-flash.json` | qwen3.8-flash | lookup_sample.jsonl | e2e | 120 | 0.838 | 0.808 | 0.800 | 2 | 4.460 | 1.340 | 2026-12-30 |
 | `kit_e2e-lookup-qwen3_6-27b.json` | qwen3.6-27b | lookup_sample.jsonl | e2e | 120 | 0.800 | 0.767 | 0.758 | 2 | 3.330 | 4.540 | 2026-12-30 |

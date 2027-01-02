@@ -1,19 +1,112 @@
 {
-  "version": "fsm_kit_v1.1",
+  "schema_version": "kit_manifest.v2",
+  "version": "fsm_kit_v1.2",
   "corpus": "pdf_examples/FSM-docs",
+  "corpus_fingerprint": "60fcd02c00d356664974fc7040f611aa1c4df91fea4fd5a949225acbdbda6392",
+  "processing_fingerprint": "proc-f951ca9806458bcb1ceb4cd8",
   "published_docs": 281,
   "chunks": 10535,
   "headline_language": "hy",
+  "language_policy": {
+    "headline": "hy",
+    "diagnostic_only": [
+      "hy-Latn",
+      "ru",
+      "en"
+    ]
+  },
+  "excluded_tasks": [
+    "continuation"
+  ],
+  "validation": {
+    "chunk_coverage": 0.5,
+    "near_duplicate_jaccard": 0.92
+  },
   "scored": {
     "scenarios": "scenarios.jsonl",
-    "lookup_sample": "lookup_sample.jsonl",
+    "lookup_sample": "lookup_sample.jsonl"
+  },
+  "held_out": {
     "fresh_client": "fresh_client.jsonl",
     "fresh_lookup": "fresh_lookup.jsonl"
   },
-  "tuning": {"tune_lookup": "tune_lookup.jsonl"},
+  "tuning": {
+    "tune_lookup": "tune_lookup.jsonl"
+  },
   "diagnostic": {
     "lookup": "lookup.jsonl",
     "lookup_500": "lookup_500.jsonl"
   },
-  "quarantine": "quarantine.jsonl"
+  "quarantine": "quarantine.jsonl",
+  "quarantine_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "datasets": {
+    "scenarios.jsonl": {
+      "role": "scored",
+      "sha256": "e6d33c36e1fc6412166d99a303635695245e93078c16f3b18ef42aca3937af2c",
+      "rows": 72,
+      "hy": 65,
+      "eligible": 65,
+      "continuation": 0,
+      "out_of_scope_language": 7
+    },
+    "lookup_sample.jsonl": {
+      "role": "scored",
+      "sha256": "a7596ba5a63aa7a40bf8f69d93c218a9ad331d936c06fe4e29763247d0bbf106",
+      "rows": 120,
+      "hy": 120,
+      "eligible": 120,
+      "continuation": 0,
+      "out_of_scope_language": 0
+    },
+    "fresh_client.jsonl": {
+      "role": "held_out",
+      "sha256": "4d83bc2884d657eb050a2e5e4c6e322c84d33db1961e2d9125f234a144851e60",
+      "rows": 69,
+      "hy": 61,
+      "eligible": 61,
+      "continuation": 0,
+      "out_of_scope_language": 8
+    },
+    "fresh_lookup.jsonl": {
+      "role": "held_out",
+      "sha256": "cbc8020642839ce7639401534691a4bc8a674d19606937f2fe21be2b09468e31",
+      "rows": 120,
+      "hy": 120,
+      "eligible": 120,
+      "continuation": 0,
+      "out_of_scope_language": 0
+    },
+    "tune_lookup.jsonl": {
+      "role": "tuning",
+      "sha256": "7cb2cf5cd9779381eea569750ab06cba666dcc2f2cc7ffb8fefabf832265f8cc",
+      "rows": 500,
+      "hy": 500,
+      "eligible": 460,
+      "continuation": 40,
+      "out_of_scope_language": 0
+    },
+    "lookup.jsonl": {
+      "role": "diagnostic",
+      "sha256": "b0c62b2daf28f496ef13a38b1b0e570d3a9e1b76148fa721cb60e427a4d681f0",
+      "rows": 2800,
+      "hy": 2800,
+      "eligible": 2594,
+      "continuation": 206,
+      "out_of_scope_language": 0
+    },
+    "lookup_500.jsonl": {
+      "role": "diagnostic",
+      "sha256": "4b32457fc351734793a5ec70be1d81ffb70932f74c41b0bf63455af2377d71d6",
+      "rows": 500,
+      "hy": 500,
+      "eligible": 500,
+      "continuation": 0,
+      "out_of_scope_language": 0
+    }
+  },
+  "notes": {
+    "fresh_lookup": "120 lookup rows disjoint from lookup_sample and tune_lookup; every row is also in lookup.jsonl",
+    "fresh_client": "held-out client questions; do not tune on this file",
+    "lookup": "search diagnostic, not client answer quality"
+  }
 }

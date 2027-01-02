@@ -1,6 +1,6 @@
 # Evaluation quality roadmap
 
-Work plan for other agents. Audit date: **2026-12-31**. Corpus: `pdf_examples/FSM-docs` plus the live
+Work plan for other agents. Audit date: **2027-01-02**. Corpus: `pdf_examples/FSM-docs` plus the live
 stack (281 published documents, 10,535 chunks). Status values: `todo`, `doing`, `done`, `blocked`.
 Fill results only from real checks. Do not treat a score as ground truth until the item that produced
 it is `done`.
@@ -47,9 +47,9 @@ Harness usage stays in [docs/evaluation.md](../docs/evaluation.md). Measured pro
 |---|---|
 | Files under `pdf_examples/` | 294 = 293 in `FSM-docs/` + 1 stray PDF at `pdf_examples/` root |
 | `FSM-docs` mix | 197 precedents, 83 banking, 13 business-practice; 265 PDF, 28 DOCX |
-| Imported documents | 286 (7 byte-identical copies skipped at upload) |
-| Published / pending review / same-text duplicate | 278 / 2 / 6 |
-| Pending | Regulation **8/05** (7 low-OCR pages) and **8/07** (1 empty table page) |
+| Imported documents | 287 current rows: 281 published + 6 same-text duplicates with no current version |
+| Published / pending review / same-text duplicate | 281 / 0 unpublished current versions / 6 |
+| Pending | None unpublished. 8/05 and 8/07 are published and still carry 8 review pages from the earlier OCR pass. |
 | Active knowledge bases | `Բանկային գործունեություն`, `Գործարար Սովորույթներ`, `Նախադեպեր` |
 | Archived knowledge bases still named in old evals | `FSM-docs`, `Օրենքներ` |
 | Stray root PDF | `aRWYQ7pReVYa4ac__ՀՀՕՐԵՆՔԸԱՎՏՈՏՐԱՆՍՊՈՐՏԱՅԻՆ…ԱՊԱՀՈՎԱԳՐՈՒԹՅԱՆՄԱՍԻՆ.pdf` (APPA law). Byte-identical to nothing in `FSM-docs`. Not indexed. |
@@ -62,15 +62,15 @@ aliases resolve to the published original (`D227-*`).
 
 | File | Rows | Role today | Quality |
 |---|---:|---|---|
-| `fsm_kit_v1/scenarios.jsonl` | 72 | Main client suite | 65 `hy`, 4 `hy-Latn`, 3 `ru`. 59 answer, 4 clarify, 9 abstain. Authored. S026/S027 need unpublished 8/07. |
-| `fsm_kit_v1/lookup.jsonl` | 2,800 | Full extractive lookup | All `hy`. 2,717 extractive + 83 authored. 10 items per kit document (280 kit docs). 1,614 questions strongly overlap the gold quote. |
-| `fsm_kit_v1/lookup_sample.jsonl` | 120 | Paid e2e sample | Contains **D249-05** (8/05, pending). Contains **D271-03** (scan table missing from chunks). |
-| `fsm_kit_v1/tune_lookup.jsonl` | 500 | Search tuning | 40 `continuation` items. 4 items on pending 8/05. |
-| `fsm_kit_v1/fresh_lookup.jsonl` | 120 | Held-out lookup | Contains **D252-05** (8/07, pending). Contains **D271-10**. |
-| `fsm_kit_v1/fresh_client.jsonl` | 47 | Held-out client | 39 `hy` + 8 `hy-Latn`. 2 clarify (generator asked for 6). Insurance topic leaked bankruptcy-law questions. F009 gold text says `բանկը (կրեդիտառուն)`. |
-| `fsm_kit_v1/lookup_500.jsonl` | 500 | Undocumented local sample | Subset of `lookup`. Overlaps `tune_lookup` by 102 ids. Not produced by `evaluation.kit`. |
-| `generated/qa_fsm_laws_v1.jsonl` | 488 | Stale | Old corpus (`FSM-docs` / `Օրենքներ`, 149 docs). 247 `hy` + 241 `en`. Document ids are gone. |
-| `pilot_law_ho63n_v1.jsonl` | 21 | Stale | APPA law, KB `Օրենքներ`. That law is the stray root PDF and is not in the live corpus. |
+| `fsm_kit_v1/scenarios.jsonl` | 72 | Main client suite | 65 `hy`, 4 `hy-Latn`, 3 `ru`. 59 answer, 4 clarify, 9 abstain. S026/S027 validate against published 8/07. S035 rewritten to the printed amounts. |
+| `fsm_kit_v1/lookup.jsonl` | 2,800 | Full extractive lookup | All `hy`. Quote coverage 2800 / 2800. D169-10 and D226-09 keys corrected to articles 1017 and 1168. |
+| `fsm_kit_v1/lookup_sample.jsonl` | 120 | Search sample | 120 / 120 validate. Subset of `lookup`. |
+| `fsm_kit_v1/tune_lookup.jsonl` | 500 | Search tuning | 40 `continuation` items, dropped from scored runs. 460 eligible. |
+| `fsm_kit_v1/fresh_lookup.jsonl` | 120 | Held-out from `lookup_sample` and `tune_lookup` | Every row is also in `lookup.jsonl`. |
+| `fsm_kit_v1/fresh_client.jsonl` | 69 | Held-out client | 61 `hy` + 8 `hy-Latn`. 4 clarify. F009 and F029–F033 keys were repaired earlier. |
+| `fsm_kit_v1/lookup_500.jsonl` | 500 | Diagnostic subset | Subset of `lookup`. Overlaps `tune_lookup` by 102 ids. |
+| `archive/qa_fsm_laws_v1.jsonl` | 488 | Archived | Old corpus. Not scored. |
+| `archive/pilot_law_ho63n_v1.jsonl` | 21 | Archived | Old APPA pilot. Not scored. |
 
 Original kit review queue `~/Documents/LLM_CHAT_DATA_EVAL/FSM-Eval-Kit/review.csv`: **2,872 / 2,872
 `pending`**. No legal sign-off.
@@ -497,19 +497,16 @@ and bank business-practice notes. Quote coverage is ≥ 0.83. Held-out Armenian 
 
 | # | Item | Status | Depends |
 |---|---|---|---|
-| 3.1 | Archive stale datasets | todo | 2.4 |
-| 3.2 | Align docs, skill, and `eval-qa.sh` | todo | 0.2, 0.5 |
-| 3.3 | Results index includes current local generator | todo | — |
-| 3.4 | Split diagnostic vs scored commands | todo | 0.5 |
+| 3.1 | Archive stale datasets | done | 2.4 |
+| 3.2 | Align docs, skill, and `eval-qa.sh` | done | 0.2, 0.5 |
+| 3.3 | Results index includes current local generator | done | — |
+| 3.4 | Split diagnostic vs scored commands | done | 0.5 |
 | 3.5 | Optional: HTTP and multi-turn eval | todo | 1.1 |
 
 #### 3.1 Archive stale datasets
 
-Move to `evaluation/datasets/archive/` (or mark unusable in place):
-
-- `pilot_law_ho63n_v1.jsonl`
-- `generated/qa_fsm_laws_v1.jsonl`
-- `lookup_500.jsonl` unless 1.4 keeps it
+Done 2027-01-02: `pilot_law_ho63n_v1.jsonl` and `generated/qa_fsm_laws_v1.jsonl` are in
+`evaluation/datasets/archive/`. `lookup_500.jsonl` stays as a diagnostic subset of `lookup`.
 
 Keep `runner.py`, `qa_generate.py`, `qa_evaluate.py`, `retrieval_sweep.py`, `sparse_tuning.py` until
 the kit validator and retrieval modes fully replace them. Document them as **legacy**. Do not
@@ -529,7 +526,10 @@ Update in one pass:
 - [AGENTS.md](../AGENTS.md) evaluation blurb if commands changed
 - this roadmap: mark items `done`
 
-`docs/evaluation.md` still says `qa_generate --languages hy,en`. New generation defaults to `hy`.
+Done 2027-01-02: `docs/evaluation.md`, both eval skills, `eval-qa.sh`, and the smoke-test example
+name the FSM kit, local `qwen3.6:27b`, Armenian headline scoring, and manifest preflight.
+A random 200 lookup e2e on prompt v3 scored 0.927 with 2 critical errors. List-item page pins
+are deployed. Prompt v5 is not live: it introduced a critical error on `D277-02`.
 
 #### 3.3 Results index
 

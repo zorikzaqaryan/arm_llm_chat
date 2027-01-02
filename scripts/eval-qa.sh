@@ -8,7 +8,8 @@
 # Default: OpenRouter generator + OpenRouter judge (compose.openrouter.yaml).
 # Local Mac Ollama generator (judge still on OpenRouter):
 #   EVAL_LOCAL_GENERATOR=1 ./scripts/eval-qa.sh evaluate ...
-#   ./scripts/eval-qa.sh generate --out evaluation/datasets/generated/qa_v1.jsonl [--per-doc 2] [--kb FSM-docs]
+#   ./scripts/eval-qa.sh generate --out evaluation/datasets/generated/qa_v1.jsonl [--per-doc 2]
+# Official kit runs execute manifest preflight. Use --diagnostic only for non-official checks.
 #   ./scripts/eval-qa.sh evaluate --dataset evaluation/datasets/generated/qa_v1.jsonl \
 #       --out evaluation/results/local/qa_v1.json [--limit 20] [--resume]
 #   ./scripts/eval-qa.sh sweep --dataset evaluation/datasets/generated/qa_v1.jsonl \
@@ -30,7 +31,9 @@ case "$cmd" in
   kit-fusion) module=evaluation.kit_fusion ;;
   kit-fresh) module=evaluation.kit_fresh ;;
   kit-ablation) module=evaluation.kit_ablation ;;
-  *) echo "usage: $0 kit|kit-fusion|kit-fresh|kit-ablation|generate|evaluate|sweep|tune-sparse [options]  (see --help of each)" >&2; exit 2 ;;
+  kit-validate) module=evaluation.kit_validate ;;
+  kit-manifest) module=evaluation.kit_manifest ;;
+  *) echo "usage: $0 kit|kit-validate|kit-manifest|kit-fusion|kit-fresh|kit-ablation|generate|evaluate|sweep|tune-sparse [options]  (see --help of each)" >&2; exit 2 ;;
 esac
 shift
 

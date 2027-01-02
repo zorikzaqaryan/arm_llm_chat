@@ -11,15 +11,24 @@ reviewed Armenian items after the P2 coverage add. `lookup`, `tune_lookup`, `loo
 `fresh_lookup` measure search. A paid lookup e2e run is optional and must be labeled extractive lookup;
 never average it with scenarios. Continuation items are dropped from scored and tuned lookup runs.
 `lookup_500.jsonl` is a diagnostic subset of `lookup` (overlaps `tune_lookup` by 102 ids).
-The live corpus is 281 published documents and 10,535 chunks. Quarantine is empty: the last three
-lookup quotes were rewritten to the indexed table rows. Headline Armenian scores on local
-`qwen3.6:27b`, measured before the later lookup fixes, are 0.869 on 65 scenarios (0 critical) and
-0.672 on 61 `fresh_client` items (9 critical). A 2027-01-01 extractive lookup run of 100 new random
-Armenian questions scored 0.895, with 1 critical error. That lookup run is a search diagnostic, not
-the headline answer-quality score.
+The live corpus is 281 published documents and 10,535 chunks. Six same-text regulation copies have
+no current version and stay out of the index. Quarantine is empty. `MANIFEST.json` is the scored
+configuration: corpus fingerprint, dataset SHA-256 values, eligible Armenian counts, held-out files,
+and the continuation exclusion. Official `kit` runs execute preflight and stop when the fingerprint,
+quote coverage, review sidecar, or index counts disagree. `--diagnostic` keeps the run going and
+marks the report non-official. Local samples under `evaluation/results/local/` are diagnostic.
+`fresh_lookup` is held out from `lookup_sample` and `tune_lookup`; every one of its 120 rows is also
+in `lookup.jsonl`. Headline Armenian scores on local `qwen3.6:27b`, measured before the later lookup
+fixes, are 0.869 on 65 scenarios (0 critical) and 0.672 on 61 `fresh_client` items (9 critical).
+Those headline runs used the questions as they stood on 2027-01-01. S035 was later corrected because
+the question used `8,582.19`, which is not in the source. A 2027-01-01 extractive lookup run of 100
+new random Armenian questions scored 0.895, with 1 critical error. A later random 200 scored 0.927, with
+2 critical errors. Those lookup runs are search diagnostics, not the headline answer-quality score.
 
 ```bash
 D=evaluation/datasets/fsm_kit_v1; R=evaluation/results/local
+./scripts/eval-qa.sh kit-manifest --check --dataset $D/scenarios.jsonl --out $R/preflight_scenarios.json
+./scripts/eval-qa.sh kit-validate --dataset $D/lookup_sample.jsonl --out $R/validate_lookup_sample.json
 ./scripts/eval-qa.sh kit --mode retrieval --dataset $D/lookup.jsonl --out $R/retrieval.json      # search only, no LLM
 ./scripts/eval-qa.sh kit --mode oracle --dataset $D/scenarios.jsonl --generator-model qwen/<m> --out $R/o.json
 EVAL_LOCAL_GENERATOR=1 ./scripts/eval-qa.sh kit --mode e2e --dataset $D/scenarios.jsonl --concurrency 1 --out $R/e.json
@@ -31,8 +40,8 @@ EVAL_LIVE_CODE=1 ./scripts/eval-qa.sh kit-ablation --out evaluation/results/loca
 - `oracle` gives the model the right text (model quality only), `e2e` is the real chat.
 - Current generator for tests: local Ollama `qwen3.6:27b` (`EVAL_LOCAL_GENERATOR=1`). Do not switch the live chat back to Ayb.
 - Headline scores use `--language hy` (the default). `--language all` keeps Latin-letter and Russian rows as diagnostics.
-- Quarantined ids in `quarantine.jsonl` are skipped unless `--include-quarantine`. Validate first with `python -m evaluation.kit_validate`.
-- Before a scored run, drop items whose gold document is not published, or whose expected answer is not in that document.
+- Quarantined ids in `quarantine.jsonl` are skipped unless `--include-quarantine`. Official runs already execute preflight.
+- Stale pilot and generated datasets are in `evaluation/datasets/archive/`.
 - `--resume` retries failed rows; `--rejudge <rows.jsonl> --judge-model <m>` grades stored answers again. Try a new
   judge on 5 answers and read `cost_usd` first: one cost about $9 for 203 usable grades.
 - `.rows.jsonl` files hold document excerpts: keep them in `evaluation/results/local/`.

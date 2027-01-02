@@ -45,13 +45,14 @@ from domain.models import Answer, AnswerStatus, Evidence
 from domain.ports import RagRequest
 from domain.text import armenian_ratio
 from evaluation.kit import PROMPT_COVERAGE, KitItem, coverage, is_hit, load_items
+from evaluation.kit_manifest import KIT_DIR, load_corpus_snapshot, preflight
 from evaluation.kit_validate import load_quarantine, scored_items
 from evaluation.qa_common import DEFAULT_EVAL_MODEL, EvalLLM, EvalLLMError, make_eval_llm, percentile, rate
 from evaluation.qa_evaluate import Context, _cost, _prices
 from evaluation.runner import _environment
 
 DEPTH = 20
-KS = (5, 10, 20)
+KS = (1, 3, 5, 10, 20)
 VARIANTS = ("dense", "lexical", "hybrid")
 POINTS = {"full": 1.0, "partial": 0.5, "wrong": 0.0}
 CANNED = {NO_EVIDENCE_TEXT, INVALID_OUTPUT_TEXT, CLARIFY_TEXT}
@@ -369,7 +370,11 @@ def summarize(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         "outcomes": dict(Counter(r["outcome"] for r in rows)),
         "failure_stages": dict(Counter(r["failure_stage"] for r in ok if r.get("failure_stage"))),
         "errors": dict(Counter(str(r.get("error"))[:80] for r in rows if r["outcome"] == "error")),
-        "latency_seconds": {"p50": percentile(seconds, 50), "p95": percentile(seconds, 95)},
+        "latency_seconds": {
+            "p50": percentile(seconds, 50),
+            "p95": percentile(seconds, 95),
+            "p99": percentile(seconds, 99),
+        },
         "tokens": {
             "prompt_total": sum(prompt),
             "completion_total": sum(r.get("completion_tokens") or 0 for r in ok),
@@ -426,12 +431,33 @@ def main(argv: list[str] | None = None) -> int:
         default="hy",
         help="headline language; all keeps Latin and Russian",
     )
+    p.add_argument(
+        "--diagnostic",
+        action="store_true",
+        help="run even when preflight finds a blocking issue; the report is marked non-official",
+    )
     args = p.parse_args(argv)
     configure_logging("WARNING")
     if args.generator_model:
         _override_generator(args.generator_model, args.providers)
 
     dataset, out = Path(args.dataset), Path(args.out)
+    snapshot = load_corpus_snapshot(args.username)
+    kit_dir = dataset.parent if (dataset.parent / "MANIFEST.json").exists() else KIT_DIR
+    check = preflight(
+        dataset,
+        snapshot=snapshot,
+        diagnostic=args.diagnostic or dataset.parent.resolve() != kit_dir.resolve(),
+        language=args.language,
+        dataset_dir=kit_dir,
+    )
+    if not check["ok"]:
+        print("official evaluation blocked by preflight:", file=sys.stderr)
+        for issue in check["blocking"]:
+            print(f"  {issue}", file=sys.stderr)
+        return 1
+    if check["diagnostic"]:
+        print("diagnostic run: preflight issues are not blocking", file=sys.stderr)
     items = load_items(dataset)
     if args.mode == "oracle":
         items = [i for i in items if i.evidence]
@@ -519,6 +545,8 @@ def main(argv: list[str] | None = None) -> int:
         "skipped_quarantine": skipped,
         "include_quarantine": args.include_quarantine,
         "language": args.language,
+        "preflight": check,
+        "official": not check["diagnostic"],
         "summary": summary,
         "items": [
             {**r, "citations": [{k: v for k, v in c.items() if k != "text"} for c in r.get("citations", [])]}

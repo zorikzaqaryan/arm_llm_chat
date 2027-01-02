@@ -6,6 +6,26 @@ What was measured on the running stack (OpenRouter mode, `qwen/qwen3.5-9b`, 149 
 
 ## 0. Latest changes
 
+### Random 200 lookup run, gold repairs, and list-item pinning (2027-01-02)
+
+Live corpus is 281 published documents and 10,535 chunks. Dense and lexical Qdrant collections each hold 10,535 points. The evaluation manifest now stores a corpus fingerprint built from published file hashes and ordered chunk text, plus dataset SHA-256 values. Official kit runs execute preflight.
+
+A new random 200 Armenian lookup questions, none of them from the previous two samples of 100, ran end to end on local `qwen3.6:27b` and prompt v3. This is an extractive lookup diagnostic, not the headline answer-quality score.
+
+| Items | Score | Full | Partial | Wrong | Declined | Critical | Hybrid evidence recall@10 | All evidence in prompt | p50 s | p95 s |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 200 | 0.927 | 177 | 11 | 0 | 10 | 2 | 0.915 | 0.985 | 66.9 | 88.1 |
+
+Report: `evaluation/results/kit_e2e-lookup-random-200-qwen3_6-27b.json`. Retrieval on the same 200: dense evidence recall@10 0.705, lexical 0.880, hybrid 0.915. Hybrid helps. Of the 23 non-full answers, 20 had the gold passage in the prompt and 3 did not.
+
+Before that run, two lookup keys were corrected against the source: `D169-10` asks for article 1017, not 017, and `D226-09` asks for article 1168, not 168. `S035` was rewritten because the question used `8,582.19`, which is not in the 2025 No. 11 precedent; the source prints `8,582` and a loss of `417.81`. `S051` and `D100-02` stay derived: the original PDF prints 213,300, 182,500 and 28,800, and 182,500 + 28,800 = 211,300.
+
+Prompt v4, measured only on the 23 misses, recovered 10 of them, including both critical errors. It left 7 declines. Prompt v5 recovered 3 of those 5 remaining declines and introduced a new critical error on `D277-02`, so live chat stays on prompt v3.
+
+Page-and-item lookup questions name a decision, a page, and a list marker, and they do not quote the item text. Search finds the document and misses the item. The chat now pins the matching page chunk of the named decision. When several decisions share a number, an exact date in the opening wins over a year-only match. On all 30 such lookup questions, the gold passage is now in the prompt. The two list-item misses from the 200-run both answered fully after that pin, on prompt v3. The pin is deployed. Prompt v3 remains the live default.
+
+Scenario retrieval is unchanged: hybrid evidence recall@10 0.833, all evidence in the prompt 0.825. Tuning lookup, 460 eligible items: hybrid evidence recall@10 0.861, all evidence in the prompt 0.996. Oracle generation and a new headline e2e of scenarios and `fresh_client` were not rerun in this pass. The previous headline scores remain 0.869 on 65 scenarios and 0.672 on 61 `fresh_client` items, with 9 critical errors on the held-out client set.
+
 ### Headline Armenian scores, lookup misses, and quote repair (2027-01-01)
 
 Headline answer quality on local `qwen3.6:27b`, Armenian letters only, after the P2 reindex and before the later search fixes:

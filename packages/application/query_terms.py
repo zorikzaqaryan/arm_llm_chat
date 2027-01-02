@@ -28,6 +28,15 @@ _TERMS: tuple[tuple[re.Pattern[str], str], ...] = (
 
 
 _QUOTED = re.compile(r"«([^»]{8,})»")
+_LIST_ITEM = re.compile(r"(\d+)-րդ էջի թվարկման\s*«(\d+)\)»")
+
+
+def list_item_ref(question: str) -> tuple[int, str] | None:
+    """A lookup that names a page and a numbered list item, such as page 3 item 5)."""
+    match = _LIST_ITEM.search(question)
+    if not match:
+        return None
+    return int(match[1]), f"{match[2]})"
 
 
 def quoted_span(question: str) -> str | None:
@@ -202,14 +211,15 @@ def disambiguate_acts(act: ActRef, matches: Sequence[tuple[UUID, str, str]]) -> 
     """When several openings share a number, keep those whose opening also has the question's date or year."""
     if len(matches) <= 1:
         return [doc_id for doc_id, _, _ in matches]
-    dated: list[UUID] = []
+    exact: list[UUID] = []
+    year_hits: list[UUID] = []
     for doc_id, title, opening in matches:
         blob = lexical_text(f"{title} {opening}")
         if act.date and act.date in blob:
-            dated.append(doc_id)
+            exact.append(doc_id)
         elif act.year and str(act.year) in blob:
-            dated.append(doc_id)
-    return dated or [doc_id for doc_id, _, _ in matches]
+            year_hits.append(doc_id)
+    return exact or year_hits or [doc_id for doc_id, _, _ in matches]
 
 
 def foreign_precedents(refs: Sequence[PrecedentRef], cited: Sequence[Evidence]) -> list[str]:

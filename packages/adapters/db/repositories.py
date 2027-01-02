@@ -871,6 +871,21 @@ class ChunkRepo(_Repo):
         )
         return [(r.id, r.display_name, r.text) for r in rows]
 
+    def document_page_chunks(self, scope: AuthorizedScope, version_id: UUID, page: int) -> list[Passage]:
+        """Authorized chunks of one version that include this page number."""
+        if scope.is_empty:
+            return []
+        extra, params = _scope_params(scope)
+        params.update({"ver": version_id, "page": page})
+        sql = (
+            _PASSAGE_SQL
+            + " AND c.version_id = :ver AND c.pages @> CAST(:page_json AS jsonb)"
+            + extra
+            + " ORDER BY c.ordinal"
+        )
+        params["page_json"] = f"[{int(page)}]"
+        return [_passage(r) for r in self.c.execute(text(sql), params)]
+
     def document_ends(self, scope: AuthorizedScope, version_id: UUID) -> list[Passage]:
         """First chunk and the last two authorized chunks of one version.
 

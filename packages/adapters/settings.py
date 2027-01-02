@@ -124,7 +124,7 @@ class Settings(BaseSettings):
     # A decision or law named by number is searched first. Titles usually omit the number; the opening chunk has it.
     rag_named_acts_enabled: bool = True
     # v2 is kept for rollback.
-    rag_prompt_version: Literal["v2", "v3", "v4"] = "v3"
+    rag_prompt_version: Literal["v2", "v3", "v4", "v5"] = "v3"
 
     # --- embedding
     embedding_base_url: str = "http://embedding:8001"

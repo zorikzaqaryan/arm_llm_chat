@@ -10,6 +10,7 @@ from application.query_terms import (
     disambiguate_acts,
     foreign_precedents,
     legal_wording,
+    list_item_ref,
     missing_precedents,
     named_acts,
     named_precedents,
@@ -135,6 +136,17 @@ def test_disambiguate_acts_prefers_the_date_in_the_question():
         (b, "b.pdf", "09.02.2007 թիվ 39-Ն"),
     ]
     assert disambiguate_acts(act, matches) == [a]
+    same_year = [
+        (a, "a.pdf", "25.04.2000 թիվ 97"),
+        (b, "b.pdf", "2000 թիվ 97"),
+    ]
+    assert disambiguate_acts(ActRef("decision", "97", 2000, "25.04.2000"), same_year) == [a]
+
+
+def test_list_item_ref_reads_page_and_marker():
+    question = "19.07.2011 թ. թիվ 190-Ն որոշում — 3-րդ էջի թվարկման «5)» ենթակետում ի՞նչ է նշվում։"
+    assert list_item_ref(question) == (3, "5)")
+    assert list_item_ref("Ի՞նչ է նշվում 3-րդ էջում") is None
 
 
 def test_quoted_span_drops_the_blank_and_keeps_the_clause():
